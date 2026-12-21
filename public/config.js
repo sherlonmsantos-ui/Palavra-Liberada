@@ -5,7 +5,7 @@
 // NUNCA coloque aqui a chave service_role / secret.
 // Com url ou key vazios, o app funciona normalmente, mas sem login (progresso só no aparelho).
 window.PLC = {
-  url: '',
-  key: '',
+  url: 'https://qvqchrhhpmxkjqxdxqdl.supabase.co',
+  key: 'sb_publishable_xHnjTuGeBFkqpiRr6RThKw_v8aumio9',
   google: false // true depois de ativar o provedor Google em Authentication › Sign In / Providers
 };
