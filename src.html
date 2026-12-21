@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palavra liberada</title>
+<meta name="claude:search" content="Protótipo de um site de estudo bíblico para celular. A pessoa escolhe livro e capítulo, lê o texto com a explicação de cada trecho logo abaixo dos versículos, toca em palavras para ver o significado, abre referências cruzadas e vê mapas e fotos dos lugares citados, marca versículos como lidos, salva favoritos com cor e nota e acompanha o progresso da leitura. Visual colorido, com cada grupo de livros da Bíblia em uma cor, parecido com um app de leitura da Bíblia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ef,#0f131b);--card:light-dark(#ffffff,#1a202b);--ink:light-dark(#18202e,#eef1f6);--soft:light-dark(#5b6472,#a7b0bf);
+--line:light-dark(#e6e2d9,#2a3240);--top:#173a6b;--acc:#ff7a1a;--ok:#1f9d6b;
+--hl-sol:light-dark(#ffe58a,#6b5a12);--hl-rosa:light-dark(#ffc6dc,#6d2645);--hl-ceu:light-dark(#bfe3ff,#1d4a6e);--hl-folha:light-dark(#c9f2c7,#25532a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-weight:900;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:20;background:var(--top);color:#fff;padding:10px max(16px,env(safe-area-inset-left,0px)) 10px;display:flex;align-items:center;gap:10px;min-height:58px}
+header.top .brand{font-weight:900;font-size:19px;flex:1 0 auto;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;text-align:left;white-space:nowrap}
+header.top .brand svg{flex:none}
+.pick{background:rgba(255,255,255,.14);border:0;border-radius:999px;padding:9px 16px;font-weight:800;display:flex;gap:6px;align-items:center;min-height:44px;min-width:0;flex:0 1 auto}
+.pick svg{flex:none}
+@media (max-width:430px){header.top{gap:8px}header.top .brand{font-size:17px;gap:6px}header.top .brand svg{width:26px;height:26px}.pick{padding:9px 12px}}
+@media (max-width:380px){.pick svg{display:none}}
+@media (max-width:430px){header.top:has(#acctBtn:not([hidden])){gap:6px}header.top:has(#acctBtn:not([hidden])) .hs{width:40px;height:40px}header.top:has(#acctBtn:not([hidden])) .pick{padding:9px 10px}header.top:has(#acctBtn:not([hidden])) .pick svg{display:none}header.top:has(#acctBtn:not([hidden])) .brand{font-size:16px}}
+@media (max-width:370px){header.top:has(#acctBtn:not([hidden])) .brand{font-size:15px;gap:4px}header.top:has(#acctBtn:not([hidden])) .brand svg{width:22px;height:22px}header.top:has(#acctBtn:not([hidden])){padding-left:12px;padding-right:12px}}
+main .row{display:flex;align-items:center}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px;border-radius:12px}
+.plan .card{margin-bottom:14px}
+.wiz h3{font-size:16px;margin:16px 0 8px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.opt b{display:block;font-size:16px}.opt span{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+.opt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.filters.wd button{min-width:52px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{font-weight:800;font-size:14px;display:grid;gap:4px}
+.two input,#pHora{font:16px Nunito,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.estbox{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 9%,transparent);font-size:15px;line-height:1.5}
+.estbox .warn{margin:8px 0 0;color:#b3261e;font-weight:800}.estbox .okk{margin:8px 0 0;color:var(--ok);font-weight:800}
+.today{border:2px solid color-mix(in srgb,var(--acc) 45%,var(--line))}.today.ok{border-color:var(--ok)}
+.today h2{margin:4px 0 10px}
+.pcs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pc{border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--c) 14%,var(--card));border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.pc.par{border-style:dashed}.pc.d{background:var(--c);color:#fff;border-color:var(--c)}
+.tmbar{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:12px;font-weight:800;font-size:14px}
+.tmbar .t{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.tmbar em{display:block;height:100%;background:var(--ok)}
+.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.how summary{font-weight:900;cursor:pointer;padding:6px 0;color:var(--acc)}
+.steps{padding-left:20px;margin:8px 0}.steps li{margin-bottom:6px;line-height:1.45}.steps b{color:var(--acc);margin-right:4px}
+.qs{margin:6px 0 0;padding-left:20px}.qs li{margin-bottom:4px}
+.mot{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,color-mix(in srgb,#ffb35c 26%,var(--card)),var(--card))}
+.mot .mi{font-size:28px;line-height:1}.mot .mt{font-weight:900;font-size:17px;margin:0}
+.mot .mv{font-family:Literata,Georgia,serif;margin:6px 0 0;font-size:15px;color:var(--soft)}.mot .mv button{border:0;background:none;font:inherit;font-family:Nunito,sans-serif;font-weight:800;color:var(--ink);text-decoration:underline;padding:0;cursor:pointer}
+.tag{display:inline-block;border-radius:999px;padding:5px 12px;font-weight:900;font-size:14px}.tag.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.tag.late{background:#fde2e0;color:#b3261e}
+.latebox{border:2px solid #f3b7b2}.lrow{padding:8px 0;border-top:1px dashed var(--line)}.lrow>span{display:block;font-weight:800;margin-bottom:6px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.wk div span{display:block;font-size:12px;font-weight:800;color:var(--soft)}
+.wk i{display:grid;place-items:center;width:36px;height:36px;margin:4px auto 0;border-radius:50%;font-style:normal;font-weight:900;font-size:14px;border:2px solid var(--line)}
+.wk .done i{background:var(--ok);border-color:var(--ok);color:#fff}.wk .miss i{background:#fde2e0;border-color:#e98b84;color:#b3261e}
+.wk .plan i{border-color:var(--acc)}.wk .rest i{opacity:.45}.wk .now i{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.tstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:10px;margin:10px 0}
+.tstat div{font-size:13px;color:var(--soft);font-weight:800}.tstat b{display:block;font-size:22px;color:var(--ink)}
+.tch{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:110px;align-items:end}
+.tch div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.tch em{display:block;background:color-mix(in srgb,var(--acc) 55%,transparent);border-radius:5px 5px 2px 2px;min-height:2px}.tch em.hit{background:var(--ok)}
+.tch span{font-size:11px;color:var(--soft);margin-top:3px}
+.mon{border-top:1px solid var(--line)}.mon summary{display:flex;justify-content:space-between;padding:10px 0;cursor:pointer;text-transform:capitalize}.mon summary span{color:var(--soft);font-weight:800}
+.srow{display:grid;grid-template-columns:7.5em 1fr auto;gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:14px;align-items:baseline}
+.srow span{color:var(--soft);font-weight:800}.srow a{color:var(--ink);text-decoration:none;font-weight:700}.srow i{font-style:normal;font-weight:900;font-size:12px}
+.srow.d a{color:var(--soft);text-decoration:line-through}.srow.d i{color:var(--ok)}.srow.m i{color:#b3261e}.srow.n{background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:8px}
+.qlv{display:grid;gap:10px}
+.qlv button{text-align:left;border:2px solid color-mix(in srgb,var(--c) 40%,var(--line));border-left:8px solid var(--c);background:var(--card);border-radius:16px;padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer}
+.qlv b{display:block;font-size:20px;color:var(--c)}.qlv span{display:block;margin-top:2px}.qlv i{display:block;font-style:normal;font-size:13px;font-weight:800;color:var(--soft);margin-top:6px}
+.qrank .qr1{display:flex;gap:12px;align-items:center;margin-bottom:8px}.qmedal{font-size:40px;line-height:1}
+.qtop{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}.qtop b{font-size:20px;color:var(--acc);min-width:2.5em;text-align:right}
+.qx{border:0;background:var(--card);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;font-size:16px;cursor:pointer;color:var(--ink)}
+.qprog{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.qprog em{display:block;height:100%;border-radius:9px;transition:width .3s}
+.qq{font-size:clamp(22px,5.4vw,28px);line-height:1.25;margin:6px 0 16px}
+.qops{display:grid;gap:10px}
+.qops button{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;font:inherit;font-weight:800;font-size:17px;color:var(--ink);min-height:56px;cursor:pointer}
+.qops button:not(:disabled):hover{border-color:var(--acc)}
+.qops .right{background:var(--ok);border-color:var(--ok);color:#fff}.qops .wrong{background:#d64545;border-color:#d64545;color:#fff}.qops .dim{opacity:.5}
+.qexp{margin-top:14px}.qexp.ok{border:2px solid var(--ok)}.qexp.no{border:2px solid #e98b84}
+.qres{font-weight:900;font-size:19px;margin:0}.qexp.ok .qres{color:var(--ok)}.qexp.no .qres{color:#b3261e}.qres span{font-size:15px}
+.qref{border:0;background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer}
+.qend{text-align:center;border:2px solid var(--c)}.qend .row{justify-content:center}
+.qscore{font-size:72px;font-weight:900;line-height:1;color:var(--c);margin:8px 0 0}.qscore span{font-size:32px;color:var(--soft)}
+.qpts{font-size:20px;font-weight:900;color:var(--acc);margin:6px 0}
+.qrev{margin-bottom:10px}
+.fbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,96px),1fr));gap:8px}
+.fbtns button{border:2px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--card));border-radius:16px;padding:10px 6px;font:inherit;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer;display:grid;justify-items:center;gap:2px}
+.fbtns button span{font-size:26px;line-height:1.1}.fbtns.big button{padding:14px 6px;font-size:15px}.fbtns.big button span{font-size:34px}
+.fhome{margin:0 0 14px}.fbtns.four{grid-template-columns:repeat(4,1fr)}.fbtns.four button{font-size:13px;padding:10px 2px}.fbtns.big.four button{font-size:14px}
+.fres{border:2px solid var(--c)}.fhead{display:flex;gap:12px;align-items:center;margin-bottom:8px}.fhead>span{font-size:46px;line-height:1}.fhead h2{color:var(--c)}
+.fmsg{font-weight:800;font-size:17px;line-height:1.45}.fres h3{margin:14px 0 8px;font-size:16px}
+.fv{border-left:4px solid var(--c);padding:6px 0 6px 12px;margin-bottom:10px}.fv p{font-family:Literata,Georgia,serif;font-size:18px;line-height:1.5;margin:0 0 4px}
+.fv button,.lnk{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--c,var(--acc));text-decoration:underline;cursor:pointer}
+.fpray{margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,transparent)}.fpray p{margin:4px 0 0;font-style:italic}
+.fwrite{display:grid;grid-template-columns:1fr auto;gap:8px}.fwrite .btn{min-height:48px}
+.crisis{border:2px solid #d64545;background:color-mix(in srgb,#d64545 8%,var(--card))}.crisis a{color:inherit}
+.mood{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;text-align:center}.mood i{display:block;font-style:normal;font-size:20px;min-height:26px}.mood span{font-size:11px;color:var(--soft)}
+.encb{position:fixed;left:50%;top:10px;transform:translate(-50%,-140%);width:min(94vw,440px);z-index:60;background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.22);border-left:6px solid var(--c,var(--acc));transition:transform .35s ease;zoom:var(--z,1)}
+.encb.show{transform:translate(-50%,0)}
+.encb .eh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}.encb .eh b{color:var(--ink)}.encb .eh span:nth-of-type(2){flex:1}
+.encb .ex{border:0;background:none;font-size:16px;color:var(--soft);cursor:pointer;padding:4px 6px}
+.encb .et{font-weight:900;font-size:17px;margin:6px 0 2px}.encb .em{margin:0;font-size:15px}
+.encb .ev{margin:6px 0 0;font-family:Literata,Georgia,serif;font-size:15px;color:var(--soft)}.encb .ev button{border:0;background:none;padding:0;font:inherit;font-family:Nunito,sans-serif;font-weight:800;color:var(--ink);text-decoration:underline;cursor:pointer}
+.acb b{font-size:17px;color:#fff}
+.acct .av{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--acc);color:#1b1205;font-weight:900;font-size:24px;flex:none}
+.aform{display:grid;gap:12px;margin-top:6px}.aform label{display:grid;gap:4px;font-weight:800;font-size:14px}
+.aform input{font:16px Nunito,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.aform.busy{opacity:.55;pointer-events:none}.alinks{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px}
+.amsg{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fde2e0;color:#8c1d18;font-weight:800;font-size:14px}.amsg.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.aor{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--soft);font-size:13px}.aor:before,.aor:after{content:'';flex:1;height:1px;background:var(--line)}
+.gbtn{width:100%}.gbtn b{color:#4285f4;font-size:18px}
+.acta{margin:0 0 14px;border:2px dashed color-mix(in srgb,var(--acc) 50%,var(--line))}
+header.top .hs[hidden]{display:none}
+header.top .hs{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.hq{margin:0 0 14px}
+.sr{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--acc));border-radius:16px;padding:12px 14px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none}
+.sr b{display:block;font-size:15px;color:var(--c,var(--acc));filter:brightness(.8)}
+.sr .st{display:block;margin-top:4px;font-family:Literata,Georgia,serif;font-size:17px;line-height:1.5}
+.sr .st sup{font-family:inherit;font-size:11px;color:var(--soft);margin-right:2px}
+.sr.ref span.muted{display:block;margin-top:2px}
+.sr mark{background:color-mix(in srgb,#ffb35c 55%,transparent);color:inherit;border-radius:4px;padding:0 1px}
+.sx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.sx button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:15px;min-height:40px;color:var(--ink);cursor:pointer}
+.hv .hvt{font-family:Literata,Georgia,serif;font-size:19px;margin:6px 0}
+.hvr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hvr button{border:0;background:none;font:inherit;font-weight:800;color:var(--soft);padding:6px 0;min-height:40px;cursor:pointer}
+.hvr .rf0{text-decoration:underline;text-underline-offset:3px}
+#hvNext{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink);border-radius:999px;padding:6px 14px}
+#pickLabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 140px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:12px;font-weight:800;color:var(--soft)}
+nav.tabs a.on{color:var(--acc)}
+nav.tabs svg{width:24px;height:24px}
+.hero{border-radius:24px;overflow:hidden;background:#173a6b;color:#fff;position:relative;margin-bottom:18px}
+.hero svg.scene{display:block;width:100%;height:auto}
+.hero .over{padding:4px 20px 20px;background:#123d6b}
+.hero h1{font-size:clamp(28px,6vw,44px)}
+.hero p{margin:6px 0 12px;font-size:16px;opacity:.95}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:900;min-height:48px;text-decoration:none;background:var(--acc);color:#1b1205}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.ok{background:var(--ok);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--line)}
+.card h2{font-size:21px;margin-bottom:8px}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+.sec{margin:26px 0 10px;font-size:23px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.book{display:block;text-decoration:none;border-radius:16px;padding:12px 14px;color:#fff;background:var(--c);min-height:76px;position:relative;font-weight:800}
+.book b{display:block;font-size:17px;line-height:1.2}
+.book span{font-size:13px;opacity:.92;font-weight:700}
+.book i{position:absolute;left:14px;right:14px;bottom:10px;height:5px;border-radius:9px;background:rgba(255,255,255,.3)}
+.book i em{display:block;height:100%;border-radius:9px;background:#fff}
+.book.soon b{opacity:.95}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.legend button{border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;background:var(--card);border:1px solid var(--line);min-height:40px}
+.legend button.on{background:var(--ink);color:var(--bg)}
+.bookhead{border-radius:24px;padding:22px 18px;color:#fff;background:var(--c);margin-bottom:16px}
+.bookhead h1{font-size:clamp(32px,7vw,50px)}
+.bookhead p{margin:8px 0 0;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:14px}
+.facts div{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;font-size:14px}
+.facts b{display:block;font-size:16px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+.chgrid a,.chgrid button{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:14px;background:var(--card);border:2px solid var(--line);text-decoration:none;font-weight:900;font-size:18px;position:relative}
+.chgrid .part{border-color:var(--c)}
+.chgrid .done{background:var(--c);border-color:var(--c);color:#fff}
+.chgrid .st::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:9px;background:var(--acc)}
+.outline{margin:0;padding:0;list-style:none;counter-reset:o}
+.outline li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.outline li b{color:var(--c);white-space:nowrap}
+/* capítulo */
+.chbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chbar h1{font-size:clamp(28px,6vw,40px);flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.ring{--p:0;width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring span{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:900}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:none;border-radius:10px;padding:10px;font-weight:900;min-height:44px}
+.seg button.on{background:var(--c);color:#fff}
+.cols{display:grid;gap:18px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.seg{display:none}.cols>section{display:block!important}.study{position:sticky;top:76px;max-height:calc(100vh - 160px);overflow:auto}}
+.text{background:var(--card);border-radius:20px;padding:14px 10px 18px;border:1px solid var(--line);font-family:Literata,Georgia,serif;font-size:19px;line-height:1.7}
+.sechead{font:900 15px Nunito,sans-serif;color:var(--c);margin:14px 10px 4px}
+.v{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;border-radius:10px;padding:4px 10px 4px 8px;font:inherit;line-height:inherit;position:relative}
+.v sup{font:900 12px Nunito,sans-serif;color:var(--c);margin-right:5px;vertical-align:4px}
+.v.read{border-left-color:var(--c)}
+.v.read sup::after{content:" ✓"}
+.v.sel{outline:2px dashed var(--acc);outline-offset:-2px;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.v.fav-sol{background:var(--hl-sol)}.v.fav-rosa{background:var(--hl-rosa)}.v.fav-ceu{background:var(--hl-ceu)}.v.fav-folha{background:var(--hl-folha)}
+.v .star{font-family:Nunito,sans-serif;color:var(--acc);font-weight:900;margin-left:4px}
+.hint{font-size:14px;color:var(--soft);margin:0 4px 10px}
+.pl{color:light-dark(#1d5fc4,#8cc0ff);border-bottom:2px solid currentColor;font-weight:600}
+.pl::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:currentColor;margin:0 3px .1em 1px}
+.rf{display:inline;border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--c,var(--acc));text-decoration:underline;text-underline-offset:3px}
+.v.flash{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.reftext{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:6px 14px;margin-bottom:12px;font-family:Literata,Georgia,serif;font-size:18px;line-height:1.65}
+.rv{margin:8px 0}.rv sup{font:900 12px Nunito,sans-serif;color:var(--acc);margin-right:5px}
+.ocs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.oc{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:56px;min-height:40px;font-weight:800}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:12px}
+.names div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.names span{display:block;font-size:13px;font-weight:800;color:var(--acc)}
+.mapbox{background:linear-gradient(90deg,#8fc3e8 50%,#efe3c8 50%);border-radius:16px;overflow:hidden;margin-bottom:12px;display:flex;justify-content:center}
+.mapbox svg{display:block;height:min(50vh,420px);width:auto;max-width:100%}
+#app,#sheetBody{zoom:var(--z,1)}
+.mapbox{position:relative;touch-action:pan-y}.mapbox.zoomed{touch-action:none;cursor:grab}
+.mz{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mz button{width:40px;height:40px;border-radius:12px;border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.94);color:#173a6b;font:900 22px/1 Nunito,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.15);cursor:pointer}
+.mz .mz0{font-size:18px}
+.ml{font:800 12px Nunito,sans-serif;fill:#3b342b;paint-order:stroke;stroke:#efe3c8;stroke-width:3px}
+.ml.big{font-size:16px;fill:#c24d00}.ml.mi{fill:#c24d00}.ml.sea{fill:#2b6a99;stroke:#8fc3e8;font-size:14px}
+.mapbox.wide{background:#8fc3e8}.ml.riv{fill:#2b6a99;stroke:#efe3c8;font-style:italic;font-weight:700}.ml.leg{font-size:10px;stroke:none}.ml.leg.muted{fill:#7a6f60;font-size:9px;font-weight:700}
+.photo{margin:0 0 12px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.photo figcaption{padding:8px 12px 10px;font-size:14px;font-weight:700}
+.photo figcaption span{display:block;font-weight:600;font-size:13px;color:var(--soft);margin-top:2px}
+.scenebox{position:relative;border-radius:16px;overflow:hidden;margin-bottom:8px}.scenebox svg{display:block;width:100%;height:auto}
+.scenebox span{position:absolute;right:8px;bottom:6px;font-size:12px;font-weight:800;color:#fff;background:rgba(0,0,0,.35);border-radius:6px;padding:1px 6px}
+.ni{scroll-margin-bottom:150px;scroll-margin-top:80px;font:16px/1.55 Nunito,sans-serif;margin:2px 4px 14px 12px;padding:10px 40px 12px 14px;border-radius:14px;background:color-mix(in srgb,var(--c) 11%,var(--card));border-left:4px solid var(--c);position:relative}
+.ni b{display:block;color:var(--c);font-size:13px;font-weight:900;margin-bottom:2px}
+.nx{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:none;font-size:20px;color:var(--soft)}
+.gw{text-decoration:underline dotted;text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help}
+.tgl{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px 6px 6px;font-weight:800;font-size:14px;min-height:44px;margin:0 0 10px}
+.tgl .sw{width:40px;height:24px;border-radius:99px;background:var(--line);position:relative;flex:none}
+.tgl .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.tgl[aria-pressed=true] .sw{background:var(--c)}.tgl[aria-pressed=true] .sw::after{left:19px}
+.study .card{margin-bottom:12px}
+.study h3{font-size:18px;margin-bottom:6px;color:var(--c)}
+.study p{margin:6px 0}
+.pill{display:inline-block;border-radius:999px;padding:5px 12px;margin:0 6px 8px 0;background:color-mix(in srgb,var(--c) 14%,var(--card));border:1px solid color-mix(in srgb,var(--c) 35%,transparent);font-weight:800;font-size:14px}
+.qs{margin:0;padding-left:20px}.qs li{margin:6px 0}
+.qlab{font-weight:900;font-size:13px;color:var(--soft);margin-top:10px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pager a{justify-content:center}
+.draft{font-size:13px;color:var(--soft);margin-top:4px}
+/* barra de ações */
+.actbar{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:var(--bg);border-radius:18px;padding:10px;display:none;gap:6px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:640px;margin:0 auto}
+.actbar.show{display:flex}
+.actbar .ref{flex:1;font-weight:900;padding-left:6px;font-size:15px}
+.actbar button{border:0;background:rgba(127,127,127,.25);color:inherit;border-radius:12px;padding:8px 10px;min-height:44px;font-weight:800;font-size:14px}
+.actbar button.x{background:none;font-size:20px;width:44px}
+/* folhas */
+.veil{position:fixed;inset:0;background:rgba(5,10,20,.5);z-index:50;display:none}
+.veil.show{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg);border-radius:24px 24px 0 0;max-height:86vh;overflow:auto;padding:8px 16px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .22s ease;max-width:760px;margin:0 auto}
+.sheet.show{transform:none}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+.sheet h2{font-size:22px;margin-bottom:12px}
+.sheet .row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.back{border:0;background:var(--card);border-radius:12px;padding:8px 12px;font-weight:800;min-height:44px}
+.colors{display:flex;gap:10px;margin:6px 0 14px}
+.colors button{width:48px;height:48px;border-radius:50%;border:3px solid transparent}
+.colors button.on{border-color:var(--ink)}
+label{font-weight:800;font-size:14px;display:block;margin:10px 0 6px}
+textarea,input[type=text]{width:100%;font:16px Nunito,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+/* favoritos */
+.fav{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:14px 16px;border-left:8px solid var(--hc);margin-bottom:12px}
+.fav .r{font-weight:900;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fav q{display:block;font-family:Literata,Georgia,serif;margin:8px 0;quotes:none}
+.fav .note{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:15px}
+.fav .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.fav .acts button,.fav .acts a{border:1px solid var(--line);background:none;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;min-height:40px;text-decoration:none}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--bg);margin:4px 4px 0 0}
+.dict-in{margin:10px 0 12px}
+.ent{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}
+.ent .et{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ent .et b{font-size:18px}
+.ent .eo{display:block;margin-top:4px;color:var(--soft);font-size:15px}.ent .eo span{font-size:18px;color:var(--ink)}
+.ent .ed{display:block;margin-top:4px;color:var(--soft);font-size:14px;line-height:1.45}
+.lg{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900;color:#fff;background:var(--lc)}
+h3.dl{margin:16px 0 8px;font-size:20px;color:var(--acc)}
+.orig{border-left:5px solid var(--lc);background:var(--card);border-radius:12px;padding:10px 14px;margin:0 0 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.orig .lg{background:var(--lc)}.orig b{font-size:26px;font-weight:600;font-family:"Noto Serif Hebrew","SBL Hebrew","Times New Roman",serif}.orig i{font-size:17px;color:var(--soft)}
+.orig .lit{flex-basis:100%;font-size:15px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.filters button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:800;min-height:40px;font-size:14px}
+.filters button.on{background:var(--ink);color:var(--bg)}
+.empty{text-align:center;padding:30px 16px}
+.empty svg{width:120px;height:auto}
+/* progresso */
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.big .card b{display:block;font-size:40px;line-height:1;font-weight:900;color:var(--c,var(--acc))}
+.bars div.l{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;padding:7px 0;font-weight:800;font-size:14px}
+.bars .t{height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.bars .t em{display:block;height:100%;background:var(--c);border-radius:9px}
+.bars .n{text-align:right;color:var(--soft)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(9px,1fr));gap:2px}
+.map i{aspect-ratio:1;border-radius:2px;background:var(--line)}
+.map i.d{background:var(--c)}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--ok);color:#fff;font-weight:900;padding:10px 18px;border-radius:999px;z-index:80;display:none}
+.toast.show{display:block}
+.fs{display:flex;gap:6px}
+.fs button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:44px;font-weight:900}
+.proto{font-size:13px;color:var(--soft);text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="home" aria-label="Início">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7c5-2 9-1 13 2v18c-4-3-8-4-13-2z" fill="#ffb35c"/><path d="M29 7c-5-2-9-1-13 2v18c4-3 8-4 13-2z" fill="#ffd9a8"/><path d="M16 9v18" stroke="#173a6b" stroke-width="1.5"/></svg>
+    Palavra liberada
+  </button>
+  <a class="hs" href="#busca" aria-label="Pesquisar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+  <a class="hs acb" id="acctBtn" href="#conta" aria-label="Entrar" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+  <button class="pick" id="pick" aria-haspopup="dialog">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span id="pickLabel">Capítulos</span>
+  </button>
+</header>
+<main id="app"><p>Carregando…</p></main>
+
+<div class="actbar" id="actbar" role="toolbar" aria-label="Ações do versículo">
+  <span class="ref" id="actref"></span>
+  <button id="aRead">Lido</button>
+  <button id="aFav">Favoritar</button>
+  <button id="aCopy">Copiar</button>
+  <button class="x" id="aClose" aria-label="Cancelar seleção">×</button>
+</div>
+
+<nav class="tabs" aria-label="Navegação principal">
+  <a href="#inicio" data-t="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+  <a href="#biblia" data-t="biblia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M5 19a2 2 0 0 1 2-2h12M12 7v6M9 10h6"/></svg>Bíblia</a>
+  <a href="#dicionario" data-t="dicionario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/><path d="M8 11l2.2-5 2.2 5M8.8 9.4h2.8"/></svg>Dicionário</a>
+  <a href="#favoritos" data-t="favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Favoritos</a>
+  <a href="#progresso" data-t="progresso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progresso</a>
+</nav>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="encb" id="encb" role="status" aria-live="polite"></div>
+
+<script src="config.js" onerror="window.PLC=null"></script>
+<script>
+{
+const MRK = __MRK__;
+
+const SECS = [
+ ['lei','Lei','#d64545'],['hist','Históricos','#c77700'],['poe','Poéticos','#d6458f'],
+ ['pmai','Profetas maiores','#2f6fde'],['pmen','Profetas menores','#0f9aa8'],
+ ['evan','Evangelhos','#f2711c'],['atos','Atos','#7a55e0'],['paulo','Cartas de Paulo','#2b8a3e'],
+ ['gerais','Cartas gerais','#a15c1d'],['apoc','Apocalipse','#9c1f4f']];
+const RAW = `lei:Gênesis 50|Êxodo 40|Levítico 27|Números 36|Deuteronômio 34
+hist:Josué 24|Juízes 21|Rute 4|1 Samuel 31|2 Samuel 24|1 Reis 22|2 Reis 25|1 Crônicas 29|2 Crônicas 36|Esdras 10|Neemias 13|Ester 10
+poe:Jó 42|Salmos 150|Provérbios 31|Eclesiastes 12|Cânticos 8
+pmai:Isaías 66|Jeremias 52|Lamentações 5|Ezequiel 48|Daniel 12
+pmen:Oseias 14|Joel 3|Amós 9|Obadias 1|Jonas 4|Miqueias 7|Naum 3|Habacuque 3|Sofonias 3|Ageu 2|Zacarias 14|Malaquias 4
+evan:Mateus 28|Marcos 16|Lucas 24|João 21
+atos:Atos 28
+paulo:Romanos 16|1 Coríntios 16|2 Coríntios 13|Gálatas 6|Efésios 6|Filipenses 4|Colossenses 4|1 Tessalonicenses 5|2 Tessalonicenses 3|1 Timóteo 6|2 Timóteo 4|Tito 3|Filemom 1
+gerais:Hebreus 13|Tiago 5|1 Pedro 5|2 Pedro 3|1 João 5|2 João 1|3 João 1|Judas 1
+apoc:Apocalipse 22`;
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,'-');
+const BOOKS = [];
+RAW.split('\n').forEach(line => {
+  const [sec, list] = line.split(':');
+  list.split('|').forEach(b => { const m = b.match(/^(.*) (\d+)$/); BOOKS.push({id:slug(m[1]),name:m[1],n:+m[2],sec,nt:BOOKS.length>=39}); });
+});
+const BY = Object.fromEntries(BOOKS.map(b=>[b.id,b]));
+const SEC = Object.fromEntries(SECS.map(s=>[s[0],{name:s[1],c:s[2]}]));
+const TOTAL = BOOKS.reduce((a,b)=>a+b.n,0);
+
+const INTRO = {};
+
+
+const STUDY={},NOTES={},REFSTUDY={},STL={},SLOAD={};
+const GLOSS = __GLOSS__;
+const PLACES = __PLACES__;
+const HAS = __HAS__;
+const hasSt=(b,c)=>!!(HAS[b]&&HAS[b].includes(c));
+__LINKS__
+const noteFor=(k,v)=>(NOTES[k]||[]).find(n=>v>=n[0]&&v<=n[1]);
+const COLORS = [['sol','Amarelo'],['rosa','Rosa'],['ceu','Azul'],['folha','Verde']];
+const HC = {sol:'#f2c200',rosa:'#ec5f95',ceu:'#3d9be9',folha:'#4cb34a'};
+
+/* ---- armazenamento ---- */
+const KEY='palavra-viva-v1';
+const SYNCK=['plan','qz','enc','feel','fs','moods','hideAcct']; // partes do progresso sincronizadas inteiras (vale a mais recente)
+let S;
+try{ S = JSON.parse(localStorage.getItem(KEY)) || null }catch(e){ S=null }
+if(!S){ S={read:{},favs:[],last:null,days:[],fs:19};
+  /* exemplo inicial para a demonstração */
+  S.read['marcos-1']=Array.from({length:45},(_,i)=>i+1);
+  S.read['marcos-2']=Array.from({length:28},(_,i)=>i+1);
+  S.read['marcos-3']=Array.from({length:12},(_,i)=>i+1);
+  S.favs.push({id:1,b:'marcos',c:1,v1:35,v2:35,col:'ceu',note:'Começar o dia orando, antes da correria.',tags:['oração'],at:Date.now()-864e5});
+  S.favs.push({id:2,b:'marcos',c:2,v1:17,v2:17,col:'sol',note:'',tags:['graça'],at:Date.now()-3600e3});
+  S.last='marcos-3'; S.demo=true;
+}
+// tamanho das letras: vale para todo o conteúdo (texto, estudo, notas, dicionário, mapas e janelas)
+function applyFs(){if(S.fs>26||S.fs<15)S.fs=19;document.documentElement.style.setProperty('--z',((S.fs||19)/19).toFixed(3))}
+function setFs(n){const v=Math.min(26,Math.max(15,n));if(v===S.fs){toast(v===26?'Tamanho máximo':'Tamanho mínimo');return}S.fs=v;save();applyFs();toast('Letras em '+Math.round(v/19*100)+'%')}
+applyFs();
+const save=()=>{ try{ stampS(); localStorage.setItem(KEY,JSON.stringify(S)) }catch(e){} syncLater() };
+stampS.p=snapS();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const touchDay=()=>{const t=today(); if(!S.days.includes(t)){S.days.push(t);setTimeout(()=>encStreak(),600)}};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VC = __VC__;
+const BIB={marcos:MRK},LOADING={};
+const verses=(b,c)=>BIB[b]&&BIB[b][c-1]?BIB[b][c-1]:null;
+const nv=(b,c)=>VC[b]?VC[b][c-1]||0:0;
+const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+const bookP={},studyP={};
+const needBook=b=>BIB[b]?Promise.resolve():bookP[b]||(bookP[b]=getJSON('biblia/'+b+'.json').then(d=>{BIB[b]=d}).catch(e=>{delete bookP[b];throw e}));
+function mergeStudy(b,d){if(d.i)INTRO[b]=d.i;for(const c in d.s||{})STUDY[b+'-'+c]=d.s[c];for(const c in d.n||{})NOTES[b+'-'+c]=d.n[c];
+  Object.assign(REFSTUDY,d.r||{})}
+const needStudy=b=>!HAS[b]||STL[b]?Promise.resolve():studyP[b]||(studyP[b]=getJSON('estudo/'+b+'.json').then(d=>{mergeStudy(b,d);STL[b]=1}).catch(e=>{delete studyP[b];throw e}));
+const loadBook=b=>{if(BIB[b]||LOADING[b])return;LOADING[b]=1;needBook(b).then(()=>{LOADING[b]=null;render()}).catch(()=>{LOADING[b]='err';render()})};
+const loadStudy=b=>{if(!HAS[b]||STL[b]||SLOAD[b])return;SLOAD[b]=1;needStudy(b).then(()=>{SLOAD[b]=null;render()}).catch(()=>{SLOAD[b]='err';render()})};
+const readSet=(b,c)=>new Set(S.read[b+'-'+c]||[]);
+const chState=(b,c)=>{const n=nv(b,c),r=(S.read[b+'-'+c]||[]).length; if(!n) return r? 'done':''; return r>=n?'done':(r?'part':'')};
+const doneCh=b=>{let k=0;for(let c=1;c<=BY[b].n;c++) if(chState(b,c)==='done')k++;return k};
+const allDone=()=>BOOKS.reduce((a,b)=>a+doneCh(b.id),0);
+const versesRead=()=>Object.values(S.read).reduce((a,v)=>a+v.length,0);
+const streak=()=>{let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else if(n===0&&k===today()){d.setDate(d.getDate()-1)}else break}return n};
+const refTxt=(b,c,v1,v2)=>BY[b].name+' '+c+'.'+v1+(v2&&v2!==v1?'–'+v2:'');
+
+const app=document.getElementById('app');
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)};
+let sel=[];let inline=true;let openN=new Set();let tab='texto';let filt='todos';let biblFilt='todos';
+
+/* ---- telas ---- */
+function scene(){return `<svg class="scene" viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice" style="height:clamp(150px,34vw,300px)" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4f8f"/><stop offset="1" stop-color="#ffb36b"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f86c9"/><stop offset="1" stop-color="#174d86"/></linearGradient></defs>
+<rect width="800" height="380" fill="url(#sky)"/>
+<circle cx="610" cy="210" r="58" fill="#ffd36b"/><circle cx="610" cy="210" r="86" fill="#ffd36b" opacity=".18"/>
+<path d="M0 230 C120 170 220 200 330 180 S560 150 800 200 V260 H0z" fill="#7d8fb8" opacity=".75"/>
+<path d="M0 250 C160 210 300 240 420 220 S650 205 800 235 V280 H0z" fill="#5b6f9e"/>
+<rect y="262" width="800" height="118" fill="url(#sea)"/>
+<path d="M0 290 Q40 284 80 290 T160 290 T240 290 T320 290 T400 290 T480 290 T560 290 T640 290 T720 290 T800 290" stroke="#ffd9a1" stroke-width="2" fill="none" opacity=".5"/>
+<path d="M520 300 Q610 296 700 300" stroke="#ffe7b8" stroke-width="5" opacity=".55"/>
+<g transform="translate(170 286)"><path d="M-70 0 H70 L50 26 H-50z" fill="#7a4a24"/><path d="M-50 0 H50 L40 10 H-40z" fill="#a8693a"/><path d="M0 -112 V0" stroke="#5a351a" stroke-width="5"/><path d="M4 -106 Q60 -60 6 -14z" fill="#f4ead6"/><path d="M4 -106 Q30 -60 6 -14z" fill="#e4d4b2"/></g>
+<path d="M0 340 Q120 330 230 350 T470 345 T800 340 V380 H0z" fill="#123d6b" opacity=".7"/>
+</svg>`}
+
+function vHome(){
+  const last=S.last && parseCh(S.last);
+  const tc=allDone();
+  const m=BY.marcos, md=doneCh('marcos');
+  const lastTxt= last? `${BY[last.b].name} ${last.c}` : 'Marcos 1';
+  const lastHref= last? `#${last.b}-${last.c}` : '#marcos-1';
+  return `<input type="text" inputmode="search" id="hq" class="dict-in hq" placeholder="🔍 Palavra, capítulo ou versículo" autocomplete="off" aria-label="Pesquisar na Bíblia">
+  <div class="hero">${scene()}<div class="over">
+    <h1>Bem-vindo de volta</h1>
+    <p>Você parou em <b>${esc(lastTxt)}</b>. Continue de onde parou ou escolha outro capítulo.</p>
+    <a class="btn" href="${lastHref}">Continuar ${esc(lastTxt)}</a></div></div>
+  ${feelHome()}${acctCta()}
+  <div class="grid2">
+    ${S.plan?todayCard(planInfo(),true):`<div class="card" style="--c:${SEC.evan.c}"><h2>Trilha, fase 1: Marcos</h2>
+      <p class="muted small">O evangelho mais curto, ideal para começar.</p>
+      <div class="bars"><div class="l"><span>Marcos</span><div class="t"><em style="width:${md/m.n*100}%"></em></div><span class="n">${md}/${m.n}</span></div></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="#progresso">Criar meu plano de estudo</a><a class="btn ghost" href="#marcos">Ver o livro</a></div></div>`}
+    ${hvCard()}
+    <div class="card" style="--c:var(--acc)"><h2>Seu caminho</h2>
+      <div class="big" style="gap:8px"><div><b style="font-size:34px;color:var(--acc)">${tc}</b><span class="small muted">capítulos lidos</span></div><div><b style="font-size:34px;color:var(--ok)">${streak()}</b><span class="small muted">dias seguidos</span></div><div><b style="font-size:34px;color:#d6458f">${S.favs.length}</b><span class="small muted">favoritos</span></div></div>
+      <a class="btn ghost" href="#progresso" style="margin-top:10px">Ver progresso</a></div>
+    ${quizHome()}
+  </div>
+  <h2 class="sec">Explore a Bíblia</h2>
+  <div class="chips">${SECS.map(s=>`<a class="book" style="--c:${s[2]}" href="#biblia" data-sec="${s[0]}"><b>${s[1]}</b><span>${BOOKS.filter(b=>b.sec===s[0]).length} livros</span></a>`).join('')}</div>
+  <p class="proto">Protótipo. Todos os 66 livros têm o texto da Bíblia Livre; ${Object.values(HAS).reduce((a,x)=>a+x.length,0)} de ${TOTAL.toLocaleString('pt-BR')} capítulos já têm estudo. ${S.demo?'Os lidos e favoritos iniciais são exemplos.':''}</p>`;
+}
+
+function bookTile(b){const d=doneCh(b.id),c=SEC[b.sec].c;const soon=!(HAS[b.id]&&HAS[b.id].length);
+  return `<a class="book${soon?' soon':''}" style="--c:${c}" href="#${b.id}"><b>${esc(b.name)}</b><span>${b.n} cap.${soon?'':' · com estudo'}</span><i><em style="width:${d/b.n*100}%"></em></i></a>`}
+
+function vBible(){
+  const secs = biblFilt==='at'?SECS.slice(0,5):biblFilt==='nt'?SECS.slice(5):SECS;
+  return `<h1 style="font-size:clamp(30px,6vw,44px)">A Bíblia</h1>
+  <p class="muted">66 livros, ${TOTAL.toLocaleString('pt-BR')} capítulos. Cada cor é um grupo de livros.</p>
+  <div class="legend" role="group" aria-label="Filtro">${[['todos','Todos'],['at','Antigo Testamento'],['nt','Novo Testamento']].map(f=>`<button data-bf="${f[0]}" class="${biblFilt===f[0]?'on':''}">${f[1]}</button>`).join('')}</div>
+  ${secs.map(s=>`<h2 class="sec" style="color:${s[2]}">${s[1]}</h2><div class="chips">${BOOKS.filter(b=>b.sec===s[0]).map(bookTile).join('')}</div>`).join('')}`;
+}
+
+function vBook(b){
+  const B=BY[b],c=SEC[B.sec].c,I=INTRO[b];if(!I)loadStudy(b);
+  const grid=Array.from({length:B.n},(_,i)=>{const n=i+1,st=chState(b,n);return `<a href="#${b}-${n}" class="${st}${hasSt(b,n)?' st':''}" aria-label="Capítulo ${n}">${n}</a>`}).join('');
+  return `<div style="--c:${c}"><div class="bookhead"><p class="small" style="margin:0 0 4px;font-weight:800">${SEC[B.sec].name} · ${B.nt?'Novo':'Antigo'} Testamento</p><h1>${esc(B.name)}</h1>
+   <p>${I?esc(I.sum):HAS[b]&&!STL[b]&&SLOAD[b]!=='err'?'Carregando a introdução…':'A introdução e os estudos deste livro entram nas próximas fases do site.'}</p>
+   ${I?`<div class="facts">${I.facts.map(f=>`<div><b>${f[0]}</b>${esc(f[1])}</div>`).join('')}</div>`:''}</div>
+   <div class="grid2"><div class="card"><h2>Capítulos</h2><p class="muted small">Preenchido = lido · borda colorida = em andamento · ponto laranja = tem estudo</p><div class="chgrid">${grid}</div>
+   <p class="small muted" style="margin-top:10px">${doneCh(b)} de ${B.n} capítulos lidos</p></div>
+   ${I?`<div class="card"><h2>Esboço do livro</h2><ol class="outline">${I.outline.map(o=>`<li><b>${o[0]}</b><span>${esc(o[1])}</span></li>`).join('')}</ol></div>`:''}</div></div>`;
+}
+
+function vChapter(b,c){
+  const B=BY[b],col=SEC[B.sec].c,V=verses(b,c),St=STUDY[b+'-'+c],rs=readSet(b,c);
+  if(hasSt(b,c)&&!St)loadStudy(b);
+  S.last=b+'-'+c;save();
+  const favMap={};S.favs.filter(f=>f.b===b&&f.c===c).forEach(f=>{for(let v=f.v1;v<=f.v2;v++)favMap[v]=f.col});
+  const n=V?V.length:0,pct=n?Math.round(rs.size/n*100):0;
+  let text='';
+  if(V){const heads={};(St?St.outline:[]).forEach(o=>heads[o[0]]=o[2]);
+    const K=b+'-'+c;
+    text=V.map((t,i)=>{const v=i+1;const N=(NOTES[K]||[]).find(n=>n[1]===v);const show=N&&(inline||openN.has(K+':'+N[0]));
+      return (heads[v]?`<div class="sechead">${esc(heads[v])}</div>`:'')+`<button class="v${rs.has(v)?' read':''}${favMap[v]?' fav-'+favMap[v]:''}${sel.includes(v)?' sel':''}" data-v="${v}" aria-pressed="${sel.includes(v)}"><sup>${v}</sup>${gl(esc(t))}${favMap[v]?'<span class="star" aria-label="favorito">★</span>':''}</button>`
+      +(show?`<div class="ni"><b>Estudo · v. ${N[0]}${N[1]>N[0]?'–'+N[1]:''}</b>${lk(gl(esc(N[2])))}${inline?'':`<button class="nx" data-nclose="${K+':'+N[0]}" aria-label="Fechar explicação">×</button>`}</div>`:'')}).join('');
+  } else {loadBook(b);text=LOADING[b]==='err'?`<div class="empty"><p><b>Não foi possível carregar o texto.</b></p><p class="muted">Verifique a conexão e tente de novo.</p><button class="btn" id="retry">Tentar de novo</button></div>`:`<div class="empty"><p><b>Carregando ${esc(B.name)} ${c}…</b></p></div>`}
+  const study=St?`
+   <div class="card"><h3>Resumo</h3><p style="font-size:18px;font-weight:700">${esc(St.sum)}</p></div>
+   <div class="card"><h3>Contexto</h3><p>${lk(gl(esc(St.ctx)))}</p></div>
+   <div class="card"><h3>Explicação por trecho</h3>${St.outline.map((o,i)=>`<p><b style="color:var(--c)">${o[0]}–${o[1]} · ${esc(o[2])}</b><br>${lk(gl(esc(St.exp[i])))}</p>`).join('')}</div>
+   <div class="card"><h3>Palavras-chave</h3>${St.keys.map(k=>`<span class="pill">${esc(k)}</span>`).join('')}</div>
+   <div class="card"><h3>Ligações com outros textos</h3>${St.refs.map(r=>`<p><b>${lk(esc(r[0]))}</b> · ${esc(r[1])}</p>`).join('')}</div>
+   <div class="card"><h3>Perguntas para estudo</h3>
+     <div class="qlab">Observar</div><ol class="qs">${St.q.obs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+     <div class="qlab">Interpretar</div><ol class="qs">${St.q.int.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+     <div class="qlab">Aplicar</div><ol class="qs">${St.q.apl.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>
+   <p class="draft">Estudo em rascunho, escrito para o protótipo.</p>`
+   :hasSt(b,c)?(SLOAD[b]==='err'?`<div class="card"><h3>Não foi possível carregar o estudo</h3><p class="muted">Verifique a conexão e tente de novo.</p><button class="btn" id="retryS">Tentar de novo</button></div>`:`<div class="card"><h3>Carregando o estudo…</h3></div>`)
+   :`<div class="card"><h3>Estudo em preparação</h3><p>Este capítulo ainda não tem explicação. Os estudos estão sendo escritos livro por livro, seguindo a trilha de leitura.</p><a class="btn ghost" href="#biblia">Ver livros com estudo</a></div>`;
+  const prev=c>1?`#${b}-${c-1}`:null,next=c<B.n?`#${b}-${c+1}`:null;
+  return `<div style="--c:${col}">
+   <div class="chbar"><a href="#${b}" class="small muted" style="width:100%;font-weight:800">‹ ${esc(B.name)}</a>
+     <h1>${esc(B.name)} ${c}</h1>
+     ${V?`<div class="ring" style="--p:${pct}" aria-label="${pct}% lido"><span>${pct}%</span></div>`:''}
+     <div class="fs"><button id="fsm" aria-label="Diminuir letra">A−</button><button id="fsp" aria-label="Aumentar letra">A+</button></div></div>
+   <div class="seg" role="tablist"><button data-tab="texto" class="${tab==='texto'?'on':''}" role="tab">Texto</button><button data-tab="estudo" class="${tab==='estudo'?'on':''}" role="tab">Estudo</button></div>
+   <div class="cols">
+     <section style="display:${tab==='texto'?'block':'none'}">
+       ${V?`<p class="hint">${NOTES[b+'-'+c]?'Toque num versículo para ver a explicação e selecioná-lo. Palavras sublinhadas mostram o significado.':'Toque nos versículos para selecionar. Depois marque como lido ou salve nos favoritos.'}</p>`:''}
+       ${NOTES[b+'-'+c]?`<button class="tgl" id="inl" aria-pressed="${inline}"><span class="sw"></span>Explicações no texto: ${inline?'ligadas':'desligadas'}</button>`:''}
+       <div class="text">${text}</div>
+       ${V?`<div style="margin-top:12px">${pct<100?`<button class="btn ok" id="readAll" style="width:100%">Marcar capítulo inteiro como lido</button>`:`<button class="btn ghost" id="unreadAll" style="width:100%">Capítulo lido ✓ · desmarcar</button>`}</div>`:''}
+       <p class="small muted" style="margin-top:8px">Texto: Bíblia Livre (CC BY 3.0 BR).</p>
+     </section>
+     <section class="study" style="display:${tab==='estudo'?'block':'none'}">${study}</section>
+   </div>
+   <div class="pager">${prev?`<a class="btn ghost" href="${prev}">‹ Capítulo ${c-1}</a>`:'<span></span>'}${next?`<a class="btn" href="${next}">Capítulo ${c+1} ›</a>`:'<span></span>'}</div></div>`;
+}
+
+function vFavs(){
+  S.favs.forEach(f=>loadBook(f.b));
+  const tags=[...new Set(S.favs.flatMap(f=>f.tags))];
+  const list=S.favs.filter(f=>filt==='todos'||f.tags.includes(filt)||f.col===filt).sort((a,b)=>b.at-a.at);
+  if(!S.favs.length) return `<h1 style="font-size:clamp(30px,6vw,44px)">Favoritos</h1><div class="empty"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#ffe58a"/><path d="M60 22l10 21 23 3-17 16 4 23-20-11-20 11 4-23-17-16 23-3z" fill="#ff7a1a"/></svg><p><b>Nenhum favorito ainda.</b></p><p class="muted">Abra um capítulo, toque num versículo e escolha Favoritar.</p><a class="btn" href="#marcos-1">Abrir Marcos 1</a></div>`;
+  return `<h1 style="font-size:clamp(30px,6vw,44px)">Favoritos</h1><p class="muted">${S.favs.length} ${S.favs.length===1?'trecho salvo':'trechos salvos'}</p>
+   <div class="filters">${[['todos','Todos'],...COLORS.map(c=>[c[0],c[1]]),...tags.map(t=>[t,'#'+t])].map(f=>`<button data-ff="${esc(f[0])}" class="${filt===f[0]?'on':''}">${esc(f[1])}</button>`).join('')}</div>
+   ${list.map(f=>{const V=verses(f.b,f.c)||[];const t=V.slice(f.v1-1,f.v2).join(' ');return `<article class="fav" style="--hc:${HC[f.col]}">
+     <div class="r"><span>${esc(refTxt(f.b,f.c,f.v1,f.v2))}</span><span class="small muted">${new Date(f.at).toLocaleDateString('pt-BR')}</span></div>
+     <q>${esc(t)}</q>${f.note?`<div class="note">${esc(f.note)}</div>`:''}
+     <div>${f.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div>
+     <div class="acts"><a href="#${f.b}-${f.c}">Abrir</a><button data-edit="${f.id}">Editar</button><button data-copy="${f.id}">Copiar</button><button data-del="${f.id}">Remover</button></div></article>`}).join('') || '<p class="muted">Nenhum favorito com esse filtro.</p>'}`;
+}
+
+function vProgress(){
+  const tc=allDone(),vr=versesRead();
+  const bySec=SECS.map(s=>{const bs=BOOKS.filter(b=>b.sec===s[0]);const t=bs.reduce((a,b)=>a+b.n,0),d=bs.reduce((a,b)=>a+doneCh(b.id),0);return {s,t,d}});
+  return `<h1 style="font-size:clamp(30px,6vw,44px)">Seu plano de estudo</h1>
+  ${acctCta()}<div class="plan">${vPlan()}</div>
+  <h2 class="sec" style="margin-top:26px">Palavras de ânimo</h2>${encSettings()}
+  <h2 class="sec" style="margin-top:26px">Quiz bíblico</h2>${qStatsCard()}<a class="btn ghost" href="#quiz" style="margin-top:10px">Jogar o quiz</a>
+  <h2 class="sec" style="margin-top:26px">Seu progresso geral</h2>
+  <div class="big" style="margin:14px 0">
+   <div class="card"><b>${tc}</b>de ${TOTAL.toLocaleString('pt-BR')} capítulos</div>
+   <div class="card" style="--c:var(--ok)"><b>${vr}</b>versículos lidos</div>
+   <div class="card" style="--c:#d6458f"><b>${streak()}</b>${streak()===1?'dia seguido':'dias seguidos'}</div>
+   <div class="card" style="--c:#2f6fde"><b>${(tc/TOTAL*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</b>da Bíblia</div></div>
+  <div class="card"><h2>Por grupo de livros</h2><div class="bars">${bySec.map(x=>`<div class="l" style="--c:${x.s[2]}"><span>${x.s[1]}</span><div class="t"><em style="width:${x.d/x.t*100}%"></em></div><span class="n">${x.d}/${x.t}</span></div>`).join('')}</div></div>
+  <div class="card" style="margin-top:14px"><h2>Mapa da Bíblia</h2><p class="muted small">Cada quadradinho é um capítulo, de Gênesis a Apocalipse.</p>
+   <div class="map">${BOOKS.map(b=>Array.from({length:b.n},(_,i)=>`<i style="--c:${SEC[b.sec].c}" class="${chState(b.id,i+1)==='done'?'d':''}" title="${esc(b.name)} ${i+1}"></i>`).join('')).join('')}</div></div>
+  <div style="margin-top:18px" id="resetBox"><button class="btn ghost" id="reset">Apagar meu progresso</button></div>`;
+}
+
+
+/* ---- dicionário ---- */
+let dq='',dlf='todos';
+const dnorm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const dshort=t=>{t=String(t).replace(/\s*\([^)]*\d[^)]*\)/g,'');return t.length>130?t.slice(0,127).replace(/\s\S*$/,'')+'…':t};
+function dictList(){const q=dnorm(dq.trim());
+  const L=GLOSS.map((g,i)=>[g,i]).filter(([g])=>(dlf==='todos'||dLang(g)===dlf)&&(!q||dnorm(g[0]).includes(q)||dnorm(g[1]).includes(q)||(g[4]&&g[4].tr&&dnorm(g[4].tr).includes(q)))).sort((a,b)=>dnorm(a[0][0]).localeCompare(dnorm(b[0][0])));
+  if(!L.length)return '<p class="muted">Nenhuma palavra encontrada.</p>';
+  let last='';return L.map(([g,i])=>{const m=g[4]||{},Lg=LANG[dLang(g)],ini=dnorm(g[0])[0].toUpperCase(),h=ini!==last?`<h3 class="dl">${ini}</h3>`:'';last=ini;
+    return h+`<button class="ent" data-dg="${i}"><span class="et"><b>${esc(g[0])}</b><span class="lg" style="--lc:${Lg[1]}">${Lg[0]}</span></span>${m.o?`<span class="eo"><span lang="${Lg[2]}" dir="auto">${esc(m.o)}</span>${m.tr?` · <i>${esc(m.tr)}</i>`:''}</span>`:''}<span class="ed">${esc(dshort(g[1]))}</span></button>`}).join('')}
+function vDict(){const n=k=>GLOSS.filter(g=>dLang(g)===k).length;
+  return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h1 style="font-size:clamp(30px,6vw,44px)">Dicionário</h1><div class="fs"><button id="fsm" aria-label="Diminuir letra">A−</button><button id="fsp" aria-label="Aumentar letra">A+</button></div></div><p class="muted">${GLOSS.length} palavras: termos difíceis, nomes e palavras em hebraico, aramaico, grego e latim. Toque numa palavra para ver a explicação e onde ela aparece.</p>
+  <input type="text" id="dq" class="dict-in" placeholder="Buscar palavra (ex.: amém, graça, shalom)" value="${esc(dq)}" autocomplete="off" aria-label="Buscar no dicionário">
+  <div class="filters">${[['todos','Todas'],...Object.entries(LANG).map(([k,v])=>[k,v[0]+' ('+n(k)+')'])].map(f=>`<button data-dlf="${f[0]}" class="${dlf===f[0]?'on':''}">${f[1]}</button>`).join('')}</div>
+  <div id="dlist">${dictList()}</div>`}
+/* ---- versículo aleatório (muda a cada recarga) ---- */
+const HVL='genesis 1 1|genesis 1 27|genesis 28 15|exodo 14 14|exodo 15 2|numeros 6 24|numeros 6 25|numeros 6 26|deuteronomio 31 6|deuteronomio 31 8|josue 1 9|jo 19 25|salmos 1 1|salmos 4 8|salmos 16 11|salmos 18 2|salmos 19 1|salmos 23 1|salmos 23 4|salmos 27 1|salmos 30 5|salmos 34 8|salmos 37 4|salmos 37 5|salmos 40 1|salmos 42 11|salmos 46 1|salmos 46 9|salmos 51 10|salmos 55 22|salmos 56 3|salmos 62 1|salmos 73 26|salmos 84 11|salmos 90 12|salmos 91 1|salmos 91 11|salmos 100 5|salmos 103 2|salmos 103 12|salmos 118 24|salmos 119 105|salmos 121 1|salmos 121 2|salmos 127 1|salmos 133 1|salmos 139 14|salmos 145 18|salmos 147 3|proverbios 3 5|proverbios 3 6|proverbios 4 23|proverbios 15 1|proverbios 16 3|proverbios 17 17|proverbios 18 10|eclesiastes 3 1|isaias 9 6|isaias 12 2|isaias 26 3|isaias 40 8|isaias 40 29|isaias 40 31|isaias 41 10|isaias 43 2|isaias 53 5|isaias 55 6|isaias 55 8|jeremias 29 11|jeremias 29 13|jeremias 33 3|lamentacoes 3 22|lamentacoes 3 23|miqueias 6 8|naum 1 7|habacuque 3 18|sofonias 3 17|mateus 5 9|mateus 5 14|mateus 6 33|mateus 6 34|mateus 7 7|mateus 11 28|mateus 22 37|marcos 9 23|marcos 10 27|lucas 1 37|lucas 6 31|joao 1 1|joao 3 16|joao 8 12|joao 8 32|joao 10 10|joao 11 25|joao 13 34|joao 14 1|joao 14 6|joao 14 27|joao 15 5|joao 16 33|atos 1 8|romanos 5 8|romanos 8 1|romanos 8 28|romanos 8 31|romanos 8 38|romanos 10 9|romanos 12 2|romanos 12 12|romanos 15 13|1-corintios 10 13|1-corintios 13 4|1-corintios 13 13|1-corintios 16 14|2-corintios 4 16|2-corintios 5 17|2-corintios 12 9|galatas 2 20|galatas 5 22|galatas 6 9|efesios 2 8|efesios 4 32|filipenses 1 6|filipenses 4 6|filipenses 4 7|filipenses 4 8|filipenses 4 13|filipenses 4 19|colossenses 3 23|1-tessalonicenses 5 16|1-tessalonicenses 5 18|2-timoteo 1 7|hebreus 4 16|hebreus 11 1|hebreus 12 1|hebreus 13 5|hebreus 13 8|tiago 1 5|tiago 1 17|1-pedro 5 7|1-joao 1 9|1-joao 4 8|1-joao 4 18|1-joao 4 19|apocalipse 3 20|apocalipse 21 4'.split('|').map(s=>{const [b,c,v]=s.split(' ');return{b,c:+c,v:+v}});
+let HV=HVL[Math.floor(Math.random()*HVL.length)];
+const hvText=(t,r)=>r.b==='salmos'&&r.c===119?String(t).replace(/^[A-Za-zÁ-úçÇ]+:\s*/,''):String(t);
+function hvCard(){const r=HV,t=verses(r.b,r.c);if(!t){needBook(r.b).then(()=>{if(cur==='inicio'||cur==='')render()}).catch(()=>{})}
+  return `<div class="card hv"><h2>Versículo para hoje</h2>
+  <p class="hvt">${t?'“'+esc(hvText(t[r.v-1],r))+'”':'Carregando…'}</p>
+  <div class="hvr"><button class="rf0" data-go="${r.b}-${r.c}:${r.v}">${esc(refTxt(r.b,r.c,r.v))}</button><button id="hvNext" aria-label="Outro versículo">↻ Outro</button></div></div>`}
+
+/* ---- pesquisa ---- */
+let bq='',bflt='todos',bmax=60,bTok=0,bTimer=0,bAll=false,bLoad=null;
+const FOLD={};
+const foldStr=t=>{let o='';for(let i=0;i<t.length;i++){const ch=t[i],f=ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();o+=f.length===1?f:ch}return o};
+const foldBook=b=>FOLD[b]||(FOLD[b]=BIB[b].map(ch=>ch.map(foldStr)));
+const ABBR={gn:'genesis',ex:'exodo',lv:'levitico',nm:'numeros',dt:'deuteronomio',js:'josue',jz:'juizes',rt:'rute','1sm':'1-samuel','2sm':'2-samuel','1rs':'1-reis','2rs':'2-reis','1cr':'1-cronicas','2cr':'2-cronicas',ed:'esdras',ne:'neemias',et:'ester',sl:'salmos',pv:'proverbios',ec:'eclesiastes',ct:'canticos',is:'isaias',jr:'jeremias',lm:'lamentacoes',ez:'ezequiel',dn:'daniel',os:'oseias',jl:'joel',am:'amos',ob:'obadias',jn:'jonas',mq:'miqueias',na:'naum',hc:'habacuque',sf:'sofonias',ag:'ageu',zc:'zacarias',ml:'malaquias',mt:'mateus',mc:'marcos',lc:'lucas',jo:'joao',at:'atos',rm:'romanos','1co':'1-corintios','2co':'2-corintios',gl:'galatas',ef:'efesios',fp:'filipenses',cl:'colossenses','1ts':'1-tessalonicenses','2ts':'2-tessalonicenses','1tm':'1-timoteo','2tm':'2-timoteo',tt:'tito',fm:'filemom',hb:'hebreus',tg:'tiago','1pe':'1-pedro','2pe':'2-pedro','1jo':'1-joao','2jo':'2-joao','3jo':'3-joao',jd:'judas',ap:'apocalipse'};
+const bkey=s=>dnorm(s).replace(/[^a-z0-9]/g,'');
+function parseRef(q){const raw=q.trim().toLowerCase(),m=dnorm(raw).match(/^([1-3]?\s*[a-z][a-z ]*?)\s*(?:(\d+)(?:\s*[:.,\s]\s*(\d+)(?:\s*[-–]\s*(\d+))?)?)?\s*$/);if(!m)return [];
+  const k=bkey(m[1]);if(!k)return [];const out=[],add=b=>{if(b&&!out.includes(b))out.push(b)};
+  if(/^jó(\s|\d|$)/.test(raw))add('jo');
+  add(ABBR[k]);BOOKS.forEach(b=>{if(bkey(b.name)===k)add(b.id)});
+  if(k.length>=2)BOOKS.forEach(b=>{if(bkey(b.name).startsWith(k))add(b.id)});
+  const c=m[2]?+m[2]:0,v1=m[3]?+m[3]:0,v2=m[4]?+m[4]:v1;
+  return out.slice(0,5).map(b=>({b,c,v1,v2})).filter(r=>!r.c||r.c<=BY[r.b].n)}
+function refCard(r){const B=BY[r.b];
+  if(!r.c)return `<a class="sr ref" href="#${r.b}"><b>${esc(B.name)}</b><span class="muted small">${B.n} capítulos · abrir o livro</span></a>`;
+  if(!r.v1)return `<button class="sr ref" data-go="${r.b}-${r.c}"><b>${esc(B.name)} ${r.c}</b><span class="muted small">${nv(r.b,r.c)} versículos · abrir o capítulo</span></button>`;
+  const t=verses(r.b,r.c);if(!t){needBook(r.b).then(()=>{if(cur==='busca')bDraw()}).catch(()=>{});return `<div class="sr ref"><b>${esc(refTxt(r.b,r.c,r.v1,r.v2))}</b><span class="muted small">Carregando…</span></div>`}
+  const n=t.length,a=Math.min(r.v1,n),z=Math.min(Math.max(r.v2,a),n,a+9);if(r.v1>n)return `<button class="sr ref" data-go="${r.b}-${r.c}"><b>${esc(B.name)} ${r.c}</b><span class="muted small">Este capítulo tem ${n} versículos · abrir o capítulo</span></button>`;
+  return `<button class="sr ref" data-go="${r.b}-${r.c}:${a}"><b>${esc(refTxt(r.b,r.c,a,z))}</b><span class="st">${t.slice(a-1,z).map((x,i)=>'<sup>'+(a+i)+'</sup>'+esc(x)).join(' ')}</span></button>`}
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function hl(t,rg){rg.sort((a,b)=>a[0]-b[0]);let o='',p=0;for(const [s,e] of rg){if(s<p)continue;o+=esc(t.slice(p,s))+'<mark>'+esc(t.slice(s,e))+'</mark>';p=e}return o+esc(t.slice(p))}
+function findText(q){const f=foldStr(q.trim().replace(/\s+/g,' '));if(f.length<2)return [];
+  const words=f.split(' ').filter(Boolean),mk=w=>new RegExp('(?<![a-z0-9])'+escRe(w),'g');
+  const run=res=>{const out=[];for(const B of BOOKS){if(!BIB[B.id])continue;if(bflt==='at'&&B.nt||bflt==='nt'&&!B.nt)continue;const F=foldBook(B.id);
+    F.forEach((ch,ci)=>ch.forEach((t,vi)=>{let rg=[],ok=true;for(const re of res){re.lastIndex=0;let m,hit=false;while((m=re.exec(t))){hit=true;rg.push([m.index,m.index+m[0].length])}if(!hit){ok=false;break}}
+      if(ok)out.push({b:B.id,c:ci+1,v:vi+1,rg})}))}return out};
+  let r=run([mk(f)]);if(!r.length&&words.length>1)r=run(words.map(mk));return r}
+function loadAllBooks(){if(bAll)return Promise.resolve();if(bLoad)return bLoad;let i=0,done=0;const ids=BOOKS.map(b=>b.id);
+  const prog=()=>{const e=document.getElementById('bprog');if(e)e.innerHTML=`<div class="card"><b>Preparando a busca em toda a Bíblia…</b><div class="bars"><div class="l"><div class="t"><em style="width:${done/66*100}%"></em></div><span class="n">${done}/66</span></div></div></div>`};
+  const w=()=>i<ids.length?needBook(ids[i++]).catch(()=>{}).then(()=>{done++;prog();return w()}):null;
+  return bLoad=Promise.all([w(),w(),w(),w(),w(),w()]).then(()=>{bAll=BOOKS.every(b=>BIB[b.id]);bLoad=null})}
+function bDraw(){const box=document.getElementById('bres');if(!box)return;const q=bq.trim();
+  if(!q){box.innerHTML=`<div class="card"><h3>O que você pode buscar</h3><p class="muted">Uma palavra ou frase: <i>graça</i>, <i>pão da vida</i>. Um livro: <i>Rute</i>. Um capítulo: <i>Salmos 23</i>, <i>sl 23</i>. Um versículo ou trecho: <i>João 3.16</i>, <i>jo 3:16</i>, <i>1 co 13.4-7</i>.</p></div>`;return}
+  const refs=parseRef(q),nq=dnorm(q);
+  const dg=nq.length>=2?GLOSS.map((g,i)=>[g,i]).filter(([g])=>dnorm(g[0]).includes(nq)).sort((a,b)=>dnorm(a[0][0]).indexOf(nq)-dnorm(b[0][0]).indexOf(nq)).slice(0,10):[];
+  const pl=nq.length>=2?PLACES.map((p,i)=>[p,i]).filter(([p])=>!p.nd&&dnorm(p.n).includes(nq)).slice(0,10):[];
+  let h='';
+  if(refs.length)h+=`<h2 class="sec">Passagens</h2>`+refs.map(refCard).join('');
+  if(dg.length||pl.length)h+=`<h2 class="sec">No dicionário e no mapa</h2><div class="sx">`+dg.map(([g,i])=>`<button data-dg="${i}">📖 ${esc(g[0])}</button>`).join('')+pl.map(([p,i])=>`<button data-sp="${i}">📍 ${esc(p.n)}</button>`).join('')+'</div>';
+  const isRef=refs.some(r=>r.c);
+  if(foldStr(q).replace(/[^a-z]/g,'').length>=2&&!(isRef&&/\d/.test(q))){
+    if(!bAll){h+='<div id="bprog"></div>';box.innerHTML=h;const tk=bTok;loadAllBooks().then(()=>{if(tk===bTok&&cur==='busca')bDraw()});return}
+    const R=findText(q),nb=new Set(R.map(r=>r.b)).size;
+    h+=`<h2 class="sec">No texto bíblico</h2><div class="filters">${[['todos','Toda a Bíblia'],['at','Antigo T.'],['nt','Novo T.']].map(f=>`<button data-bflt="${f[0]}" class="${bflt===f[0]?'on':''}">${f[1]}</button>`).join('')}</div>`;
+    h+=R.length?`<p class="muted small">${R.length.toLocaleString('pt-BR')} versículo${R.length>1?'s':''} em ${nb} livro${nb>1?'s':''}</p>`+R.slice(0,bmax).map(r=>`<button class="sr" data-go="${r.b}-${r.c}:${r.v}" style="--c:${SEC[BY[r.b].sec].c}"><b>${esc(refTxt(r.b,r.c,r.v))}</b><span class="st">${hl(BIB[r.b][r.c-1][r.v-1],r.rg)}</span></button>`).join('')+(R.length>bmax?`<button class="btn ghost" id="bmore">Mostrar mais (${(R.length-bmax).toLocaleString('pt-BR')} restantes)</button>`:'')
+      :'<p class="muted">Nenhum versículo com essa palavra. Tente sem acento ou com outra forma da palavra.</p>'}
+  else if(!refs.length)h+='<p class="muted">Digite pelo menos 2 letras.</p>';
+  box.innerHTML=h}
+function vSearch(){return `<h1 style="font-size:clamp(30px,6vw,44px)">Pesquisar</h1>
+  <input type="text" inputmode="search" id="bq" class="dict-in" placeholder="Palavra, livro, capítulo ou versículo" value="${esc(bq)}" autocomplete="off" enterkeyhint="search" aria-label="Pesquisar na Bíblia">
+  <div id="bres"></div>`}
+
+/* ---- plano de estudo personalizado ---- */
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],WDI=['SU','MO','TU','WE','TH','FR','SA'];
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const fmtD=(s,o)=>pd(s).toLocaleDateString('pt-BR',o||{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');
+const TRILHA='marcos joao lucas atos genesis exodo romanos galatas efesios filipenses colossenses josue juizes rute 1-samuel 2-samuel tiago 1-pedro 2-pedro 1-joao 2-joao 3-joao judas 1-reis 2-reis mateus levitico numeros deuteronomio 1-corintios 2-corintios 1-tessalonicenses 2-tessalonicenses 1-timoteo 2-timoteo tito filemom hebreus 1-cronicas 2-cronicas esdras neemias ester jo isaias jeremias lamentacoes ezequiel daniel oseias joel amos obadias jonas miqueias naum habacuque sofonias ageu zacarias malaquias eclesiastes canticos apocalipse'.split(' ');
+const chKeys=ids=>ids.flatMap(b=>Array.from({length:BY[b].n},(_,i)=>b+'-'+(i+1)));
+const PORD={trilha:['Trilha recomendada','Começa pelos Evangelhos e alterna Antigo e Novo Testamento, com um Salmo ou Provérbio em paralelo.'],
+  biblia:['Ordem da Bíblia','De Gênesis a Apocalipse, na sequência dos livros.'],
+  nt:['Só o Novo Testamento','Os 260 capítulos de Mateus a Apocalipse. Bom para um primeiro ciclo.']};
+function planLists(o){if(o==='nt')return {m:chKeys(BOOKS.filter(b=>b.nt).map(b=>b.id)),p:[]};
+  if(o==='biblia')return {m:chKeys(BOOKS.map(b=>b.id)),p:[]};return {m:chKeys(TRILHA),p:chKeys(['salmos','proverbios'])}}
+const kW=k=>{const c=parseCh(k);return c?nv(c.b,c.c)||20:20};
+function studyDates(start,end,wd){const out=[];for(let d=start;d<=end;d=addD(d,1))if(wd.includes(pd(d).getDay()))out.push(d);return out}
+let SESS_K='',SESS=[];
+function sessions(P){const key=JSON.stringify([P.start,P.end,P.wd,P.m.length,P.p.length,P.m[0],P.v||0]);if(key===SESS_K)return SESS;
+  let dates=studyDates(P.start,P.end,P.wd);const M=P.m,Pp=P.p;let n=Math.min(dates.length,Math.max(M.length,1));
+  if(n<dates.length)dates=Array.from({length:n},(_,i)=>dates[Math.floor(i*dates.length/n)]);
+  const w=M.map(kW),T=w.reduce((a,b)=>a+b,0)+Pp.reduce((a,k)=>a+kW(k),0);let i=0,acc=0;const out=[];
+  for(let s=0;s<n;s++){const p=Pp.slice(Math.floor(s*Pp.length/n),Math.floor((s+1)*Pp.length/n)),ch=[];acc+=p.reduce((a,k)=>a+kW(k),0);const goal=T*(s+1)/n;
+    while(i<M.length&&(s===n-1||!ch.length||(acc+w[i]/2<=goal&&M.length-i>n-s-1))){ch.push(M[i]);acc+=w[i];i++}
+    out.push({d:dates[s],ch,p})}
+  SESS_K=key;SESS=out;return out}
+const kDone=k=>{const c=parseCh(k);return !!c&&chState(c.b,c.c)==='done'};
+const sDone=s=>!!(S.plan.mk&&S.plan.mk[s.d])||[...s.ch,...s.p].every(kDone);
+function rangeTxt(keys){const g=[];keys.forEach(k=>{const c=parseCh(k);const l=g[g.length-1];if(l&&l.b===c.b&&l.z===c.c-1)l.z=c.c;else g.push({b:c.b,a:c.c,z:c.c})});
+  return g.map(x=>BY[x.b].name+' '+x.a+(x.z>x.a?'–'+x.z:'')).join(', ')}
+const sTxt=s=>rangeTxt(s.ch)+(s.p.length?' + '+rangeTxt(s.p):'');
+const sVerses=s=>[...s.ch,...s.p].reduce((a,k)=>a+kW(k),0);
+const estMin=v=>Math.max(5,Math.round(v*0.35/5)*5);
+/* tempo de estudo: contado sozinho enquanto um capítulo, o dicionário, a busca ou uma janela de estudo está aberta */
+let lastAct=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+const tmToday=()=>(S.tm&&S.tm[today()])||0;
+setInterval(()=>{const on=parseCh(cur)||cur==='dicionario'||cur==='busca'||document.getElementById('sheet').classList.contains('show');
+  if(on&&document.visibilityState==='visible'&&Date.now()-lastAct<180000){S.tm=S.tm||{};S.tm[today()]=(S.tm[today()]||0)+15;save()}
+  if(document.visibilityState==='visible'&&Date.now()-lastAct<180000)encTick();encGoal();planRemind();feelRemind()},15000);
+const minTxt=s=>{const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
+/* lembrete */
+function planToday(){const P=S.plan;if(!P)return null;return sessions(P).find(s=>s.d===today())||null}
+function planRemind(){const P=S.plan;if(!P||!P.hora)return;const t=planToday();if(!t||sDone(t)||P.lastN===today())return;
+  const [h,m]=P.hora.split(':').map(Number),now=new Date();if(now.getHours()*60+now.getMinutes()<h*60+m)return;
+  P.lastN=today();save();const body='Leitura de hoje: '+sTxt(t);
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification('Hora do seu estudo bíblico',{body,tag:'estudo-'+today()})}catch(e){}
+  toast('Hora do estudo: '+sTxt(t))}
+function icsFile(){const P=S.plan,[h,m]=P.hora.split(':'),d=(P.start>today()?P.start:today()).replace(/-/g,''),e=P.end.replace(/-/g,'');
+  const st=d+'T'+h+m+'00',en=(()=>{const x=new Date(2000,0,1,+h,+m+(P.min||30));return d+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00'})();
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Palavra liberada//PT','BEGIN:VEVENT','UID:plano-'+P.created+'@palavra-liberada','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+st,'DTEND:'+en,
+   'RRULE:FREQ=WEEKLY;BYDAY='+P.wd.map(i=>WDI[i]).join(',')+';UNTIL='+e+'T235959','SUMMARY:Estudo bíblico (Palavra liberada)','DESCRIPTION:Abra o Palavra liberada e veja a leitura do dia na aba Progresso.',
+   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hora do estudo bíblico','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function gcalUrl(){const P=S.plan,[h,m]=P.hora.split(':'),d=(P.start>today()?P.start:today()).replace(/-/g,''),x=new Date(2000,0,1,+h,+m+(P.min||30));
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Sao_Paulo';
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Estudo bíblico (Palavra liberada)')+'&details='+encodeURIComponent('Abra o Palavra liberada e veja a leitura do dia na aba Progresso.')+
+   '&dates='+d+'T'+h+m+'00/'+d+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00&ctz='+encodeURIComponent(tz)+'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+P.wd.map(i=>WDI[i]).join(',')+';UNTIL='+P.end.replace(/-/g,'')+'T235959Z')}
+/* como estudar, por tipo de livro */
+const GEN={lei:['Lei (Torá)','Aqui há narrativas do começo e leis da aliança. Pergunte o que Deus revela sobre si e qual era o propósito de cada lei para Israel.',['O que este trecho mostra sobre quem Deus é?','Qual problema ou necessidade esta história ou lei responde?','Que princípio continua valendo hoje?']],
+  hist:['Livros históricos','Leia como uma história: quem são os personagens, onde estão e o que acontece. Toque nos lugares para ver o mapa.',['Quem são os personagens e que escolhas fazem?','Quais consequências vêm dessas escolhas?','Como Deus age nesta história, mesmo nos bastidores?']],
+  poe:['Poesia e sabedoria','Leia devagar, em voz alta se puder. Repare nas imagens e nas repetições, e transforme alguns versos em oração.',['Qual imagem ou comparação chamou sua atenção?','Que sentimento o autor expressa a Deus?','Que conselho prático você leva para hoje?']],
+  pmai:['Profetas','Veja antes o contexto na aba Estudo: quem fala, para quem e em que época. Separe a denúncia, o chamado à mudança e a promessa.',['Como estava o povo naquela época?','O que Deus denuncia e o que Ele promete?','Onde aparece a esperança no texto?']],
+  evan:['Evangelhos','Observe o que Jesus faz e diz, e como as pessoas reagem. Use as referências cruzadas para comparar com os outros evangelhos.',['O que este trecho mostra sobre Jesus?','Como as pessoas reagem a Ele?','Com quem desta cena você se parece hoje?']],
+  atos:['Atos','Acompanhe as viagens no mapa e repare como o Espírito Santo conduz a igreja.',['Onde a história acontece e quem está presente?','Como a mensagem se espalha?','Que atitude da igreja serve de exemplo para você?']],
+  paulo:['Cartas','Leia como uma conversa: quem escreve, para quem e por quê. Siga o raciocínio pelas palavras "portanto", "mas" e "porque".',['Qual situação da igreja o autor está respondendo?','Qual é a ideia principal do trecho?','O que muda na prática para quem crê?']],
+  apoc:['Apocalipse','É uma linguagem de símbolos. Leia a explicação dos símbolos no estudo e guarde a mensagem central: Deus vence e cuida do seu povo.',['Quais símbolos aparecem e o que o estudo diz sobre eles?','O que o trecho revela sobre Jesus?','Que encorajamento ele traz para quem sofre?']]};
+GEN.pmen=GEN.pmai;GEN.gerais=GEN.paulo;
+function howTo(s,min){const c=parseCh(s.ch[0]||s.p[0]),g=GEN[BY[c.b].sec],a=Math.max(2,Math.round(min*.1)),b=Math.round(min*.45),q=Math.round(min*.25),r=Math.max(2,min-a-b-q);
+  return `<details class="how"><summary>Como estudar hoje (${min} min)</summary>
+   <ol class="steps"><li><b>${a} min</b> Ore pedindo entendimento e leia o resumo na aba <i>Estudo</i>.</li><li><b>${b} min</b> Leia o texto com as explicações ligadas, versículo a versículo. Toque nas palavras sublinhadas.</li><li><b>${q} min</b> Responda às perguntas abaixo e às do estudo do capítulo.</li><li><b>${r} min</b> Escreva uma aplicação para a sua vida e favorite um versículo para lembrar.</li></ol>
+   <p class="small"><b>${g[0]}:</b> ${g[1]}</p><ul class="qs">${g[2].map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
+/* motivação */
+const MOT=[['Constância vale mais que pressa. Um pouco todos os dias vai longe.','galatas-6:9'],['Não precisa ser perfeito, precisa continuar. Recomeçar também é avançar.','lamentacoes-3:22'],['A Palavra permanece para sempre. Cada capítulo lido fica com você.','isaias-40:8'],
+ ['Quando estiver cansado, leia só um capítulo. O importante é não parar.','isaias-40:29'],['Você não está sozinho nessa caminhada.','josue-1:9'],['A Palavra ilumina um passo de cada vez.','salmos-119:105'],['Quem começou a boa obra em você vai completá-la.','filipenses-1:6'],
+ ['Corra com paciência a carreira que está diante de você.','hebreus-12:1'],['Deixe a ansiedade de lado: hoje é só a leitura de hoje.','mateus-6:34'],['Busque primeiro o que é eterno; o resto do dia se encaixa.','mateus-6:33'],['A força se renova em quem confia.','isaias-40:31'],['Pequenos passos fiéis constroem uma vida firme.','proverbios-16:3']];
+function motiv(info){const P=S.plan,st=streak(),k=Math.floor(Date.now()/864e5);let t,r;
+  if(info.todayDone){t='Estudo de hoje concluído. Parabéns! Amanhã tem mais.';}
+  else if(info.late>=3){t=`Ficou para trás? Acontece com todo mundo. Não desista: use o botão "Reorganizar" e o plano se ajusta a você.`;r='lamentacoes-3:22'}
+  else if(info.late>0){t='Um dia perdido não apaga o caminho feito. Retome hoje de onde parou.';r='galatas-6:9'}
+  else if(st>=3){t=`Você está há ${st} dias seguidos com a Palavra. Continue firme!`}
+  else if(info.pct>=50&&info.pct<52){t='Metade do plano concluída! O caminho que falta é menor que o que você já fez.'}
+  if(!t||!r){const m=MOT[k%MOT.length];t=t||m[0];r=r||m[1]}
+  const [rk,rv]=r.split(':'),c=parseCh(rk),txt=verses(c.b,c.c);if(!txt)needBook(c.b).then(()=>{if(cur==='progresso'||cur==='inicio'||cur==='')render()}).catch(()=>{});
+  return `<div class="card mot"><span class="mi" aria-hidden="true">💪</span><div><p class="mt">${esc(t)}</p>${txt?`<p class="mv">“${esc(hvText(txt[rv-1],{b:c.b,c:c.c}))}” <button data-go="${rk}:${rv}">${esc(refTxt(c.b,c.c,+rv))}</button></p>`:''}</div></div>`}
+/* telas */
+let pw=null;
+function pwDefault(){const P=S.plan;return P?{order:P.order,dur:P.dur,wd:[...P.wd],min:P.min,hora:P.hora,start:P.start>today()?P.start:today()}:{order:'trilha',dur:365,wd:[0,1,2,3,4,5,6],min:30,hora:'07:00',start:today()}}
+function pwEst(){const L=planLists(pw.order),end=addD(pw.start,pw.dur-1),n=Math.min(studyDates(pw.start,end,pw.wd).length,L.m.length);
+  const v=[...L.m,...L.p].reduce((a,k)=>a+kW(k),0);return {n,end,cpd:(L.m.length+L.p.length)/Math.max(n,1),vpd:v/Math.max(n,1),tot:L.m.length+L.p.length}}
+function vWizard(){if(!pw)pw=pwDefault();const e=pwEst(),est=estMin(e.vpd),durs=pw.order==='nt'?[[30,'1 mês'],[90,'3 meses'],[180,'6 meses'],[365,'1 ano']]:[[90,'3 meses'],[180,'6 meses'],[365,'1 ano'],[730,'2 anos']];
+  const ch=(k,v,l,on)=>`<button data-pw="${k}:${v}" class="${on?'on':''}">${l}</button>`;
+  return `<div class="card wiz"><h2>${S.plan?'Ajustar meu plano':'Monte seu plano de estudo'}</h2><p class="muted small">Escolha o ritmo. O app monta o cronograma dia a dia, acompanha seu avanço e lembra você na hora do estudo.</p>
+   <h3>1. O que ler</h3><div class="opts">${Object.entries(PORD).map(([k,v])=>`<button data-pw="order:${k}" class="opt${pw.order===k?' on':''}"><b>${v[0]}</b><span>${v[1]}</span></button>`).join('')}</div>
+   <h3>2. Em quanto tempo</h3><div class="filters">${durs.map(d=>ch('dur',d[0],d[1],pw.dur===d[0])).join('')}</div>
+   <h3>3. Dias de estudo</h3><div class="filters wd">${WD.map((d,i)=>ch('wd',i,d,pw.wd.includes(i))).join('')}</div>
+   <h3>4. Tempo por dia</h3><div class="filters">${[15,30,45,60].map(m=>ch('min',m,m+' min',pw.min===m)).join('')}</div>
+   <h3>5. Começo e lembrete</h3><div class="two"><label>Começar em<input type="date" id="pwStart" value="${pw.start}" min="${today()}"></label><label>Lembrar às<input type="time" id="pwHora" value="${pw.hora}"></label></div>
+   <div class="estbox"><b>${e.n} dias de estudo</b> · cerca de ${e.cpd.toLocaleString('pt-BR',{maximumFractionDigits:1})} capítulo${e.cpd>=1.95?'s':''} por dia · termina em ${fmtD(e.end,{day:'numeric',month:'long',year:'numeric'})}<br>Tempo estimado: <b>${est} min por dia</b> para ler e estudar.
+   ${est>pw.min*1.3?`<p class="warn">Esse ritmo pede mais tempo do que os ${pw.min} min que você escolheu. Considere um prazo maior ou mais dias por semana.</p>`:est<pw.min*.6?`<p class="okk">Sobra tempo: dá para ir mais fundo nas perguntas e nas anotações, ou escolher um prazo menor.</p>`:''}</div>
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="pwGo" ${pw.wd.length?'':'disabled'}>${S.plan?'Salvar o plano':'Criar meu plano'}</button>${S.plan?'<button class="btn ghost" id="pwCancel">Cancelar</button>':''}</div></div>`}
+function planInfo(){const P=S.plan,L=sessions(P),t=today();let done=0,late=0,exp=0;const lateL=[];
+  L.forEach(s=>{const d=sDone(s);if(d)done++;if(s.d<=t)exp++;if(s.d<t&&!d){late++;lateL.push(s)}});
+  const td=L.find(s=>s.d===t),next=L.find(s=>s.d>t),cd=[...P.m,...P.p].filter(kDone).length;
+  return {L,done,late,lateL,exp,td,next,todayDone:td?sDone(td):false,pct:cd/(P.m.length+P.p.length)*100,cd}}
+function chipList(s){return [...s.ch.map(k=>[k,0]),...s.p.map(k=>[k,1])].map(([k,p])=>{const c=parseCh(k),d=kDone(k);return `<a class="pc${d?' d':''}${p?' par':''}" href="#${k}" style="--c:${SEC[BY[c.b].sec].c}">${d?'✓ ':''}${esc(BY[c.b].name)} ${c.c}</a>`}).join('')}
+function todayCard(I,compact){const P=S.plan,t=today(),tm=tmToday(),goal=P.min*60;
+  if(!I.td){const nx=I.next;return `<div class="card today"><h2>Hoje é dia de descanso</h2><p class="muted">${nx?`Próxima leitura: <b>${fmtD(nx.d)}</b>, ${esc(sTxt(nx))}.`:'Seu plano terminou. Que tal começar outro?'}</p>${I.late?`<p class="small">Se quiser, use o dia para pôr em dia as ${I.late} leitura${I.late>1?'s':''} pendente${I.late>1?'s':''}.</p>`:''}</div>`}
+  const s=I.td,idx=I.L.indexOf(s)+1,first=[...s.ch,...s.p].find(k=>!kDone(k));
+  return `<div class="card today${I.todayDone?' ok':''}"><p class="small muted" style="margin:0">${fmtD(t,{weekday:'long',day:'numeric',month:'long'})} · leitura ${idx} de ${I.L.length}</p>
+   <h2>${I.todayDone?'✓ Estudo de hoje concluído':'Seu estudo de hoje'}</h2><div class="pcs">${chipList(s)}</div>
+   <div class="tmbar"><span>⏱ ${minTxt(tm)} de ${P.min} min</span><div class="t"><em style="width:${Math.min(100,tm/goal*100)}%"></em></div></div>
+   ${compact?'':howTo(s,P.min)}
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">${first&&!I.todayDone?`<a class="btn" href="#${first}">Começar: ${esc(rangeTxt([first]))}</a>`:''}${compact?'<a class="btn ghost" href="#progresso">Ver meu plano</a>':I.todayDone?'':`<button class="btn ghost" id="pDone">Concluí o estudo de hoje</button>`}</div></div>`}
+function weekStrip(I){const t=today(),d0=pd(t);d0.setDate(d0.getDate()-((d0.getDay()+6)%7));const m=new Map(I.L.map(s=>[s.d,s]));
+  return `<div class="wk">${Array.from({length:7},(_,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);const k=ds(d),s=m.get(k),st=!s?'rest':sDone(s)?'done':k<t?'miss':'plan';
+    return `<div class="${st}${k===t?' now':''}"><span>${WD[d.getDay()]}</span><i>${st==='done'?'✓':st==='miss'?'!':d.getDate()}</i></div>`}).join('')}</div>`}
+function timeCard(){const tm=S.tm||{},t=today(),P=S.plan;let wk=0,tot=0,nd=0;const d0=pd(t);d0.setDate(d0.getDate()-((d0.getDay()+6)%7));const w0=ds(d0);
+  for(const k in tm){tot+=tm[k];if(tm[k]>=60)nd++;if(k>=w0)wk+=tm[k]}
+  const days=Array.from({length:14},(_,i)=>addD(t,i-13)),mx=Math.max(P.min*60,...days.map(k=>tm[k]||0));
+  return `<div class="card"><h2>Tempo de estudo</h2><p class="muted small">Contado sozinho enquanto você lê um capítulo, o dicionário ou a busca. Pausa após 3 minutos sem uso.</p>
+   <div class="tstat"><div><b>${minTxt(tm[t]||0)}</b>hoje</div><div><b>${minTxt(wk)}</b>esta semana</div><div><b>${minTxt(tot)}</b>no total</div><div><b>${nd?minTxt(tot/nd):'0 min'}</b>média por dia</div></div>
+   <div class="tch" aria-label="Minutos nos últimos 14 dias">${days.map(k=>`<div title="${fmtD(k)}: ${minTxt(tm[k]||0)}"><em style="height:${(tm[k]||0)/mx*100}%" class="${(tm[k]||0)>=P.min*60?'hit':''}"></em><span>${pd(k).getDate()}</span></div>`).join('')}</div>
+   <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-addt="10">+10 min estudados fora do app</button></div></div>`}
+function remindCard(){const P=S.plan,perm='Notification' in window?Notification.permission:'no';
+  return `<div class="card"><h2>Lembrete de estudo</h2><p class="muted small">Todo dia de estudo às <b>${P.hora}</b> (${P.wd.length===7?'todos os dias':P.wd.map(i=>WD[i]).join(', ')}).</p>
+   <label class="small" style="display:flex;align-items:center;gap:8px;font-weight:800">Horário <input type="time" id="pHora" value="${P.hora}" style="width:auto"></label>
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+    <a class="btn ghost sm" href="${gcalUrl()}" target="_blank" rel="noopener">📅 Google Agenda</a><button class="btn ghost sm" id="pIcs">📲 Agenda do celular (.ics)</button>
+    ${perm==='granted'?'<span class="small" style="color:var(--ok);font-weight:800;align-self:center">✓ Avisos ativos neste aparelho</span>':perm==='no'?'':`<button class="btn ghost sm" id="pNotif">🔔 Avisar neste aparelho</button>`}</div>
+   <p class="small muted" style="margin-bottom:0">A agenda avisa mesmo com o app fechado. O aviso do aparelho aparece enquanto o app estiver aberto.</p></div>`}
+function schedCard(I){const t=today(),by={};I.L.forEach(s=>{const k=s.d.slice(0,7);(by[k]=by[k]||[]).push(s)});
+  return `<div class="card"><h2>Cronograma completo</h2><p class="muted small">${I.L.length} leituras de ${fmtD(S.plan.start,{day:'numeric',month:'short',year:'numeric'})} a ${fmtD(I.L[I.L.length-1].d,{day:'numeric',month:'short',year:'numeric'})}.</p>
+   ${Object.entries(by).map(([m,L])=>{const dn=L.filter(sDone).length;return `<details class="mon"${m===t.slice(0,7)?' open':''}><summary><b>${pd(m+'-01').toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</b><span>${dn}/${L.length}</span></summary>
+    ${L.map(s=>{const d=sDone(s),st=d?'d':s.d<t?'m':s.d===t?'n':'';return `<div class="srow ${st}"><span>${fmtD(s.d)}</span><a href="#${[...s.ch,...s.p].find(k=>!kDone(k))||s.ch[0]}">${esc(sTxt(s))}</a><i>${d?'✓':st==='m'?'atrasada':''}</i></div>`}).join('')}</details>`}).join('')}</div>`}
+function vPlan(){if(pw||!S.plan)return vWizard();const P=S.plan,I=planInfo(),diff=I.done-I.exp;
+  const stt=I.late?`<span class="tag late">${I.late} leitura${I.late>1?'s':''} atrasada${I.late>1?'s':''}</span>`:diff>0?`<span class="tag ok">${diff} adiantada${diff>1?'s':''}</span>`:'<span class="tag ok">Em dia</span>';
+  return `${motiv(I)}${todayCard(I)}
+   ${I.late?`<div class="card latebox"><h2>Para pôr em dia</h2>${I.lateL.slice(0,4).map(s=>`<div class="lrow"><span class="small muted">${fmtD(s.d)}</span><div class="pcs">${chipList(s)}</div></div>`).join('')}${I.late>4?`<p class="small muted">e mais ${I.late-4}.</p>`:''}<p class="small">Pode ler essas leituras quando tiver tempo, ou redistribuir tudo o que falta até ${fmtD(P.end,{day:'numeric',month:'long',year:'numeric'})}.</p><button class="btn ghost" id="pRebase">Reorganizar a partir de hoje</button></div>`:''}
+   <div class="card"><h2>Acompanhamento</h2><p style="margin:4px 0 10px">${stt}</p>${weekStrip(I)}
+    <div class="bars" style="margin-top:12px"><div class="l" style="--c:var(--acc)"><span>Leituras</span><div class="t"><em style="width:${I.done/I.L.length*100}%"></em></div><span class="n">${I.done}/${I.L.length}</span></div>
+    <div class="l" style="--c:var(--ok)"><span>Capítulos</span><div class="t"><em style="width:${I.pct}%"></em></div><span class="n">${Math.round(I.pct)}%</span></div></div>
+    <p class="small muted" style="margin-bottom:0">${esc(PORD[P.order][0])} · ${P.min} min por dia · término previsto em ${fmtD(I.L[I.L.length-1].d,{day:'numeric',month:'long',year:'numeric'})}</p></div>
+   ${timeCard()}${remindCard()}${schedCard(I)}
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin:14px 0"><button class="btn ghost" id="pEdit">Ajustar o plano</button><button class="btn ghost" id="pDel">Excluir o plano</button></div>`}
+function planCreate(){const L=planLists(pw.order),P={order:pw.order,dur:pw.dur,wd:[...pw.wd].sort(),min:pw.min,hora:pw.hora,start:pw.start,end:addD(pw.start,pw.dur-1),m:L.m,p:L.p,mk:{},created:Date.now(),v:1};
+  if(S.plan){P.mk=S.plan.mk||{};P.created=S.plan.created}S.plan=P;SESS_K='';pw=null;save();toast('Plano pronto! Sua primeira leitura já está na tela.');render();window.scrollTo(0,0)}
+function planRebase(){const P=S.plan,end=P.end>addD(today(),6)?P.end:addD(today(),Math.max(30,Math.round(P.dur*(1-planInfo().pct/100))));
+  P.m=P.m.filter(k=>!kDone(k));P.p=P.p.filter(k=>!kDone(k));P.start=today();P.end=end;P.v=(P.v||0)+1;P.mk={};SESS_K='';save();toast('Plano reorganizado a partir de hoje');render()}
+function planEvents(e){const b=e.target.closest('[data-pw]');if(b){const [k,v]=b.dataset.pw.split(':');
+    if(k==='wd'){const i=+v;pw.wd=pw.wd.includes(i)?pw.wd.filter(x=>x!==i):[...pw.wd,i]}else if(k==='order'){pw.order=v;const ok=(v==='nt'?[30,90,180,365]:[90,180,365,730]);if(!ok.includes(pw.dur))pw.dur=v==='nt'?90:365}else pw[k]=+v||v;render();return true}
+  const id=e.target.closest('button,a')&&e.target.closest('button,a').id;
+  if(id==='pwGo'){planCreate();return true}
+  if(id==='pwCancel'){pw=null;render();return true}
+  if(id==='pEdit'){pw=pwDefault();render();window.scrollTo(0,0);return true}
+  if(id==='pDel'){if(confirmDel(e.target.closest('#pDel')))return true;S.plan=null;pw=null;save();toast('Plano excluído');render();return true}
+  if(id==='pDone'){S.plan.mk=S.plan.mk||{};S.plan.mk[today()]=1;touchDay();save();toast('Muito bem! Estudo de hoje concluído.');render();return true}
+  if(id==='pRebase'){planRebase();return true}
+  if(id==='pIcs'){saveIcs();return true}
+  if(id==='pNotif'){Notification.requestPermission().then(p=>{toast(p==='granted'?'Avisos ativados':'O navegador não permitiu avisos aqui. Use a agenda.');render()}).catch(()=>toast('O navegador não permitiu avisos aqui. Use a agenda.'));return true}
+  const at=e.target.closest('[data-addt]');if(at){S.tm=S.tm||{};S.tm[today()]=(S.tm[today()]||0)+60*at.dataset.addt;touchDay();save();toast('+'+at.dataset.addt+' min registrados');render();return true}
+  return false}
+window.PL={get S(){return S},TRILHA,planLists,planInfo,sTxt,sVerses,addD,today,planRemind,icsFile,gcalUrl,tmToday,save,render,reset:()=>{SESS_K=''}};
+let DLS;if(window.claude&&claude.use)claude.use('downloads').then(d=>{DLS=d}).catch(()=>{DLS=null});
+function saveIcs(){const txt=icsFile(),ok=()=>toast('Abra o arquivo para adicionar o lembrete à agenda');
+  if(DLS){DLS.save({filename:'estudo-biblico.ics',data:txt}).then(ok).catch(()=>toast('Download cancelado. Você pode usar o Google Agenda.'));return}
+  if(window.claude){toast('Download indisponível aqui. Use o Google Agenda.');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='estudo-biblico.ics';document.body.appendChild(a);a.click();a.remove();ok()}
+function confirmDel(btn){if(btn.dataset.ok)return false;btn.dataset.ok=1;btn.textContent='Toque de novo para excluir';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.ok;btn.textContent='Excluir o plano'}},4000);return true}
+function planChange(e){if(e.target.id==='pwStart'&&e.target.value){pw.start=e.target.value<today()?today():e.target.value;render();return true}
+  if(e.target.id==='pwHora'&&e.target.value){pw.hora=e.target.value;return true}
+  if(e.target.id==='pHora'&&e.target.value){S.plan.hora=e.target.value;S.plan.lastN=null;save();toast('Lembrete às '+e.target.value);render();return true}return false}
+
+/* ---- quiz: [nível b|i|a, pergunta, [certa, errada, errada, errada], referência, explicação] ---- */
+const QZQ=[
+['b','Quem construiu a arca para escapar do dilúvio?',['Noé','Abraão','Moisés','Davi'],'genesis-6:14','Deus mandou Noé construir a arca para salvar sua família e os animais.'],
+['b','Segundo Gênesis, em quantos dias Deus fez a criação antes de descansar?',['Seis','Sete','Cinco','Quarenta'],'genesis-2:2','Deus criou em seis dias e no sétimo descansou.'],
+['b','Como se chamava o primeiro homem?',['Adão','Abel','Sete','Noé'],'genesis-2:20','Adão foi o primeiro homem, formado do pó da terra.'],
+['b','Quem matou Abel?',['Caim, seu irmão','Sete, seu irmão','Lameque','Esaú'],'genesis-4:8','Caim, com inveja, atacou e matou o irmão Abel.'],
+['b','Quem Deus chamou para tirar Israel do Egito?',['Moisés','Josué','Arão','José'],'exodo-3:10','Na sarça ardente, Deus enviou Moisés ao faraó.'],
+['b','Quantos mandamentos ("dez dizeres") Deus deu a Moisés no Sinai?',['Dez','Doze','Sete','Quarenta'],'exodo-34:28','São os Dez Mandamentos, escritos em tábuas de pedra.'],
+['b','Quem venceu o gigante Golias?',['Davi','Saul','Sansão','Jônatas'],'1-samuel-17:50','Davi, ainda jovem, venceu Golias com uma funda e uma pedra.'],
+['b','Qual profeta foi engolido por um grande peixe?',['Jonas','Elias','Daniel','Amós'],'jonas-1:17','Jonas fugiu de Deus e passou três dias dentro do peixe.'],
+['b','Em que cidade Jesus nasceu?',['Belém','Nazaré','Jerusalém','Cafarnaum'],'mateus-2:1','Jesus nasceu em Belém da Judeia, a cidade de Davi.'],
+['b','Quem batizou Jesus no rio Jordão?',['João Batista','Pedro','André','Tiago'],'mateus-3:13','Jesus foi da Galileia ao Jordão para ser batizado por João.'],
+['b','Quantos apóstolos Jesus escolheu?',['Doze','Sete','Setenta','Dez'],'marcos-3:14','Jesus escolheu doze para estarem com Ele e para pregar.'],
+['b','Qual discípulo negou Jesus três vezes?',['Pedro','Judas','Tomé','João'],'mateus-26:75','Pedro lembrou da palavra de Jesus e chorou amargamente.'],
+['b','Quem traiu Jesus com um beijo?',['Judas Iscariotes','Pedro','Tomé','Barrabás'],'mateus-26:48','Judas combinou um beijo como sinal para os soldados.'],
+['b','Perto de qual cidade Jesus foi crucificado?',['Jerusalém','Belém','Nazaré','Roma'],'joao-19:20','O lugar da crucificação ficava perto da cidade de Jerusalém.'],
+['b','Em que dia Jesus ressuscitou?',['No terceiro dia','No sétimo dia','No quadragésimo dia','No dia seguinte'],'lucas-24:7','Jesus havia anunciado que ressuscitaria ao terceiro dia.'],
+['b','Qual é o primeiro livro da Bíblia?',['Gênesis','Êxodo','Mateus','Salmos'],'genesis-1:1','Gênesis quer dizer "origem": começa com a criação.'],
+['b','Qual é o último livro da Bíblia?',['Apocalipse','Judas','Malaquias','Atos'],'apocalipse-22:21','Apocalipse fecha a Bíblia com a esperança da nova criação.'],
+['b','Quantos livros tem a Bíblia usada neste app?',['66','73','39','27'],'','São 39 livros no Antigo e 27 no Novo Testamento. Algumas tradições cristãs incluem outros livros.'],
+['b','Quantos livros tem o Novo Testamento?',['27','39','22','12'],'','De Mateus a Apocalipse são 27 livros.'],
+['b','Em qual Salmo está "O SENHOR é meu pastor"?',['Salmo 23','Salmo 1','Salmo 91','Salmo 119'],'salmos-23:1','O Salmo 23 apresenta Deus como o pastor que cuida.'],
+['b','Quem foi lançado na cova dos leões?',['Daniel','Davi','José','Jeremias'],'daniel-6:16','Daniel continuou orando e Deus o livrou dos leões.'],
+['b','Quem foi vendido como escravo pelos próprios irmãos?',['José','Benjamim','Isaque','Moisés'],'genesis-37:28','Os irmãos venderam José a mercadores que iam para o Egito.'],
+['b','Quem era o pai de Isaque?',['Abraão','Jacó','Ló','Noé'],'genesis-21:3','Isaque foi o filho prometido a Abraão e Sara.'],
+['b','Como se chamava a esposa de Abraão?',['Sara','Rebeca','Raquel','Lia'],'genesis-17:15','Deus mudou o nome de Sarai para Sara.'],
+['b','Que sinal Deus deu a Noé depois do dilúvio?',['Um arco nas nuvens (arco-íris)','Uma pomba branca','Uma estrela','Uma coluna de fogo'],'genesis-9:13','O arco nas nuvens é o sinal da aliança com Noé.'],
+['b','Que alimento Deus mandou do céu para Israel no deserto?',['Maná','Figos','Peixes','Trigo'],'exodo-16:15','Era o maná, o pão que Deus dava a cada manhã.'],
+['b','Que mar Deus abriu para Israel atravessar?',['Mar Vermelho','Mar Morto','Mar da Galileia','Mar Mediterrâneo'],'exodo-15:4','Israel atravessou o mar Vermelho a pé enxuto.'],
+['b','Qual juiz tinha grande força ligada ao seu cabelo comprido?',['Sansão','Gideão','Saul','Absalão'],'juizes-16:17','Sansão era nazireu: a navalha nunca havia passado em sua cabeça.'],
+['b','Qual rei pediu a Deus sabedoria para governar?',['Salomão','Davi','Saul','Ezequias'],'1-reis-3:9','Salomão pediu um coração entendido para julgar o povo.'],
+['b','Qual profeta subiu ao céu num redemoinho?',['Elias','Eliseu','Isaías','Enoque'],'2-reis-2:11','Elias foi levado num redemoinho, diante de Eliseu.'],
+['b','Qual foi o primeiro sinal de Jesus, em Caná?',['Transformou água em vinho','Multiplicou pães','Andou sobre o mar','Curou um cego'],'joao-2:9','Numa festa de casamento em Caná, a água virou vinho.'],
+['b','Na multiplicação, havia cinco pães e quantos peixes?',['Dois','Cinco','Sete','Doze'],'joao-6:9','Um menino tinha cinco pães de cevada e dois peixinhos.'],
+['b','Quem Jesus ressuscitou em Betânia, quatro dias depois de sepultado?',['Lázaro','Jairo','Estêvão','Zaqueu'],'joao-11:43','Jesus clamou: "Lázaro, sai fora."'],
+['b','Qual cobrador de impostos subiu numa árvore para ver Jesus?',['Zaqueu','Mateus','Nicodemos','Barnabé'],'lucas-19:4','Zaqueu era baixo e subiu numa árvore (um sicômoro).'],
+['b','Qual oração Jesus ensinou aos discípulos?',['O Pai nosso','O Salmo 23','O cântico de Maria','A oração de Salomão'],'mateus-6:9','Jesus ensinou: "Pai nosso, que estás nos céus..."'],
+['b','Como se chamava a mãe de Jesus?',['Maria','Isabel','Marta','Ana'],'mateus-1:18','Maria estava prometida em casamento a José.'],
+['b','Em que cidade Jesus cresceu?',['Nazaré','Belém','Cafarnaum','Jericó'],'lucas-2:51','Jesus voltou com os pais para Nazaré e crescia em sabedoria.'],
+['b','Qual discípulo disse que só creria se visse as marcas dos cravos?',['Tomé','Filipe','Pedro','Mateus'],'joao-20:25','Tomé duvidou até ver Jesus ressuscitado.'],
+['b','Quem escreveu a maior parte das cartas do Novo Testamento?',['Paulo','Pedro','João','Tiago'],'romanos-1:1','Treze cartas levam o nome de Paulo, apóstolo dos gentios.'],
+['b','Qual era o outro nome do apóstolo Paulo?',['Saulo','Simão','Silas','Estêvão'],'atos-13:9','"Saulo, que também se chama Paulo".'],
+['b','Paulo encontrou Jesus no caminho para qual cidade?',['Damasco','Roma','Atenas','Antioquia'],'atos-9:3','Perto de Damasco, uma luz do céu o cercou.'],
+['b','O que aconteceu no dia de Pentecostes, em Atos 2?',['O Espírito Santo veio sobre os discípulos','Jesus nasceu','Jesus foi crucificado','O templo foi destruído'],'atos-2:4','Todos ficaram cheios do Espírito Santo e falaram em outras línguas.'],
+['b','Qual destes faz parte do fruto do Espírito, em Gálatas 5?',['Paciência','Riqueza','Fama','Força física'],'galatas-5:22','Amor, alegria, paz, paciência, benignidade, bondade, fidelidade...'],
+['b','Em qual livro está escrito "Deus é amor"?',['1 João','Gênesis','Provérbios','Atos'],'1-joao-4:8','"Aquele que não ama não conhece a Deus, porque Deus é amor."'],
+['b','Como se chamava a irmã de Moisés e Arão, chamada de profetisa?',['Miriã','Raabe','Débora','Ana'],'exodo-15:20','Miriã tomou um pandeiro e liderou as mulheres em louvor.'],
+['b','Quem liderou Israel quando os muros de Jericó caíram?',['Josué','Moisés','Gideão','Calebe'],'josue-6:20','O povo gritou, as trombetas tocaram e o muro caiu.'],
+['b','Qual mulher moabita foi bisavó do rei Davi?',['Rute','Orfa','Noemi','Ester'],'rute-4:17','Rute foi mãe de Obede, pai de Jessé, pai de Davi.'],
+['b','Qual rainha arriscou a vida para salvar os judeus na Pérsia?',['Ester','Vasti','Jezabel','A rainha de Sabá'],'ester-4:16','Ester disse: "se eu perecer, perecerei".'],
+['b','Qual homem perdeu filhos e bens, mas continuou fiel a Deus?',['Jó','Jonas','Jeremias','Ló'],'jo-1:21','Jó disse: "o SENHOR deu, e o SENHOR tomou".'],
+['b','Qual livro reúne ditados de sabedoria atribuídos a Salomão?',['Provérbios','Salmos','Rute','Lamentações'],'proverbios-1:1','"Provérbios de Salomão, filho de Davi, rei de Israel."'],
+['b','Quantas pragas Deus enviou sobre o Egito?',['Dez','Sete','Doze','Três'],'exodo-12:29','A décima praga, a morte dos primogênitos, levou o faraó a libertar Israel.'],
+['b','Que animal falou com o profeta Balaão?',['Uma jumenta','Uma serpente','Um corvo','Um leão'],'numeros-22:28','O SENHOR abriu a boca da jumenta de Balaão.'],
+['b','Que animal enganou Eva no jardim do Éden?',['A serpente','O leão','A raposa','O corvo'],'genesis-3:1','"A serpente era astuta, mais que todos os animais do campo".'],
+['b','Quem foi o primeiro rei de Israel?',['Saul','Davi','Salomão','Samuel'],'1-samuel-10:1','Samuel ungiu Saul como o primeiro rei.'],
+['b','Que instrumento Davi tocava para acalmar o rei Saul?',['Harpa','Trombeta','Flauta','Tambor'],'1-samuel-16:23','Davi tocava a harpa e Saul sentia alívio.'],
+['b','Qual rei governava a Judeia quando Jesus nasceu?',['Herodes','Davi','Salomão','Acabe'],'mateus-2:1','Jesus nasceu "nos dias do rei Herodes".'],
+['b','Quantos dias Jesus jejuou no deserto?',['Quarenta','Sete','Três','Doze'],'mateus-4:2','Depois de quarenta dias e quarenta noites, teve fome.'],
+['b','Qual discípulo andou sobre as águas ao encontro de Jesus?',['Pedro','João','André','Judas'],'mateus-14:29','Pedro andou sobre as águas, mas teve medo e começou a afundar.'],
+['b','Em qual evangelho Jesus diz "Eu sou o caminho, e a verdade, e a vida"?',['João','Marcos','Lucas','Mateus'],'joao-14:6','Essa é uma das sete frases "Eu sou" do evangelho de João.'],
+['b','Qual é o maior mandamento, segundo Jesus?',['Amar a Deus de todo o coração','Guardar o sábado','Dar o dízimo','Não matar'],'mateus-22:37','E o segundo é semelhante: amar o próximo como a si mesmo.'],
+['i','Quem sucedeu Moisés na liderança de Israel?',['Josué','Calebe','Arão','Eleazar'],'josue-1:2','Deus disse a Josué: "levanta-te, pois, agora, e passa este Jordão".'],
+['i','Quantas eram as tribos de Israel?',['Doze','Dez','Sete','Quarenta'],'genesis-49:28','Eram as doze tribos, dos doze filhos de Jacó.'],
+['i','Que nome Jacó recebeu depois de lutar até o amanhecer?',['Israel','Judá','Edom','Jesurum'],'genesis-32:28','Israel quer dizer algo como "luta com Deus".'],
+['i','Quem era o irmão gêmeo de Jacó?',['Esaú','Labão','Ismael','Rúben'],'genesis-25:26','Jacó nasceu segurando o calcanhar de Esaú.'],
+['i','Quem interpretou os sonhos do faraó sobre as vacas e as espigas?',['José','Daniel','Moisés','Arão'],'genesis-41:25','José anunciou sete anos de fartura e sete de fome.'],
+['i','Qual profetisa julgava Israel e chamou Baraque para a batalha?',['Débora','Jael','Miriã','Hulda'],'juizes-4:4','Débora julgava Israel debaixo de uma palmeira.'],
+['i','Com quantos homens Gideão venceu os midianitas?',['Trezentos','Três mil','Doze','Setenta'],'juizes-7:7','Deus reduziu o exército para que a vitória fosse dele.'],
+['i','Qual profeta ungiu Davi como rei?',['Samuel','Natã','Elias','Gade'],'1-samuel-16:13','Samuel ungiu Davi no meio de seus irmãos.'],
+['i','Qual profeta contou a Davi a parábola da ovelha, depois do pecado com Bate-Seba?',['Natã','Samuel','Gade','Elias'],'2-samuel-12:7','Natã disse a Davi: "Tu és aquele homem".'],
+['i','Quem construiu o primeiro templo em Jerusalém?',['Salomão','Davi','Zorobabel','Herodes'],'1-reis-6:14','Davi preparou os materiais, mas Salomão edificou a casa.'],
+['i','Depois da divisão do reino, quem foi o primeiro rei das tribos do norte (Israel)?',['Jeroboão','Roboão','Acabe','Jeú'],'1-reis-12:20','Dez tribos fizeram Jeroboão rei; Judá ficou com Roboão.'],
+['i','Qual rainha, esposa de Acabe, ameaçou Elias de morte?',['Jezabel','Atalia','Vasti','Mical'],'1-reis-19:2','Depois do Carmelo, Jezabel jurou matar Elias.'],
+['i','Em qual monte Elias desafiou os profetas de Baal?',['Carmelo','Sinai','Sião','Hermom'],'1-reis-18:19','No Carmelo, o fogo de Deus caiu sobre o altar de Elias.'],
+['i','Qual império destruiu Jerusalém e levou Judá ao exílio?',['Babilônia','Assíria','Pérsia','Egito'],'2-reis-25:8','O exército de Nabucodonosor queimou o templo.'],
+['i','Qual rei da Pérsia permitiu que os judeus voltassem para reconstruir o templo?',['Ciro','Nabucodonosor','Faraó Neco','Senaqueribe'],'esdras-1:1','Ciro publicou um decreto em todo o seu reino.'],
+['i','Quem liderou a reconstrução dos muros de Jerusalém?',['Neemias','Esdras','Zorobabel','Ageu'],'neemias-2:17','Neemias, copeiro do rei, voltou para reerguer os muros.'],
+['i','Como se chamavam os três amigos de Daniel lançados na fornalha?',['Sadraque, Mesaque e Abednego','Sem, Cam e Jafé','Pedro, Tiago e João','Calebe, Josué e Arão'],'daniel-3:12','Eles não adoraram a estátua de ouro e Deus os livrou do fogo.'],
+['i','Qual rei viu uma mão escrever na parede durante um banquete?',['Belsazar','Nabucodonosor','Dario','Ciro'],'daniel-5:5','Daniel interpretou a escrita: o reino seria tirado dele.'],
+['i','Qual profeta recebeu ordem de se casar com Gômer?',['Oseias','Amós','Joel','Miqueias'],'oseias-1:3','O casamento de Oseias ilustra o amor fiel de Deus por um povo infiel.'],
+['i','Qual profeta anunciou que de Belém sairia o governante de Israel?',['Miqueias','Isaías','Malaquias','Zacarias'],'miqueias-5:2','Mateus cita esta profecia no nascimento de Jesus.'],
+['i','Em qual livro está "Eis que a virgem conceberá"?',['Isaías','Jeremias','Daniel','Ezequiel'],'isaias-7:14','O filho seria chamado Emanuel, "Deus conosco".'],
+['i','Qual profeta teve a visão do vale de ossos secos?',['Ezequiel','Jeremias','Daniel','Joel'],'ezequiel-37:1','Os ossos voltam a viver: imagem da restauração de Israel.'],
+['i','Qual profeta ouviu: "Antes que te formasse no ventre eu te conheci"?',['Jeremias','Isaías','Samuel','João Batista'],'jeremias-1:5','Deus chamou Jeremias ainda jovem para ser profeta às nações.'],
+['i','Quem era o pai de João Batista?',['Zacarias','José','Simeão','Eli'],'lucas-1:13','O anjo anunciou ao sacerdote Zacarias o nascimento de João.'],
+['i','Qual governador romano entregou Jesus para ser crucificado?',['Pôncio Pilatos','Herodes Antipas','Félix','Festo'],'mateus-27:26','Pilatos soltou Barrabás e entregou Jesus.'],
+['i','Qual fariseu foi conversar com Jesus de noite?',['Nicodemos','José de Arimateia','Gamaliel','Simão'],'joao-3:1','Jesus disse a Nicodemos que era preciso nascer de novo.'],
+['i','Quem pediu o corpo de Jesus e o colocou em seu túmulo novo?',['José de Arimateia','Pedro','Lázaro','Zaqueu'],'mateus-27:57','José era um homem rico que também era discípulo.'],
+['i','Quem foi o primeiro mártir da igreja, apedrejado em Jerusalém?',['Estêvão','Tiago','Pedro','Paulo'],'atos-7:59','Estêvão orou pelos que o apedrejavam.'],
+['i','Quem foi escolhido para o lugar de Judas entre os doze?',['Matias','Barnabé','Silas','Timóteo'],'atos-1:26','A sorte caiu sobre Matias.'],
+['i','Quem acompanhou Paulo na primeira viagem missionária?',['Barnabé','Silas','Lucas','Timóteo'],'atos-13:2','O Espírito disse: "separai-me a Barnabé e a Saulo".'],
+['i','Em qual cidade os discípulos foram chamados cristãos pela primeira vez?',['Antioquia','Jerusalém','Roma','Éfeso'],'atos-11:26','Foi em Antioquia, onde Barnabé e Saulo ensinaram um ano inteiro.'],
+['i','Paulo chama Lucas de quê, em Colossenses?',['O médico amado','O pescador','O cobrador de impostos','O fabricante de tendas'],'colossenses-4:14','Lucas, tradicionalmente o autor do evangelho e de Atos, era médico.'],
+['i','Em qual ilha Paulo ficou depois do naufrágio?',['Malta','Creta','Chipre','Patmos'],'atos-28:1','Em Malta uma víbora o mordeu e ele não sofreu mal.'],
+['i','Em qual ilha João recebeu as visões do Apocalipse?',['Patmos','Malta','Creta','Chipre'],'apocalipse-1:9','João estava em Patmos por causa da palavra de Deus.'],
+['i','Para quantas igrejas da Ásia são as cartas do Apocalipse?',['Sete','Doze','Três','Dez'],'apocalipse-1:11','Éfeso, Esmirna, Pérgamo, Tiatira, Sardes, Filadélfia e Laodiceia.'],
+['i','Qual carta diz "o justo viverá pela fé" logo no capítulo 1?',['Romanos','Tiago','Judas','Filemom'],'romanos-1:17','Paulo cita Habacuque para falar da justiça que vem pela fé.'],
+['i','Qual capítulo é conhecido como "o capítulo do amor"?',['1 Coríntios 13','Romanos 8','João 3','Salmo 23'],'1-corintios-13:4','"O amor é paciente, é bondoso..."'],
+['i','Qual capítulo reúne a lista de heróis da fé?',['Hebreus 11','Romanos 12','Tiago 2','1 João 4'],'hebreus-11:1','Começa definindo a fé e passa por Abel, Noé, Abraão, Moisés e outros.'],
+['i','Qual carta Paulo escreveu pedindo que um senhor recebesse Onésimo como irmão?',['Filemom','Tito','Colossenses','Gálatas'],'filemom-1:10','Onésimo era um escravo que se converteu ao encontrar Paulo.'],
+['i','Qual carta diz que "a fé sem obras está morta"?',['Tiago','Romanos','Gálatas','Hebreus'],'tiago-2:26','Tiago mostra que a fé verdadeira aparece nas atitudes.'],
+['i','Em quais capítulos de Mateus está o Sermão do Monte?',['5 a 7','1 a 3','13 a 15','24 e 25'],'mateus-5:1','Começa com as bem-aventuranças e termina com a casa sobre a rocha.'],
+['i','Na parábola, quem socorreu o homem ferido no caminho de Jericó?',['Um samaritano','Um levita','Um sacerdote','Um fariseu'],'lucas-10:33','O samaritano teve compaixão: ele é o exemplo de próximo.'],
+['i','Na parábola do filho pródigo, o filho mais novo foi cuidar de que animais?',['Porcos','Ovelhas','Camelos','Bois'],'lucas-15:15','Cuidar de porcos era o fundo do poço para um judeu.'],
+['i','Quem orientou a filha a pedir a cabeça de João Batista?',['Herodias','Jezabel','Safira','Drusila'],'marcos-6:24','Herodias guardava rancor de João por denunciar seu casamento.'],
+['i','Qual casal mentiu sobre o preço de um terreno vendido?',['Ananias e Safira','Áquila e Priscila','Zacarias e Isabel','Abraão e Sara'],'atos-5:1','Eles fingiram entregar tudo à igreja, mas guardaram parte.'],
+['i','Qual casal fazia tendas e trabalhou com Paulo em Corinto?',['Áquila e Priscila','Ananias e Safira','Zacarias e Isabel','Boaz e Rute'],'atos-18:3','Paulo morou com eles, pois tinham o mesmo ofício.'],
+['i','De qual monte Moisés viu a terra prometida antes de morrer?',['Nebo','Sinai','Carmelo','Tabor'],'deuteronomio-34:1','Do alto do Nebo, Deus mostrou toda a terra a Moisés.'],
+['i','Quem foi a mãe de Samuel, que orou pedindo um filho?',['Ana','Penina','Isabel','Raquel'],'1-samuel-1:20','Ana chamou o filho de Samuel, dizendo: "Pois eu o pedi ao SENHOR".'],
+['i','Qual mulher de Jericó escondeu os espias de Israel?',['Raabe','Rute','Tamar','Dalila'],'josue-2:1','Raabe foi poupada e aparece depois na genealogia de Jesus.'],
+['i','Quem revelou aos filisteus o segredo da força de Sansão?',['Dalila','Jezabel','Raabe','Mical'],'juizes-16:18','Dalila insistiu até Sansão abrir o coração.'],
+['a','Qual rei de Salém e sacerdote do Deus Altíssimo abençoou Abrão?',['Melquisedeque','Jetro','Arão','Eli'],'genesis-14:18','Hebreus apresenta Melquisedeque como figura de Cristo.'],
+['a','Como se chamava o sogro de Moisés, sacerdote de Midiã?',['Jetro','Labão','Balaque','Eli'],'exodo-3:1','Moisés apascentava as ovelhas de Jetro quando viu a sarça.'],
+['a','Por quantos anos Israel peregrinou no deserto?',['Quarenta','Setenta','Doze','Quatrocentos'],'numeros-14:33','Um ano para cada dia em que os espias observaram a terra.'],
+['a','Quais filhos de Arão morreram ao oferecer fogo estranho?',['Nadabe e Abiú','Eleazar e Itamar','Hofni e Fineias','Corá e Datã'],'levitico-10:1','Eles ofereceram um fogo que Deus não havia ordenado.'],
+['a','Qual juiz fez um voto precipitado que atingiu sua filha?',['Jefté','Gideão','Sansão','Eúde'],'juizes-11:30','A história de Jefté é um alerta contra promessas impensadas.'],
+['a','Qual juiz canhoto livrou Israel de Eglom, rei de Moabe?',['Eúde','Otniel','Sangar','Tola'],'juizes-3:15','Eúde escondeu a espada do lado direito.'],
+['a','Quais eram os filhos de Eli que desonravam o santuário?',['Hofni e Fineias','Nadabe e Abiú','Joel e Abias','Malom e Quiliom'],'1-samuel-2:34','Os dois morreram no mesmo dia, como sinal anunciado a Eli.'],
+['a','Qual filho de Jônatas, aleijado dos pés, Davi acolheu à sua mesa?',['Mefibosete','Isbosete','Absalão','Amnom'],'2-samuel-9:6','Davi mostrou bondade por causa da amizade com Jônatas.'],
+['a','Quem comandava o exército de Davi?',['Joabe','Abner','Benaia','Amasa'],'2-samuel-8:16','Joabe, sobrinho de Davi, era o chefe do exército.'],
+['a','Qual filho de Davi se rebelou e ficou preso pela cabeça num carvalho?',['Absalão','Adonias','Amnom','Salomão'],'2-samuel-18:9','Absalão fugia montado numa mula quando ficou preso.'],
+['a','Qual profeta mandou Naamã se lavar sete vezes no Jordão?',['Eliseu','Elias','Natã','Isaías'],'2-reis-5:10','Naamã, comandante sírio, foi curado da lepra.'],
+['a','Em que reinado foi achado o livro da Lei no templo, levando a uma grande reforma?',['Josias','Ezequias','Manassés','Asa'],'2-reis-22:8','O sacerdote Hilquias achou o livro e Josias renovou a aliança.'],
+['a','Qual rei de Judá recebeu mais quinze anos de vida?',['Ezequias','Josias','Uzias','Acaz'],'2-reis-20:6','Ezequias orou chorando e Deus ouviu.'],
+['a','Qual rei de Judá ficou leproso ao queimar incenso no templo?',['Uzias','Acaz','Josafá','Joás'],'2-cronicas-26:19','Só os sacerdotes podiam queimar incenso.'],
+['a','Qual cidade o rei Onri comprou e fez capital do reino do norte?',['Samaria','Jerusalém','Hebrom','Berseba'],'1-reis-16:24','Samaria foi a capital de Israel até cair diante da Assíria.'],
+['a','Qual império tomou Samaria e levou as tribos do norte?',['Assíria','Babilônia','Pérsia','Egito'],'2-reis-17:6','Foi em 722 a.C., no nono ano do rei Oseias.'],
+['a','Quem criou Ester como filha?',['Mardoqueu, seu primo','Hamã','Neemias','Esdras'],'ester-2:7','Ester era órfã e Mardoqueu a tomou como filha.'],
+['a','Qual festa judaica nasceu da história de Ester?',['Purim','Páscoa','Tabernáculos','Pentecostes'],'ester-9:26','O nome vem de "pur", a sorte que Hamã lançou.'],
+['a','Qual escriba, perito na Lei de Moisés, subiu da Babilônia para ensinar o povo?',['Esdras','Neemias','Ageu','Zorobabel'],'esdras-7:6','Esdras dispôs o coração para estudar, praticar e ensinar a Lei.'],
+['a','Quem liderou com Jesua a reconstrução do altar depois do exílio?',['Zorobabel','Neemias','Mardoqueu','Gedalias'],'esdras-3:2','Zorobabel era descendente de Davi.'],
+['a','Quais profetas animaram o povo a reconstruir o templo?',['Ageu e Zacarias','Amós e Oseias','Joel e Naum','Isaías e Miqueias'],'esdras-5:1','As mensagens deles estão nos livros de Ageu e Zacarias.'],
+['a','Qual profeta era um dos pastores de Tecoa?',['Amós','Miqueias','Habacuque','Sofonias'],'amos-1:1','Amós não era de família de profetas: Deus o tirou do rebanho.'],
+['a','Para qual cidade Deus mandou Jonas pregar?',['Nínive','Társis','Babilônia','Damasco'],'jonas-1:2','Jonas fugiu para Társis, na direção oposta.'],
+['a','Qual livro profético tem um único capítulo e fala contra Edom?',['Obadias','Naum','Ageu','Joel'],'obadias-1:1','É o livro mais curto do Antigo Testamento.'],
+['a','Qual profeta escreveu "o justo viverá por sua fé"?',['Habacuque','Malaquias','Sofonias','Joel'],'habacuque-2:4','Paulo cita essa frase em Romanos e Gálatas.'],
+['a','Qual profeta anunciou que Deus enviaria o profeta Elias antes do grande dia do SENHOR?',['Malaquias','Zacarias','Ageu','Daniel'],'malaquias-4:5','Jesus aplicou essa promessa a João Batista.'],
+['a','Pedro explicou o Pentecostes citando qual profeta?',['Joel','Isaías','Amós','Zacarias'],'atos-2:16','"Eu derramarei do meu Espírito sobre toda carne".'],
+['a','Qual profeta anunciou que o exílio na Babilônia duraria setenta anos?',['Jeremias','Isaías','Ezequiel','Obadias'],'jeremias-29:10','Daniel leu essa profecia e orou pela volta do povo.'],
+['a','Qual profeta viu o Senhor num alto trono, cercado de serafins?',['Isaías','Ezequiel','Daniel','Jeremias'],'isaias-6:1','Foi no ano em que morreu o rei Uzias.'],
+['a','Qual sumo sacerdote presidiu o julgamento de Jesus?',['Caifás','Gamaliel','Ananias','Eli'],'mateus-26:57','Jesus foi levado à casa de Caifás, onde estavam os escribas.'],
+['a','Aos pés de qual mestre Paulo foi instruído na Lei?',['Gamaliel','Caifás','Nicodemos','Anás'],'atos-22:3','Gamaliel era um fariseu respeitado por todo o povo.'],
+['a','Quem explicou Isaías ao eunuco etíope e o batizou?',['Filipe','Estêvão','Pedro','Barnabé'],'atos-8:35','Filipe começou pela passagem que o eunuco lia.'],
+['a','Qual centurião de Cesareia mandou chamar Pedro?',['Cornélio','Júlio','Cláudio Lísias','Agabo'],'atos-10:1','Foi a primeira família de gentios a receber o Espírito Santo.'],
+['a','Qual vendedora de púrpura creu em Filipos?',['Lídia','Dorcas','Febe','Priscila'],'atos-16:14','O Senhor abriu o coração de Lídia para ouvir Paulo.'],
+['a','Qual discípula de Jope Pedro trouxe de volta à vida?',['Tabita, também chamada Dorcas','Lídia','Rode','Febe'],'atos-9:40','Pedro disse: "Tabita, levanta-te".'],
+['a','Qual jovem caiu de uma janela enquanto Paulo pregava em Trôade?',['Êutico','Timóteo','Tíquico','Trófimo'],'atos-20:9','Ele adormeceu, caiu do terceiro andar e foi levantado vivo.'],
+['a','Em que cidade Paulo discursou no Areópago?',['Atenas','Corinto','Éfeso','Roma'],'atos-17:22','Paulo partiu do altar "ao deus desconhecido".'],
+['a','Qual rei disse a Paulo: "Por pouco tu me convences a me tornar cristão"?',['Agripa','Félix','Festo','Herodes Antipas'],'atos-26:28','Paulo se defendeu diante do rei Agripa em Cesareia.'],
+['a','Em qual carta está "não há judeu nem grego... todos vós sois um em Cristo Jesus"?',['Gálatas','Romanos','Efésios','Colossenses'],'galatas-3:28','Em Cristo caem as barreiras entre povos, classes e sexos.'],
+['a','Em qual carta Paulo descreve a "armadura de Deus"?',['Efésios','Filipenses','1 Tessalonicenses','2 Timóteo'],'efesios-6:11','Cinturão da verdade, couraça da justiça, escudo da fé...'],
+['a','Paulo chama quem de "verdadeiro filho na fé"?',['Timóteo','Filemom','Silas','Apolo'],'1-timoteo-1:2','Timóteo recebeu duas cartas de Paulo.'],
+['a','Hebreus diz que Jesus é sacerdote segundo a ordem de quem?',['Melquisedeque','Arão','Levi','Zadoque'],'hebreus-5:6','A citação vem do Salmo 110.'],
+['a','No Apocalipse, quantos selos fecham o livro na mão daquele que está no trono?',['Sete','Doze','Quatro','Vinte e quatro'],'apocalipse-5:1','Só o Cordeiro é digno de abrir os selos.'],
+['a','Qual igreja do Apocalipse ouviu: "és morno, e nem frio nem quente"?',['Laodiceia','Sardes','Filadélfia','Éfeso'],'apocalipse-3:16','Laodiceia se achava rica, mas era pobre espiritualmente.'],
+['a','Quantos anciãos estão ao redor do trono, no Apocalipse?',['Vinte e quatro','Doze','Setenta','Sete'],'apocalipse-4:4','Eles se prostram e lançam suas coroas diante do trono.'],
+['a','Quem apareceu conversando com Jesus na transfiguração?',['Moisés e Elias','Abraão e Davi','Isaías e Jeremias','Enoque e Noé'],'mateus-17:3','Moisés representa a Lei e Elias, os Profetas.'],
+['a','Para qual região Deus mandou Abraão levar Isaque para oferecê-lo?',['Moriá','Sinai','Carmelo','Nebo'],'genesis-22:2','Deus proveu um carneiro no lugar de Isaque.'],
+['a','Quantos anos Abraão tinha quando Isaque nasceu?',['Cem','Setenta e cinco','Noventa','Cento e vinte'],'genesis-21:5','Sara tinha noventa anos: por isso o riso e o nome Isaque.'],
+['a','O que quer dizer o nome Emanuel?',['Deus conosco','Deus salva','Paz de Deus','Filho de Deus'],'mateus-1:23','Mateus traduz o nome ao citar Isaías 7.14.']
+];
+
+/* ---- quiz bíblico ---- */
+const QLV={b:['Básico','#1f9d6b',10,'Histórias e personagens mais conhecidos.'],i:['Intermediário','#2f6fde',20,'Reis, profetas, igreja primitiva e cartas.'],a:['Avançado','#9c1f4f',30,'Detalhes, nomes e passagens menos lidas.'],m:['Misto','#ff7a1a',0,'Um pouco de cada nível.']};
+const QRANK=[[0,'Iniciante'],[150,'Aprendiz'],[500,'Leitor dedicado'],[1200,'Estudioso'],[2500,'Conhecedor'],[5000,'Mestre das Escrituras']];
+let QZ=null;
+const qzS=()=>S.qz||(S.qz={pts:0,games:0,best:{},acc:{b:[0,0],i:[0,0],a:[0,0]},seen:{b:[],i:[],a:[]}});
+const qRank=p=>{let r=QRANK[0],n=null;for(const x of QRANK){if(p>=x[0])r=x;else{n=x;break}}return {r,n}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function qDraw(lv,n){const st=qzS(),ids=QZQ.map((q,i)=>[q,i]).filter(([q])=>q[0]===lv).map(x=>x[1]);let pool=ids.filter(i=>!st.seen[lv].includes(i));
+  if(pool.length<n){st.seen[lv]=[];pool=ids}return shuf(pool).slice(0,n)}
+function qStart(lv){const qs=lv==='m'?shuf([...qDraw('b',4),...qDraw('i',3),...qDraw('a',3)]):qDraw(lv,10);
+  QZ={lv,qs,i:0,pts:0,ok:0,combo:0,maxc:0,ans:null,wrong:[],t0:Date.now()};qOpts();save();render();window.scrollTo(0,0)}
+function qOpts(){const q=QZQ[QZ.qs[QZ.i]];QZ.op=shuf([0,1,2,3]);QZ.ans=null;QZ.t0=Date.now();QZ.gain=0;void q}
+function qAnswer(k){if(!QZ||QZ.ans!==null)return;const id=QZ.qs[QZ.i],q=QZQ[id],ok=k===0,st=qzS(),lv=q[0];QZ.ans=k;
+  st.acc[lv][1]++;if(!st.seen[lv].includes(id))st.seen[lv].push(id);
+  if(ok){QZ.ok++;QZ.combo++;QZ.maxc=Math.max(QZ.maxc,QZ.combo);st.acc[lv][0]++;const fast=Date.now()-QZ.t0<10000;
+    QZ.gain=QLV[lv][2]+Math.min(20,5*(QZ.combo-1))+(fast?5:0);QZ.fast=fast;QZ.pts+=QZ.gain}
+  else{QZ.combo=0;QZ.wrong.push(id)}
+  save();render();const nb=document.getElementById('qNext');nb&&nb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function qNext(){if(QZ.i<QZ.qs.length-1){QZ.i++;qOpts();render();window.scrollTo(0,0);return}
+  const st=qzS();st.pts+=QZ.pts;st.games++;QZ.rec=!(st.best[QZ.lv]>=QZ.pts);if(QZ.rec)st.best[QZ.lv]=QZ.pts;QZ.done=true;touchDay();save();render();window.scrollTo(0,0)}
+function qRef(r,txt){if(!r)return '';const [k,v]=r.split(':'),c=parseCh(k);return `<button class="qref" data-go="${k}:${v}">📖 ${txt||'Ler'} ${esc(refTxt(c.b,c.c,+v))}</button>`}
+function qStatsCard(){const st=qzS(),{r,n}=qRank(st.pts);
+  return `<div class="card qrank"><div class="qr1"><span class="qmedal" aria-hidden="true">🏅</span><div><p class="small muted" style="margin:0">Seu nível</p><h2 style="margin:2px 0">${r[1]}</h2><p class="small" style="margin:0"><b>${st.pts.toLocaleString('pt-BR')}</b> pontos · ${st.games} partida${st.games===1?'':'s'}</p></div></div>
+   ${n?`<div class="bars"><div class="l" style="--c:var(--acc)"><span>Próximo: ${n[1]}</span><div class="t"><em style="width:${(st.pts-r[0])/(n[0]-r[0])*100}%"></em></div><span class="n">${n[0]-st.pts}</span></div></div>`:''}
+   <h3 style="margin:12px 0 4px;font-size:16px">Seu conhecimento por nível</h3><div class="bars">${['b','i','a'].map(l=>{const [o,t]=st.acc[l],p=t?Math.round(o/t*100):0;return `<div class="l" style="--c:${QLV[l][1]}"><span>${QLV[l][0]}</span><div class="t"><em style="width:${p}%"></em></div><span class="n">${t?p+'%':'–'}</span></div>`}).join('')}</div>
+   <p class="small muted" style="margin-bottom:0">Percentual de acertos em todas as respostas de cada nível.</p></div>`}
+function vQuiz(){const st=qzS();
+  if(!QZ)return `<h1 style="font-size:clamp(30px,6vw,44px)">Quiz bíblico</h1><p class="muted">Teste o que você já sabe da Bíblia. São 10 perguntas sorteadas por partida, e cada resposta traz a explicação e o versículo.</p>
+   ${qStatsCard()}<h2 class="sec">Escolha o nível</h2><div class="qlv">${Object.entries(QLV).map(([k,v])=>`<button data-qlv="${k}" style="--c:${v[1]}"><b>${v[0]}</b><span>${v[3]}</span><i>${k==='m'?'10 a 30 pontos por acerto':v[2]+' pontos por acerto'}${st.best[k]?' · recorde '+st.best[k]:''}</i></button>`).join('')}</div>
+   <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">Como funciona a pontuação</h3><ul class="small" style="margin:0;padding-left:20px;line-height:1.6"><li>Cada acerto vale 10 (básico), 20 (intermediário) ou 30 pontos (avançado).</li><li>Acertos seguidos dão bônus: +5, +10, +15, até +20 por pergunta.</li><li>Respondeu certo em menos de 10 segundos? Mais +5.</li><li>As perguntas não se repetem até você ver todas do nível.</li></ul></div>`;
+  const L=QLV[QZ.lv];
+  if(QZ.done){const n=QZ.qs.length,p=QZ.ok/n,msg=p===1?'Perfeito! Você acertou tudo.':p>=.8?'Excelente! Você conhece bem esse conteúdo.':p>=.6?'Muito bom! Falta pouco para dominar este nível.':p>=.4?'Bom começo! Cada erro é uma passagem nova para estudar.':'Não desanime: errar faz parte de aprender. Leia as passagens abaixo e tente de novo.';
+    const acc=st.acc[QZ.lv]||[0,0],up=QZ.lv==='b'?'i':QZ.lv==='i'?'a':null;
+    return `<div class="card qend" style="--c:${L[1]}"><p class="small muted" style="margin:0">Quiz · ${L[0]}</p><div class="qscore">${QZ.ok}<span>/${n}</span></div><p class="qpts">+${QZ.pts} pontos${QZ.rec&&QZ.pts?' · <b>novo recorde!</b> 🎉':''}</p>
+     <p style="font-weight:800">${msg}</p><p class="small muted">Maior sequência de acertos: ${QZ.maxc}</p>
+     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-qlv="${QZ.lv}">Jogar de novo</button>${up&&p>=.8?`<button class="btn ok" data-qlv="${up}">Subir para ${QLV[up][0]}</button>`:''}<button class="btn ghost" id="qMenu">Escolher nível</button></div></div>
+     ${QZ.wrong.length?`<h2 class="sec">Para revisar</h2>${QZ.wrong.map(id=>{const q=QZQ[id];return `<div class="card qrev"><p style="margin:0 0 4px;font-weight:800">${esc(q[1])}</p><p class="small" style="margin:0 0 6px">Resposta: <b>${esc(q[2][0])}</b>. ${esc(q[4])}</p>${qRef(q[3])}</div>`}).join('')}`:''}
+     ${qStatsCard()}`}
+  const id=QZ.qs[QZ.i],q=QZQ[id],ql=QLV[q[0]],a=QZ.ans;
+  return `<div class="qtop"><button class="qx" id="qMenu" aria-label="Sair do quiz">✕</button><div class="qprog"><em style="width:${(QZ.i+(a!==null?1:0))/QZ.qs.length*100}%;background:${L[1]}"></em></div><b>${QZ.pts}</b></div>
+   <p class="small muted" style="margin:8px 0 4px">Pergunta ${QZ.i+1} de ${QZ.qs.length} · <span style="color:${ql[1]};font-weight:900">${ql[0]}</span>${QZ.combo>1?` · 🔥 ${QZ.combo} seguidas`:''}</p>
+   <h2 class="qq">${esc(q[1])}</h2>
+   <div class="qops">${QZ.op.map(k=>{const cl=a===null?'':k===0?'right':k===a?'wrong':'dim';return `<button data-qa="${k}" class="${cl}" ${a!==null?'disabled':''}>${esc(q[2][k])}${a!==null&&k===0?' ✓':a===k&&k!==0?' ✕':''}</button>`}).join('')}</div>
+   ${a===null?'':`<div class="card qexp ${a===0?'ok':'no'}"><p class="qres">${a===0?`Certo! <span>+${QZ.gain}${QZ.fast?' (com bônus de rapidez)':''}</span>`:'Não foi dessa vez.'}</p><p style="margin:4px 0 8px">${a===0?'':`A resposta é <b>${esc(q[2][0])}</b>. `}${esc(q[4])}</p>${qRef(q[3])}</div>
+   <button class="btn" id="qNext" style="width:100%;margin-top:12px">${QZ.i<QZ.qs.length-1?'Próxima pergunta':'Ver resultado'}</button>`}`}
+function quizEvents(e){const l=e.target.closest('[data-qlv]');if(l){qStart(l.dataset.qlv);return true}
+  const a=e.target.closest('[data-qa]');if(a){qAnswer(+a.dataset.qa);return true}
+  if(e.target.closest('#qNext')){qNext();return true}
+  if(e.target.closest('#qMenu')){QZ=null;render();return true}
+  return false}
+function quizHome(){const st=qzS(),{r}=qRank(st.pts);return `<div class="card qhome"><h2>Quiz bíblico</h2><p class="muted small" style="margin:4px 0 10px">Teste seu conhecimento em 3 níveis e ganhe pontos.</p><p style="margin:0 0 10px">🏅 <b>${r[1]}</b> · ${st.pts.toLocaleString('pt-BR')} pontos</p><a class="btn" href="#quiz">Jogar agora</a></div>`}
+
+/* ---- como você está? sentimento + palavra bíblica ---- */
+const FEEL={
+ triste:['😢','Triste','#2f6fde','Sua tristeza importa para Deus. Não precisa fingir que está tudo bem: Ele está perto de quem tem o coração partido.','Senhor, tu vês o que estou sentindo. Consola meu coração e me dá esperança para hoje.','salmos-34:18 salmos-147:3 mateus-5:4 salmos-30:5 apocalipse-21:4 salmos-42:11'],
+ alegre:['😊','Alegre','#1f9d6b','Que bom! A alegria é um presente. Aproveite para agradecer e compartilhar esse bem com alguém hoje.','Obrigado, Senhor, por este dia e por cada coisa boa. Que minha alegria abençoe quem está perto de mim.','salmos-118:24 filipenses-4:4 salmos-16:11 salmos-100:2 1-tessalonicenses-5:16'],
+ chateado:['😕','Chateado','#c77700','Decepções pesam. Entregue a Deus o que te chateou: Ele cuida de você e pode trazer paz mesmo quando as coisas não saem como esperado.','Senhor, entrego a ti o que me chateou. Tira de mim a mágoa e me ajuda a confiar no teu cuidado.','salmos-55:22 romanos-8:28 salmos-37:5 isaias-41:10 efesios-4:32'],
+ raiva:['😠','Com raiva','#d64545','Sentir raiva é humano. Antes de agir, respire, ouça mais e fale menos. Deixe Deus acalmar o coração antes do fim do dia.','Senhor, acalma minha raiva. Me dá domínio sobre minhas palavras e um coração disposto a perdoar.','tiago-1:19-20 efesios-4:26 proverbios-15:1 salmos-37:8 efesios-4:31-32 colossenses-3:13'],
+ ansioso:['😟','Ansioso','#7a55e0','Respire fundo. Você não precisa resolver o amanhã hoje. Conte a Deus o que preocupa e deixe a paz dele guardar seu coração.','Senhor, coloco diante de ti tudo o que me preocupa. Guarda meu coração e minha mente com a tua paz.','filipenses-4:6-7 1-pedro-5:7 mateus-6:34 isaias-26:3 joao-14:27'],
+ medo:['😨','Com medo','#0f9aa8','Você não está sozinho diante do que assusta. Deus promete estar com você aonde quer que for.','Senhor, quando eu tiver medo, vou confiar em ti. Me dá coragem e segurança para seguir.','isaias-41:10 salmos-56:3 josue-1:9 2-timoteo-1:7 salmos-27:1 salmos-23:4'],
+ cansado:['😩','Cansado','#a15c1d','Descansar também é cuidar da vida. Jesus convida quem está cansado a encontrar descanso nele.','Senhor, estou cansado. Renova minhas forças e me ensina a descansar em ti.','mateus-11:28-29 isaias-40:29 isaias-40:31 galatas-6:9 2-corintios-4:16'],
+ grato:['🙏','Grato','#d6458f','Gratidão muda o olhar sobre o dia. Que tal escrever três motivos de agradecimento hoje?','Obrigado, Senhor, pela tua bondade que dura para sempre. Não quero esquecer nenhum dos teus benefícios.','salmos-107:1 1-tessalonicenses-5:18 salmos-103:2 salmos-100:4 tiago-1:17'],
+ sozinho:['😔','Sozinho','#5b6f9e','A solidão dói, mas Deus promete não deixar nem desamparar você. Se puder, procure hoje alguém de confiança para conversar.','Senhor, me sinto só. Fica comigo e coloca pessoas boas no meu caminho.','deuteronomio-31:8 joao-14:18 isaias-43:2 salmos-27:10 hebreus-13:5']};
+const FMAIN=['triste','alegre','chateado','raiva'],FMORE=['ansioso','medo','cansado','grato','sozinho'];
+const FKW={triste:['trist','chor','deprimid','depress','desanim','abatid','luto','saudade','pra baixo','infeliz','arrasad','mal hoje','sem esperanca','vazio'],
+ alegre:['feliz','alegr','content','animad','otim','maravilh','radiante','muito bem','estou bem','to bem','tudo bem','em paz','legal','bom dia'],
+ chateado:['chatead','decepcion','frustrad','magoad','magoa','incomodad','aborrecid','injustic','desapont','triste com'],
+ raiva:['raiva','irritad','odio','brav','furios','revoltad','irado','puto','com odio','estressado com'],
+ ansioso:['ansi','preocup','nervos','aflit','angusti','estress','inquiet','agonia','tens','apreensiv'],
+ medo:['medo','assust','apavor','insegur','receio','pavor','panico','temor'],
+ cansado:['cansad','exaust','esgotad','sem forca','fadiga','sem energia','desgastad'],
+ grato:['grat','agradec','abencoad','obrigad'],
+ sozinho:['sozinh','solid','abandon','isolad','ninguem','sem amigos','excluid']};
+const FCRISIS=['suicid','me matar','tirar minha vida','tirar a minha vida','nao quero mais viver','nao quero viver','quero morrer','acabar com tudo','acabar com a minha vida','me machucar','sumir de vez'];
+function feelDetect(t){const f=' '+foldStr(t).replace(/[^a-z ]/g,' ').replace(/\s+/g,' ')+' ';if(FCRISIS.some(k=>f.includes(k)))return {crisis:true,f:'triste'};
+  if(/ nao (estou|to|tou|ando|me sinto) (nada )?(bem|feliz|alegre|legal)/.test(f))return {f:'triste'};
+  const sc={};for(const k in FKW)sc[k]=FKW[k].reduce((a,w)=>a+(f.includes(w)?1:0),0);if(/ (bem|otimo|feliz) /.test(f)&&!sc.alegre)sc.alegre=1;
+  const best=Object.entries(sc).sort((a,b)=>b[1]-a[1]);return best[0][1]?{f:best[0][0],alt:best[1][1]?best[1][0]:null}:null}
+let FS=null;// {f, picks, crisis, txt, alt}
+const fRefs=f=>FEEL[f][5].split(' ');
+function feelPick(f,opts){const r=opts&&opts.crisis?['salmos-34:18','mateus-11:28','salmos-147:3']:shuf(fRefs(f)).slice(0,3);FS=Object.assign({f,picks:r,n:0},opts||{});
+  S.moods=S.moods||[];const t=today();S.moods=S.moods.filter(m=>m.d!==t);S.moods.push({d:t,f});if(S.moods.length>90)S.moods=S.moods.slice(-90);
+  S.feel=S.feel||{};S.feel.lastAns=t;save();
+  if(cur!=='sentimento')location.hash='sentimento';else{render();window.scrollTo(0,0)}}
+function fVerse(r){const [k,vv]=r.split(':'),c=parseCh(k),[a,z]=vv.split('-').map(Number),t=verses(c.b,c.c);
+  if(!t){needBook(c.b).then(()=>{if(cur==='sentimento')render()}).catch(()=>{});return `<div class="fv"><p class="muted">Carregando…</p></div>`}
+  const txt=t.slice(a-1,z||a).join(' ');return `<div class="fv"><p>“${esc(txt.charAt(0).toUpperCase()+txt.slice(1))}”</p><button data-go="${k}:${a}">${esc(refTxt(c.b,c.c,a,z))}</button></div>`}
+function feelBtns(list,big){return `<div class="fbtns${big?' big':''}${list.length===4?' four':''}">${list.map(k=>`<button data-feel="${k}" style="--c:${FEEL[k][2]}"><span>${FEEL[k][0]}</span>${FEEL[k][1]}</button>`).join('')}</div>`}
+function moodStrip(){const m=new Map((S.moods||[]).map(x=>[x.d,x.f])),t=today(),days=Array.from({length:14},(_,i)=>addD(t,i-13));
+  const cnt={};(S.moods||[]).filter(x=>x.d>=days[0]).forEach(x=>cnt[x.f]=(cnt[x.f]||0)+1);
+  return `<div class="card"><h2>Como você tem se sentido</h2><div class="mood">${days.map(d=>`<div title="${fmtD(d)}"><i>${m.has(d)?FEEL[m.get(d)][0]:'·'}</i><span>${pd(d).getDate()}</span></div>`).join('')}</div>
+   ${Object.keys(cnt).length?`<p class="small muted" style="margin:10px 0 0">Últimos 14 dias: ${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([f,n])=>FEEL[f][0]+' '+FEEL[f][1].toLowerCase()+' '+n+'×').join(' · ')}</p>`:'<p class="small muted" style="margin:10px 0 0">Responda todo dia para acompanhar seus sentimentos.</p>'}</div>`}
+function feelSettings(){const F=S.feel||{},perm='Notification' in window?Notification.permission:'no';
+  return `<div class="card"><h2>Pergunta diária</h2><p class="muted small">O app pergunta "Como você está hoje?" uma vez por dia, no horário que você escolher, e responde com uma palavra da Bíblia para o seu momento.</p>
+   <label class="small" style="display:flex;align-items:center;gap:8px;font-weight:800"><input type="checkbox" id="fOn" ${F.on!==false?'checked':''} style="width:22px;height:22px"> Perguntar todo dia às <input type="time" id="fHora" value="${F.hora||'12:00'}" style="width:auto;font:16px Nunito,sans-serif;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)"></label>
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">${perm==='granted'?'<span class="small" style="color:var(--ok);font-weight:800">✓ Avisos ativos neste aparelho</span>':perm==='no'?'':'<button class="btn ghost sm" id="fNotif">🔔 Ativar avisos neste aparelho</button>'}<a class="btn ghost sm" href="${feelGcal()}" target="_blank" rel="noopener">📅 Lembrete na Google Agenda</a></div>
+   <p class="small muted" style="margin-bottom:0">O aviso do aparelho aparece enquanto o app estiver aberto (em uma aba ou instalado). A agenda avisa mesmo com o app fechado.</p></div>`}
+function feelGcal(){const [hh,mm]=((S.feel||{}).hora||'12:00').split(':').map(Number),x=new Date(2000,0,1,hh,mm+10),p2=n=>String(n).padStart(2,'0'),h=p2(hh)+p2(mm),e=p2(x.getHours())+p2(x.getMinutes()),d=today().replace(/-/g,''),tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Sao_Paulo';
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Como você está hoje? (Palavra liberada)')+'&details='+encodeURIComponent('Abra o Palavra liberada, conte como você está e receba uma palavra da Bíblia para o seu momento.')+'&dates='+d+'T'+h+'00/'+d+'T'+e+'00&ctz='+encodeURIComponent(tz)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')}
+function vFeel(){if(!FS){const m=(S.moods||[]).find(x=>x.d===today());if(m)FS={f:m.f,picks:shuf(fRefs(m.f)).slice(0,3)}}let h=`<h1 style="font-size:clamp(30px,6vw,44px)">Como você está?</h1>`;
+  if(FS){const F=FEEL[FS.f];h+=`${FS.crisis?`<div class="card crisis"><h2>Você não está sozinho</h2><p>Se você está pensando em tirar a própria vida ou se machucar, fale agora com alguém. O <b>CVV</b> atende de graça, 24 horas, pelo telefone <a href="tel:188"><b>188</b></a> ou pelo chat em <a href="https://cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a>. Em perigo imediato, ligue <a href="tel:192"><b>192</b></a> (SAMU).</p><p style="margin-bottom:0">Procure também alguém de confiança: família, amigo, líder da sua comunidade ou um profissional de saúde.</p></div>`:''}
+   <div class="card fres" style="--c:${F[2]}"><div class="fhead"><span>${F[0]}</span><div><p class="small muted" style="margin:0">${FS.txt?'Entendi que você está':'Você está'}</p><h2 style="margin:0">${F[1]}</h2></div></div>
+    ${FS.txt&&FS.alt?`<p class="small muted">Também percebi: <button class="lnk" data-feel="${FS.alt}">${FEEL[FS.alt][1].toLowerCase()}</button>. Não era isso? Escolha abaixo.</p>`:FS.txt?'<p class="small muted">Não era isso? Escolha abaixo.</p>':''}
+    <p class="fmsg">${esc(F[3])}</p><h3>Palavras para o seu momento</h3>${FS.picks.map(fVerse).join('')}
+    <div class="fpray"><b>Uma oração para começar</b><p>${esc(F[4])}</p></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" id="fMore">Outras palavras</button><button class="btn ghost" id="fBack">Responder de novo</button></div></div>`}
+  h+=`<div class="card"><h2>${FS?'Mudou como você está?':'Como você está se sentindo agora?'}</h2>${feelBtns(FMAIN,true)}<p class="small muted" style="margin:12px 0 6px">Outros sentimentos</p>${feelBtns(FMORE)}
+   <p class="small muted" style="margin:14px 0 6px">Ou escreva com suas palavras</p><div class="fwrite"><input type="text" id="fTxt" placeholder="Ex.: estou preocupado com o trabalho" autocomplete="off" value="${esc(FS&&FS.txt||'')}"><button class="btn" id="fGo">Enviar</button></div></div>
+   ${moodStrip()}${feelSettings()}`;
+  return h}
+function feelHome(){const t=today(),m=(S.moods||[]).find(x=>x.d===t);
+  if(m){const F=FEEL[m.f];return `<div class="card fhome"><p style="margin:0">Hoje você está <b>${F[0]} ${F[1].toLowerCase()}</b>.</p><a class="btn ghost sm" href="#sentimento" style="margin-top:8px">Ver palavra para hoje</a></div>`}
+  return `<div class="card fhome"><h2>Como você está hoje?</h2><p class="muted small" style="margin:4px 0 10px">Conte e receba uma palavra da Bíblia para o seu momento.</p>${feelBtns(FMAIN)}<a class="small" href="#sentimento" style="display:inline-block;margin-top:10px;font-weight:800">Outros sentimentos ou escrever ›</a></div>`}
+function feelRemind(){const F=S.feel||{};if(F.on===false||F.lastAns===today()||F.lastAsk===today())return;const [h,m]=(F.hora||'12:00').split(':').map(Number),n=new Date();if(n.getHours()*60+n.getMinutes()<h*60+m)return;
+  F.lastAsk=today();S.feel=F;save();
+  try{if('Notification' in window&&Notification.permission==='granted'){const no=new Notification('Como você está hoje?',{body:'Toque para contar e receber uma palavra da Bíblia para o seu momento.',tag:'sentimento-'+today()});no.onclick=()=>{window.focus();location.hash='sentimento';no.close()}}}catch(e){}
+  if(cur!=='inicio'&&cur!==''&&cur!=='sentimento')toast('Como você está hoje? Conte no Início.')}
+function feelEvents(e){const f=e.target.closest('[data-feel]');if(f){feelPick(f.dataset.feel);return true}
+  const id=e.target.closest('button')&&e.target.closest('button').id;
+  if(id==='fGo'){const t=document.getElementById('fTxt').value.trim();if(!t){toast('Escreva como você está');return true}const r=feelDetect(t);
+    if(!r){toast('Não consegui entender. Escolha um dos sentimentos acima.');return true}feelPick(r.f,{txt:t,alt:r.alt,crisis:r.crisis});return true}
+  if(id==='fMore'){const all=fRefs(FS.f);let r=shuf(all.filter(x=>!FS.picks.includes(x))).slice(0,3);if(r.length<3)r=r.concat(shuf(FS.picks).slice(0,3-r.length));FS.picks=r;render();return true}
+  if(id==='fBack'){FS=null;render();window.scrollTo(0,0);return true}
+  if(id==='fNotif'){Notification.requestPermission().then(p=>{toast(p==='granted'?'Avisos ativados':'O navegador não permitiu avisos aqui. Use a agenda.');render()}).catch(()=>toast('O navegador não permitiu avisos aqui. Use a agenda.'));return true}
+  return false}
+window.PLF={feelDetect,feelRemind};
+function feelChange(e){if(e.target.id==='fOn'){S.feel=S.feel||{};S.feel.on=e.target.checked;save();toast(e.target.checked?'Pergunta diária ligada':'Pergunta diária desligada');return true}
+  if(e.target.id==='fHora'&&e.target.value){S.feel=S.feel||{};S.feel.hora=e.target.value;S.feel.lastAsk=null;save();toast('Vou perguntar às '+e.target.value);render();return true}return false}
+
+/* ---- palavras de ânimo ao longo do uso ---- */
+const ENCM=['Deus está com você neste momento.','Você está construindo algo bonito: um pouco da Palavra a cada dia.','Pausa rápida: respire e agradeça por algo de hoje.','A Palavra que você lê hoje vai te sustentar amanhã.','Você não precisa ter todas as respostas para seguir em frente.','Cada versículo lido é uma semente no coração.','Seja gentil com você mesmo hoje. Deus é.','Que esta palavra acompanhe o resto do seu dia.','Continue: constância vale mais que pressa.','Leve um versículo com você para o resto do dia.','Há esperança para hoje. Leia com calma.','Você é amado. Esse é o começo de tudo.'];
+const ENCD={on:true,every:60,max:3,quiet:true,day:'',n:0,use:0};
+const encS=()=>{if(!S.enc||!S.enc.v)S.enc=Object.assign({},ENCD,S.enc||{},{v:1});return S.enc};
+function encQuiet(){const E=encS(),h=new Date().getHours();return E.quiet&&(h>=22||h<7)}
+function encShow(title,msg,ref,kind){const E=encS(),t=today();if(E.day!==t){E.day=t;E.n=0}
+  if(kind!=='evento'&&(!E.on||E.n>=E.max||encQuiet()))return false;
+  if(kind!=='evento')E.n++;save();
+  const go=r=>{const [k,v]=r.split(':'),c=parseCh(k),tx=verses(c.b,c.c);return {k,v:+v,c,tx:tx?tx[v-1]:null}};
+  const fire=()=>{const R=ref?go(ref):null,body=msg+(R&&R.tx?'\n“'+hvText(R.tx,{b:R.c.b,c:R.c.c})+'” ('+refTxt(R.c.b,R.c.c,R.v)+')':'');
+    if(document.visibilityState==='hidden'&&'Notification' in window&&Notification.permission==='granted'&&!encQuiet()){
+      try{const n=new Notification(title,{body,tag:'animo'});n.onclick=()=>{window.focus();if(R)location.hash=R.k;n.close()};return}catch(e){}}
+    const b=document.getElementById('encb');b.style.setProperty('--c',kind==='evento'?'var(--ok)':'var(--acc)');
+    b.innerHTML=`<div class="eh"><span class="ei">📖</span><b>Palavra liberada</b><span>agora</span><button class="ex" aria-label="Fechar">✕</button></div><p class="et">${esc(title)}</p><p class="em">${esc(msg)}</p>${R&&R.tx?`<p class="ev">“${esc(hvText(R.tx,{b:R.c.b,c:R.c.c}))}” <button data-go="${R.k}:${R.v}">${esc(refTxt(R.c.b,R.c.c,R.v))}</button></p>`:''}`;
+    b.classList.add('show');clearTimeout(encShow.t);encShow.t=setTimeout(()=>b.classList.remove('show'),12000)};
+  const fire2=()=>{const tt=document.getElementById('toast');if(tt.classList.contains('show'))setTimeout(fire,1900);else fire()};
+  if(ref){const c=parseCh(ref.split(':')[0]);needBook(c.b).then(fire2).catch(fire2)}else fire2();return true}
+function encRandom(kind){const r=HVL[Math.floor(Math.random()*HVL.length)];return encShow('Uma palavra para você',ENCM[Math.floor(Math.random()*ENCM.length)],r.b+'-'+r.c+':'+r.v,kind)}
+function encTick(){const E=encS();if(!E.on||!E.every)return;E.use=(E.use||0)+15;if(E.use>=E.every*60){E.use=0;encRandom()}}
+function encAfterRead(ch){if(chState(ch.b,ch.c)!=='done')return;const E=encS(),k=ch.b+'-'+ch.c;if(E.lastCh===k)return;E.lastCh=k;
+  if(doneCh(ch.b)===BY[ch.b].n)encShow('Livro concluído! 🎉',`Você leu todo o livro de ${BY[ch.b].name}. Que conquista!`,'filipenses-1:6','evento');
+  else encShow('Capítulo concluído ✓',`Mais um passo: ${BY[ch.b].name} ${ch.c} lido. Continue assim!`,'galatas-6:9','evento')}
+function encStreak(){const n=streak(),E=encS();if([3,7,14,21,30,50,100,365].includes(n)&&E.lastStreak!==today()){E.lastStreak=today();save();encShow(`${n} dias seguidos! 🔥`,'Sua constância está fazendo diferença. Continue firme.','hebreus-12:1','evento')}}
+function encGoal(){const P=S.plan,E=encS();if(!P||E.lastGoal===today()||tmToday()<P.min*60)return;E.lastGoal=today();save();encShow('Meta de tempo cumprida ⏱',`Você completou ${P.min} minutos de estudo hoje. Muito bem!`,'salmos-1:1','evento')}
+function encWelcome(){const d=[...S.days].sort(),last=d.filter(x=>x<today()).pop();if(last&&last<addD(today(),-3)&&!d.includes(today()))setTimeout(()=>encShow('Que bom ter você de volta!','Não importa quanto tempo passou: hoje é um ótimo dia para recomeçar.','lamentacoes-3:22','evento'),2500)}
+function encSettings(){const E=encS(),perm='Notification' in window?Notification.permission:'no',ch=(k,v,l)=>`<button data-enc="${k}:${v}" class="${String(E[k])===String(v)?'on':''}">${l}</button>`;
+  return `<div class="card"><p class="muted small" style="margin-top:0">Enquanto você usa o app, chegam mensagens curtas com um versículo, e também quando você conclui um capítulo, um livro, a meta do dia ou uma sequência de dias.</p>
+   <label class="small" style="display:flex;align-items:center;gap:8px;font-weight:800"><input type="checkbox" id="eOn" ${E.on?'checked':''} style="width:22px;height:22px"> Receber palavras de ânimo</label>
+   <h3 style="font-size:15px;margin:12px 0 6px">Com que frequência (tempo de uso)</h3><div class="filters">${ch('every',30,'A cada 30 min')}${ch('every',60,'A cada 1 h')}${ch('every',120,'A cada 2 h')}</div>
+   <h3 style="font-size:15px;margin:6px 0 6px">No máximo por dia</h3><div class="filters">${ch('max',2,'2')}${ch('max',3,'3')}${ch('max',5,'5')}</div>
+   <label class="small" style="display:flex;align-items:center;gap:8px;font-weight:800;margin-top:6px"><input type="checkbox" id="eQuiet" ${E.quiet?'checked':''} style="width:22px;height:22px"> Silêncio das 22h às 7h</label>
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost sm" id="eTest">Ver um exemplo agora</button>${perm==='granted'?'<span class="small" style="color:var(--ok);font-weight:800;align-self:center">✓ Avisos ativos neste aparelho</span>':perm==='no'?'':'<button class="btn ghost sm" id="eNotif">🔔 Avisar também fora da tela</button>'}</div>
+   <p class="small muted" style="margin-bottom:0">Com o app aberto em outra aba ou minimizado, a mensagem chega como aviso do aparelho; na tela, aparece no topo. Avisos com o app totalmente fechado ficam para a versão final do site.</p></div>`}
+function encEvents(e){const c=e.target.closest('[data-enc]');if(c){const [k,v]=c.dataset.enc.split(':');encS()[k]=+v;save();render();return true}
+  const id=e.target.closest('button')&&e.target.closest('button').id;
+  if(id==='eTest'){encRandom('evento');return true}
+  if(id==='eNotif'){Notification.requestPermission().then(p=>{toast(p==='granted'?'Avisos ativados':'O navegador não permitiu avisos aqui.');render()}).catch(()=>toast('O navegador não permitiu avisos aqui.'));return true}
+  return false}
+function encChange(e){if(e.target.id==='eOn'){encS().on=e.target.checked;save();toast(e.target.checked?'Palavras de ânimo ligadas':'Palavras de ânimo desligadas');return true}
+  if(e.target.id==='eQuiet'){encS().quiet=e.target.checked;save();return true}return false}
+window.PLE={encRandom,encShow,encS,encTick};
+
+/* ---- conta (Supabase): login e sincronização do progresso ---- */
+// Ativa só quando config.js traz url e chave do Supabase (versão publicada). No protótipo, o app segue só com dados no aparelho.
+const PLC=(window.PLC&&window.PLC.url&&window.PLC.key)?window.PLC:null;
+let acctV={aNome:'',aEmail:''},SB=null,USER=null,PERFIL=null,syncSt='',lastSync=0,lastPull=0,acctMode='entrar',acctMsg='',acctBusy=false;
+function snapS(){return {read:Object.fromEntries(Object.entries(S.read||{}).map(([k,v])=>[k,JSON.stringify(v)])),favs:Object.fromEntries((S.favs||[]).map(f=>[String(f.id),JSON.stringify(f)])),k:Object.fromEntries(SYNCK.map(k=>[k,JSON.stringify(S[k]===undefined?null:S[k])]))}}
+// marca a hora de cada mudança, para juntar dois aparelhos sem perder nem ressuscitar dados
+function stampS(){const now=Date.now(),p=stampS.p;S.rt=S.rt||{};S.fdel=S.fdel||{};S.ts=S.ts||{};
+  if(p){for(const k of new Set([...Object.keys(p.read),...Object.keys(S.read||{})])){const b=S.read[k]?JSON.stringify(S.read[k]):undefined;if(p.read[k]!==b)S.rt[k]=now}
+    const cur=new Map((S.favs||[]).map(f=>[String(f.id),f]));for(const id in p.favs){const f=cur.get(id);if(!f)S.fdel[id]=now;else if(JSON.stringify(f)!==p.favs[id])f.up=now}
+    for(const k of SYNCK){if(p.k[k]!==JSON.stringify(S[k]===undefined?null:S[k]))S.ts[k]=now}}
+  stampS.p=snapS()}
+function mergeS(L,R){const o=Object.assign({},R,L),lt=L.rt||{},rt=R.rt||{},lr=L.read||{},rr=R.read||{};o.read={};o.rt={};
+  for(const k of new Set([...Object.keys(lr),...Object.keys(rr),...Object.keys(lt),...Object.keys(rt)])){const a=lt[k]||0,b=rt[k]||0;
+    const v=!a&&!b?[...new Set([...(lr[k]||[]),...(rr[k]||[])])].sort((x,y)=>x-y):a>=b?lr[k]:rr[k];if(v&&v.length)o.read[k]=v;if(a||b)o.rt[k]=Math.max(a,b)}
+  o.fdel=Object.assign({},R.fdel||{});for(const id in L.fdel||{})o.fdel[id]=Math.max(L.fdel[id],o.fdel[id]||0);
+  const fm=new Map();for(const f of [...(R.favs||[]),...(L.favs||[])]){const id=String(f.id),c=fm.get(id);if(!c||(f.up||f.at)>=(c.up||c.at))fm.set(id,f)}
+  o.favs=[...fm.values()].filter(f=>!(o.fdel[String(f.id)]>=(f.up||f.at)));
+  const la=L.resetAt||0,ra=R.resetAt||0,side=la>ra?[L]:ra>la?[R]:[L,R];o.resetAt=Math.max(la,ra)||undefined;
+  o.days=[...new Set(side.flatMap(x=>x.days||[]))].sort();o.tm={};side.forEach(x=>{for(const d in x.tm||{})o.tm[d]=Math.max(o.tm[d]||0,x.tm[d])});
+  o.ts={};for(const k of SYNCK){const a=(L.ts||{})[k]||0,b=(R.ts||{})[k]||0;o[k]=a>=b?(L[k]!==undefined?L[k]:R[k]):R[k];if(a||b)o.ts[k]=Math.max(a,b)}
+  if(Array.isArray(L.moods)||Array.isArray(R.moods)){const m=new Map();[...(R.moods||[]),...(L.moods||[])].forEach(x=>m.set(x.d,x));o.moods=[...m.values()].sort((a,b)=>a.d<b.d?-1:1).slice(-90)}
+  o.last=L.last||R.last;delete o.demo;return o}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+async function pull(){if(!SB||!USER)return;syncSt='sync';acctRefresh();
+  const {data,error}=await SB.from('progresso').select('dados,atualizado_em').eq('user_id',USER.id).maybeSingle();
+  if(error){syncSt='erro';acctRefresh();return}
+  if(S.demo){const rt=S.rt||{};S.favs=S.favs.filter(f=>f.id>2||f.up);['marcos-1','marcos-2','marcos-3'].forEach(k=>{if(!rt[k])delete S.read[k]});delete S.demo}
+  if(data&&data.dados&&Object.keys(data.dados).length)S=mergeS(S,data.dados);
+  saveLocal();stampS.p=snapS();SESS_K='';applyFs();lastPull=Date.now();await push();render()}
+async function push(){if(!SB||!USER)return;clearTimeout(syncLater.t);syncLater.t=0;
+  const {error}=await SB.from('progresso').upsert({user_id:USER.id,dados:S});syncSt=error?'erro':'ok';if(!error)lastSync=Date.now();acctRefresh()}
+function syncLater(){if(!SB||!USER||syncLater.t)return;const wait=Math.max(2500,20000-(Date.now()-lastSync));syncLater.t=setTimeout(push,wait)}
+document.addEventListener('visibilitychange',()=>{if(!SB||!USER)return;if(document.visibilityState==='hidden'){if(syncLater.t)push()}else if(Date.now()-lastPull>30000)pull()});
+function acctRefresh(){const b=document.getElementById('acctBtn');if(b){b.hidden=!PLC;const n=(PERFIL&&PERFIL.nome)||(USER&&USER.email)||'';b.innerHTML=USER?`<b>${esc(n.charAt(0).toUpperCase())}</b>`:b.dataset.ico;b.setAttribute('aria-label',USER?'Minha conta':'Entrar')}
+  if(cur==='conta')render()}
+async function loadPerfil(){if(!SB||!USER)return;const {data}=await SB.from('perfis').select('nome').eq('id',USER.id).maybeSingle();PERFIL=data||{nome:(USER.user_metadata||{}).nome||(USER.user_metadata||{}).full_name||''};acctRefresh()}
+async function sbInit(){if(!PLC)return;const b=document.getElementById('acctBtn');if(b){b.dataset.ico=b.innerHTML;b.hidden=false}
+  try{const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm');
+    SB=m.createClient(PLC.url,PLC.key,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    SB.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user||null,was=USER;USER=u;
+      if(ev==='PASSWORD_RECOVERY'){acctMode='nova-senha';location.hash='conta'}
+      if(u&&(!was||was.id!==u.id))setTimeout(()=>{pull();loadPerfil()},0);
+      if(!u){PERFIL=null;syncSt=''}acctRefresh()});
+    await SB.auth.getSession();
+    if(/[?&](code|error)=/.test(location.search)){const er=new URLSearchParams(location.search).get('error_description');history.replaceState(null,'',location.pathname+(location.hash||'#conta'));if(er){acctMsg='Não foi possível entrar: '+er;location.hash='conta'}}
+  }catch(e){syncSt='erro';acctMsg='Não foi possível conectar ao servidor de contas.';acctRefresh()}}
+const authErr=e=>{const m=String(e&&e.message||e);return /Invalid login credentials/i.test(m)?'E-mail ou senha incorretos.':/already registered|already been registered/i.test(m)?'Este e-mail já tem conta. Use "Entrar".':/Email not confirmed/i.test(m)?'Confirme seu e-mail pelo link que enviamos antes de entrar.':/at least 6|Password should/i.test(m)?'A senha precisa ter pelo menos 6 caracteres.':/rate limit|too many|security purposes/i.test(m)?'Muitas tentativas. Aguarde um minuto e tente de novo.':/invalid.*email|Unable to validate email/i.test(m)?'Confira o e-mail digitado.':'Não foi possível: '+m};
+const backTo=()=>location.origin+location.pathname;
+async function acctAct(kind){const val={};['aNome','aEmail','aSenha'].forEach(id=>{const e=document.getElementById(id);val[id]=e?e.value.trim():''});acctV.aNome=val.aNome||acctV.aNome;acctV.aEmail=val.aEmail||acctV.aEmail;const v=id=>val[id];
+  acctMsg='';acctBusy=true;const fb=app.querySelector('.aform');if(fb)fb.classList.add('busy');let r;
+  try{if(kind==='entrar')r=await SB.auth.signInWithPassword({email:v('aEmail'),password:v('aSenha')});
+    else if(kind==='criar'){if(v('aNome').length<2){acctMsg='Digite seu nome.';throw 0}r=await SB.auth.signUp({email:v('aEmail'),password:v('aSenha'),options:{data:{nome:v('aNome')},emailRedirectTo:backTo()}});
+      if(!r.error&&!r.data.session){acctMode='entrar';acctMsg='✓ Enviamos um link de confirmação para '+v('aEmail')+'. Abra o e-mail e toque no link para ativar a conta.'}}
+    else if(kind==='link'){r=await SB.auth.signInWithOtp({email:v('aEmail'),options:{emailRedirectTo:backTo()}});if(!r.error)acctMsg='✓ Enviamos um link de acesso para '+v('aEmail')+'. Abra o e-mail neste aparelho.'}
+    else if(kind==='esqueci'){r=await SB.auth.resetPasswordForEmail(v('aEmail'),{redirectTo:backTo()});if(!r.error)acctMsg='✓ Se houver conta com esse e-mail, enviamos um link para criar uma nova senha.'}
+    else if(kind==='nova-senha'){r=await SB.auth.updateUser({password:v('aSenha')});if(!r.error){acctMode='entrar';acctMsg='✓ Senha alterada.'}}
+    else if(kind==='google'){r=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:backTo()}})}
+    if(r&&r.error)acctMsg=authErr(r.error)}catch(e){if(e)acctMsg=acctMsg||authErr(e)}
+  acctBusy=false;render()}
+function vAcct(){const h=`<h1 style="font-size:clamp(30px,6vw,44px)">Minha conta</h1>`;
+  if(!PLC)return h+`<div class="card"><p>O login fica disponível na versão publicada do Palavra liberada. Neste protótipo, seu progresso fica salvo só neste aparelho.</p></div>`;
+  const msg=acctMsg?`<p class="amsg${acctMsg.startsWith('✓')?' ok':''}">${esc(acctMsg)}</p>`:'';
+  if(USER&&acctMode!=='nova-senha'){const st=syncSt==='erro'?'⚠️ Não foi possível sincronizar agora. Tentaremos de novo.':syncSt==='sync'?'Sincronizando…':lastSync?'✓ Tudo salvo na sua conta '+new Date(lastSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
+    return h+`<div class="card acct"><div class="fhead"><span class="av">${esc(((PERFIL&&PERFIL.nome)||USER.email||'?').charAt(0).toUpperCase())}</span><div><h2 style="margin:0">${esc((PERFIL&&PERFIL.nome)||'Sua conta')}</h2><p class="small muted" style="margin:2px 0 0">${esc(USER.email||'')}</p></div></div>
+     <p>Seu progresso (lidos, favoritos, plano, tempo, sentimentos e quiz) fica salvo na conta e aparece em qualquer aparelho em que você entrar.</p><p class="small" style="font-weight:800">${st}</p>${msg}
+     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost" id="aSync">Sincronizar agora</button><button class="btn ghost" id="aSair">Sair</button></div></div>
+     <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">Apagar meus dados</h3><p class="small muted">Apaga o progresso salvo na conta e neste aparelho. Para excluir a conta inteira, fale com o suporte.</p><div id="aDelBox"><button class="btn ghost sm" id="aDel">Apagar meu progresso da conta</button></div></div>`}
+  const m=acctMode,tab=(k,l)=>`<button data-am="${k}" class="${m===k?'on':''}">${l}</button>`;
+  const email=`<label>E-mail<input type="email" id="aEmail" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" value="${esc(acctV.aEmail)}"></label>`,senha=(ac)=>`<label>Senha<input type="password" id="aSenha" autocomplete="${ac}" placeholder="Pelo menos 6 caracteres"></label>`;
+  const forms={entrar:email+senha('current-password')+`<button class="btn" data-aa="entrar">Entrar</button><div class="alinks"><button class="lnk" data-am="esqueci">Esqueci a senha</button><button class="lnk" data-am="link">Entrar com link por e-mail</button></div>`,
+    criar:`<label>Seu nome<input type="text" id="aNome" autocomplete="name" placeholder="Como quer ser chamado" value="${esc(acctV.aNome)}"></label>`+email+senha('new-password')+`<button class="btn" data-aa="criar">Criar minha conta</button>`,
+    link:`<p class="small muted">Enviamos um link para o seu e-mail. Tocando nele, você entra sem senha.</p>`+email+`<button class="btn" data-aa="link">Enviar link</button>`,
+    esqueci:`<p class="small muted">Digite o e-mail da conta. Enviaremos um link para criar uma nova senha.</p>`+email+`<button class="btn" data-aa="esqueci">Enviar link</button>`,
+    'nova-senha':`<p class="small muted">Digite a nova senha.</p>`+senha('new-password')+`<button class="btn" data-aa="nova-senha">Salvar nova senha</button>`};
+  return h+`<div class="card acct"><p style="margin-top:0">Entre para salvar seu progresso na nuvem e usar o app em qualquer aparelho. O que você já marcou aqui vai junto para a conta.</p>
+   ${m==='nova-senha'?'':`<div class="filters">${tab('entrar','Entrar')}${tab('criar','Criar conta')}</div>`}<div class="aform${acctBusy?' busy':''}">${forms[m]||forms.entrar}</div>${msg}
+   ${PLC.google&&m!=='nova-senha'?`<div class="aor"><span>ou</span></div><button class="btn ghost gbtn" data-aa="google"><b>G</b> Continuar com Google</button>`:''}</div>`}
+window.PLA={get USER(){return USER},get SB(){return SB},get msg(){return acctMsg},get st(){return syncSt}};
+function acctCta(){if(!PLC||USER||S.hideAcct)return '';return `<div class="card acta"><p style="margin:0 0 10px"><b>Salve seu progresso na nuvem.</b> Crie sua conta grátis e continue de onde parou em qualquer aparelho.</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" href="#conta" data-am="criar">Criar conta</a><a class="btn ghost sm" href="#conta" data-am="entrar">Já tenho conta</a><button class="btn ghost sm" id="aLater">Agora não</button></div></div>`}
+function acctEvents(e){const am=e.target.closest('[data-am]');if(am){acctMode=am.dataset.am;acctMsg='';if(am.tagName!=='A')render();return am.tagName!=='A'}
+  const aa=e.target.closest('[data-aa]');if(aa){if(!acctBusy)acctAct(aa.dataset.aa);return true}
+  const id=e.target.closest('button')&&e.target.closest('button').id;
+  if(id==='aSair'){SB.auth.signOut().then(()=>{acctMsg='Você saiu. Seu progresso continua salvo na conta.';render()});return true}
+  if(id==='aSync'){pull();return true}
+  if(id==='aLater'){S.hideAcct=true;save();render();return true}
+  if(id==='aDel'){document.getElementById('aDelBox').innerHTML='<p><b>Apagar todo o progresso da conta e deste aparelho?</b></p><button class="btn" id="aDelYes" style="background:#d64545;color:#fff">Sim, apagar</button> <button class="btn ghost" id="aDelNo">Cancelar</button>';return true}
+  if(id==='aDelNo'){render();return true}
+  if(id==='aDelYes'){SB.from('progresso').delete().eq('user_id',USER.id).then(({error})=>{if(error){toast('Não foi possível apagar agora');return}S={read:{},favs:[],last:null,days:[],fs:S.fs,resetAt:Date.now()};saveLocal();stampS.p=snapS();lastSync=0;toast('Progresso apagado');render()});return true}
+  return false}
+
+/* ---- seletor ---- */
+const sheet=document.getElementById('sheet'),veil=document.getElementById('veil'),sb=document.getElementById('sheetBody');
+function openSheet(html){sb.innerHTML=html;sheet.classList.add('show');veil.classList.add('show');const f=sb.querySelector('button,input,textarea');f&&f.focus()}
+function closeSheet(){stack=[];sheet.classList.remove('show');veil.classList.remove('show')}
+function pickBooks(){openSheet(`<div class="row"><h2 id="sheetTitle">Escolha o livro</h2><button class="back" data-close>Fechar</button></div>
+  ${SECS.map(s=>`<p style="font-weight:900;color:${s[2]};margin:14px 0 8px">${s[1]}</p><div class="chips">${BOOKS.filter(b=>b.sec===s[0]).map(b=>`<button class="book" style="--c:${s[2]};border:0;text-align:left;min-height:56px" data-pb="${b.id}"><b>${esc(b.name)}</b><span>${b.n} cap.</span></button>`).join('')}</div>`).join('')}`)}
+function pickCh(b){const B=BY[b],c=SEC[B.sec].c;openSheet(`<div class="row"><button class="back" data-books>‹ Livros</button><button class="back" data-close>Fechar</button></div>
+  <h2 id="sheetTitle" style="color:${c}">${esc(B.name)}</h2><div class="chgrid" style="--c:${c}">${Array.from({length:B.n},(_,i)=>`<button data-pc="${b}-${i+1}" class="${chState(b,i+1)}${hasSt(b,i+1)?' st':''}">${i+1}</button>`).join('')}</div>`)}
+
+function favSheet(f){const isNew=!f.id;let col=f.col||'sol';
+  openSheet(`<div class="row"><h2 id="sheetTitle">${isNew?'Salvar nos favoritos':'Editar favorito'}</h2><button class="back" data-close>Fechar</button></div>
+  <p style="font-weight:900">${esc(refTxt(f.b,f.c,f.v1,f.v2))}</p>
+  <label>Cor do destaque</label><div class="colors" id="cols">${COLORS.map(c=>`<button data-col="${c[0]}" aria-label="${c[1]}" style="background:${HC[c[0]]}" class="${c[0]===col?'on':''}"></button>`).join('')}</div>
+  <label for="fnote">Anotação (opcional)</label><textarea id="fnote" placeholder="O que esse trecho falou com você?">${esc(f.note||'')}</textarea>
+  <label for="ftags">Etiquetas, separadas por vírgula</label><input type="text" id="ftags" placeholder="oração, promessas, célula" value="${esc((f.tags||[]).join(', '))}">
+  <button class="btn" id="fsave" style="width:100%;margin-top:16px">Salvar</button>`);
+  sb.querySelector('#cols').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;col=b.dataset.col;sb.querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('on',x===b))};
+  sb.querySelector('#fsave').onclick=()=>{const note=sb.querySelector('#fnote').value.trim(),tags=sb.querySelector('#ftags').value.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean);
+    if(isNew){S.favs.push({id:Date.now(),b:f.b,c:f.c,v1:f.v1,v2:f.v2,col,note,tags,at:Date.now()})}else{Object.assign(S.favs.find(x=>x.id===f.id),{col,note,tags})}
+    save();closeSheet();sel=[];toast('Salvo nos favoritos');render()}}
+
+/* ---- roteamento ---- */
+function parseCh(h){const m=h.match(/^(.*)-(\d+)$/);if(m&&BY[m[1]]){const c=+m[2];if(c>=1&&c<=BY[m[1]].n)return{b:m[1],c}}return null}
+let cur='',lastJ=null;
+function render(){
+  const h=decodeURIComponent(location.hash.slice(1))||'inicio';
+  if(h!==cur){sel=[];if(!parseCh(h))tab='texto';cur=h;window.scrollTo(0,0)}
+  let t=h, html, lab='Capítulos';
+  const ch=parseCh(h);
+  if(ch){html=vChapter(ch.b,ch.c);lab=BY[ch.b].name+' '+ch.c;t='biblia'}
+  else if(BY[h]){html=vBook(h);lab=BY[h].name;t='biblia'}
+  else if(h==='biblia')html=vBible();
+  else if(h==='favoritos')html=vFavs();
+  else if(h==='progresso')html=vProgress();
+  else if(h==='dicionario')html=vDict();
+  else if(h==='conta'){html=vAcct();t='conta'}
+  else if(h==='sentimento'){html=vFeel();t='sentimento'}
+  else if(h==='quiz'){html=vQuiz();t='quiz'}
+  else if(h==='busca'){html=vSearch();t='busca';lab='Capítulos'}
+  else {html=vHome();t='inicio'}
+  const entered=app.dataset.h!==h;app.dataset.h=h;
+  app.innerHTML=html;
+  if(h==='busca'){bDraw();const i=document.getElementById('bq');if(entered&&i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+  if(lastJ&&lastJ.h===h&&Date.now()-lastJ.t<2600){const el=app.querySelector(`.v[data-v="${lastJ.v}"]`);if(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2600-(Date.now()-lastJ.t))}}
+  if(jump){const el=app.querySelector(`.v[data-v="${jump}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');lastJ={h,v:jump,t:Date.now()};setTimeout(()=>el.classList.remove('flash'),2600)}const pc=parseCh(cur);if(el||!pc||verses(pc.b,pc.c))jump=null}
+  document.getElementById('pickLabel').textContent=lab;
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
+  updBar();
+}
+function updBar(){const bar=document.getElementById('actbar');const ch=parseCh(cur);
+  if(ch&&sel.length){const s=[...sel].sort((a,b)=>a-b);bar.classList.add('show');
+    document.getElementById('actref').textContent=s.length===1?`${ch.c}.${s[0]}`:`${ch.c}.${s[0]}–${s[s.length-1]} (${s.length})`;
+    const rs=readSet(ch.b,ch.c);document.getElementById('aRead').textContent=s.every(v=>rs.has(v))?'Desmarcar':'Lido';
+  } else bar.classList.remove('show')}
+
+/* ---- eventos ---- */
+app.addEventListener('input',e=>{if(e.target.id==='bq'){bq=e.target.value;bmax=60;bTok++;clearTimeout(bTimer);bTimer=setTimeout(bDraw,250);return}
+  if(e.target.id==='hq'){bq=e.target.value;bmax=60;location.hash='busca';return}
+  if(e.target.id==='dq'){dq=e.target.value;const l=document.getElementById('dlist');if(l)l.innerHTML=dictList()}});
+app.addEventListener('change',e=>{planChange(e)||feelChange(e)||encChange(e)});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^a(Email|Senha|Nome)$/.test(e.target.id)){const b=app.querySelector('.aform [data-aa]');if(b){e.preventDefault();b.click()}return}if(e.key==='Enter'&&e.target.id==='fTxt'){const b=document.getElementById('fGo');b&&b.click();return}if(e.key==='Enter'&&(e.target.id==='bq'||e.target.id==='hq')){if(e.target.id==='hq'){bq=e.target.value;location.hash='busca'}else e.target.blur()}});
+app.addEventListener('click',e=>{
+  if(acctEvents(e))return;
+  if(planEvents(e))return;
+  if(quizEvents(e))return;
+  if(feelEvents(e))return;
+  if(encEvents(e))return;
+  const bfl=e.target.closest('[data-bflt]');if(bfl){bflt=bfl.dataset.bflt;bmax=60;bDraw();return}
+  if(e.target.closest('#bmore')){bmax+=60;bDraw();return}
+  const sp=e.target.closest('[data-sp]');if(sp){placeSheet(+sp.dataset.sp);return}
+  if(e.target.closest('#hvNext')){let n;do n=HVL[Math.floor(Math.random()*HVL.length)];while(n===HV&&HVL.length>1);HV=n;render();return}
+  const ch=parseCh(cur);
+  const v=e.target.closest('.v');
+  if(linkClick(e))return;
+  const nc=e.target.closest('[data-nclose]');if(nc){openN.delete(nc.dataset.nclose);render();return}
+  if(e.target.closest('#inl')){inline=!inline;openN.clear();render();return}
+  if(v&&ch){const n=+v.dataset.v;const was=sel.includes(n);sel=was?sel.filter(x=>x!==n):[...sel,n];const N=noteFor(cur,n);
+    if(N&&!inline){const k=cur+':'+N[0];if(!was)openN.add(k);render();const el=app.querySelector(`[data-nclose="${k}"]`);el&&el.parentNode.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+    v.classList.toggle('sel');v.setAttribute('aria-pressed',sel.includes(n));updBar();return}
+  const tb=e.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;render();return}
+  const de=e.target.closest('[data-dg]');if(de){glossSheet(+de.dataset.dg);return}
+  const df=e.target.closest('[data-dlf]');if(df){dlf=df.dataset.dlf;render();return}
+  if(e.target.closest('#retry')&&ch){LOADING[ch.b]=null;render();return}
+  if(e.target.closest('#retryS')&&ch){SLOAD[ch.b]=null;render();return}
+  if(e.target.closest('#readAll')&&ch){S.read[cur]=Array.from({length:nv(ch.b,ch.c)},(_,i)=>i+1);touchDay();save();toast('Capítulo marcado como lido');render();encAfterRead(ch);return}
+  if(e.target.closest('#unreadAll')&&ch){delete S.read[cur];save();render();return}
+  if(e.target.closest('#fsp')){setFs(S.fs+1);return}
+  if(e.target.closest('#fsm')){setFs(S.fs-1);return}
+  const bf=e.target.closest('[data-bf]');if(bf){biblFilt=bf.dataset.bf;render();return}
+  const ff=e.target.closest('[data-ff]');if(ff){filt=ff.dataset.ff;render();return}
+  const ed=e.target.closest('[data-edit]');if(ed){favSheet(S.favs.find(f=>f.id==ed.dataset.edit));return}
+  const dl=e.target.closest('[data-del]');if(dl){S.favs=S.favs.filter(f=>f.id!=dl.dataset.del);save();toast('Favorito removido');render();return}
+  const cp=e.target.closest('[data-copy]');if(cp){const f=S.favs.find(x=>x.id==cp.dataset.copy);copy(f.b,f.c,f.v1,f.v2);return}
+  if(e.target.closest('#reset')){document.getElementById('resetBox').innerHTML='<p><b>Apagar todos os lidos e favoritos deste aparelho?</b></p><button class="btn" id="resetYes" style="background:#d64545;color:#fff">Sim, apagar</button> <button class="btn ghost" id="resetNo">Cancelar</button>';return}
+  if(e.target.closest('#resetYes')){S={read:{},favs:[],last:null,days:[],fs:S.fs,resetAt:Date.now()};save();toast('Progresso apagado');render();return}
+  if(e.target.closest('#resetNo')){render();return}
+});
+function copy(b,c,v1,v2){const V=verses(b,c)||[];const t=`“${V.slice(v1-1,v2).join(' ')}” ${refTxt(b,c,v1,v2)} (Bíblia Livre)`;
+  try{navigator.clipboard.writeText(t).then(()=>toast('Copiado'),()=>toast('Não foi possível copiar'))}catch(e){toast('Não foi possível copiar')}}
+document.getElementById('aClose').onclick=()=>{sel=[];render()};
+document.getElementById('encb').addEventListener('click',e=>{const b=document.getElementById('encb');if(e.target.closest('.ex')){b.classList.remove('show');return}if(e.target.closest('[data-go]')){b.classList.remove('show');linkClick(e)}});
+document.getElementById('aRead').onclick=()=>{const ch=parseCh(cur);const rs=readSet(ch.b,ch.c);const un=sel.every(v=>rs.has(v));sel.forEach(v=>un?rs.delete(v):rs.add(v));S.read[cur]=[...rs];if(!un)touchDay();save();sel=[];toast(un?'Desmarcado':'Marcado como lido');render();if(!un)encAfterRead(ch)};
+document.getElementById('aFav').onclick=()=>{const ch=parseCh(cur);const s=[...sel].sort((a,b)=>a-b);favSheet({b:ch.b,c:ch.c,v1:s[0],v2:s[s.length-1]})};
+document.getElementById('aCopy').onclick=()=>{const ch=parseCh(cur);const s=[...sel].sort((a,b)=>a-b);copy(ch.b,ch.c,s[0],s[s.length-1])};
+document.getElementById('pick').onclick=()=>{const ch=parseCh(cur);ch?pickCh(ch.b):BY[cur]?pickCh(cur):pickBooks()};
+document.getElementById('home').onclick=()=>{location.hash='inicio'};
+veil.onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+sb.addEventListener('click',e=>{
+  if(e.target.closest('[data-pop]')){sb.innerHTML=stack.pop();sheet.scrollTop=0;return}
+  if(linkClick(e))return;
+  if(e.target.closest('[data-close]')){closeSheet();return}
+  if(e.target.closest('[data-books]')){pickBooks();return}
+  const pb=e.target.closest('[data-pb]');if(pb){pickCh(pb.dataset.pb);return}
+  const pc=e.target.closest('[data-pc]');if(pc){closeSheet();location.hash=pc.dataset.pc}
+});
+app.addEventListener('click',e=>{const s=e.target.closest('[data-sec]');if(s){biblFilt=SECS.findIndex(x=>x[0]===s.dataset.sec)<5?'at':'nt'}},true);
+window.addEventListener('hashchange',render);
+encWelcome();render();sbInit();setTimeout(()=>{planRemind();feelRemind()},1500);
+}
+</script>
+</body>
+</html>

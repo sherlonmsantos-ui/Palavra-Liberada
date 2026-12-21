@@ -1,0 +1,81 @@
+Object.assign(NOTES,{
+ 'lucas-1':[
+  [1,4,'Lucas escreve como historiador: investigou tudo com cuidado, ouviu testemunhas oculares e organizou o relato para Teófilo, provavelmente um homem de posição. O objetivo é dar certeza sobre o que ele já tinha ouvido.'],
+  [5,7,'O relato começa no templo, nos dias de Herodes, o Grande. Zacarias e Isabel são justos, mas não têm filhos e já são idosos, como Abraão e Sara. Na época, a esterilidade era vista como vergonha.'],
+  [8,12,'Os sacerdotes eram tantos que alguns só ofereciam incenso no santuário uma vez na vida, por sorteio. No grande dia de Zacarias, o anjo Gabriel aparece ao lado do altar.'],
+  [13,17,'A oração foi ouvida: nascerá João, que quer dizer "Deus é gracioso". Ele não beberá vinho, será cheio do Espírito e irá adiante do Senhor no espírito e poder de Elias, cumprindo Malaquias 4.5–6.'],
+  [18,20,'Zacarias pede um sinal, e o sinal é ficar mudo até tudo se cumprir. Ele duvidou, mas Deus seguiu fiel à promessa.'],
+  [21,25,'O povo estranha a demora. Zacarias sai sem poder falar. Isabel fica grávida e diz que Deus tirou sua vergonha diante dos homens.'],
+  [26,29,'No sexto mês, Gabriel vai a Nazaré, vila pequena da Galileia, a uma virgem prometida em casamento a José, da casa de Davi. "Salve, agraciada; o Senhor é contigo." Maria se perturba com a saudação.'],
+  [30,33,'O filho se chamará Jesus, que significa "o SENHOR salva". Será grande, Filho do Altíssimo, receberá o trono de Davi e seu reino não terá fim, cumprindo 2 Samuel 7.'],
+  [34,38,'Maria pergunta como, já que é virgem. O Espírito Santo virá sobre ela, e o poder do Altíssimo a cobrirá com sua sombra, como a nuvem cobria o tabernáculo. "Para Deus nada é impossível." Maria responde com disponibilidade: eis aqui a serva do Senhor.'],
+  [39,45,'Maria visita Isabel na região montanhosa de Judá. O bebê salta no ventre e Isabel, cheia do Espírito, chama Maria de "mãe do meu Senhor" e bem-aventurada porque creu.'],
+  [46,50,'O cântico de Maria, chamado Magnificat, lembra o cântico de Ana (1 Samuel 2). Ela louva o Deus que olhou para a humildade de sua serva e cuja misericórdia vai de geração em geração.'],
+  [51,56,'Deus inverte a ordem do mundo: derruba poderosos dos tronos, exalta humildes, enche os famintos e despede os ricos vazios. É fiel à promessa feita a Abraão. Maria fica cerca de três meses com Isabel.'],
+  [57,66,'Nasce o menino. Os parentes querem chamá-lo Zacarias, como o pai, mas Isabel diz João. Zacarias escreve "João é seu nome" e volta a falar, louvando a Deus. Todos se perguntam o que será esse menino.'],
+  [67,75,'O cântico de Zacarias, chamado Benedictus. Deus visitou e redimiu seu povo, levantou um Salvador da casa de Davi e lembrou o pacto com Abraão, para que o sirvamos sem medo, em santidade e justiça.'],
+  [76,80,'João será profeta do Altíssimo, preparando o caminho com o perdão dos pecados. Por causa da misericórdia de Deus, "o sol nascente" nos visitou, luz para os que estão em trevas. O menino cresce no deserto.']
+ ],
+ 'lucas-2':[
+  [1,3,'César Augusto, imperador romano de 27 a.C. a 14 d.C., ordena um recenseamento. Lucas situa o nascimento de Jesus na história do mundo. Um imperador que se dizia salvador e trazia a "paz romana" serve, sem saber, ao plano de Deus.'],
+  [4,7,'José vai de Nazaré a Belém, cidade de Davi, com Maria grávida. O bebê nasce e é deitado numa manjedoura, um cocho de animais, porque não havia lugar para eles na hospedaria, talvez o cômodo de hóspedes de uma casa.'],
+  [8,12,'Pastores eram gente simples e malvista. São os primeiros a receber a notícia: nasceu o Salvador, que é Cristo, o Senhor. O sinal é humilde: um bebê numa manjedoura.'],
+  [13,14,'Uma multidão de anjos louva: glória a Deus nas alturas, e paz na terra entre os homens a quem ele quer bem. A verdadeira paz vem de Deus, não do império.'],
+  [15,20,'Os pastores vão depressa, encontram tudo como foi dito e espalham a notícia. Maria guarda essas coisas e medita no coração.'],
+  [21,24,'No oitavo dia o menino é circuncidado e recebe o nome Jesus. Depois, no templo, os pais oferecem duas rolinhas ou dois pombinhos, a oferta dos pobres (Levítico 12.8), e apresentam o primogênito ao Senhor.'],
+  [25,32,'Simeão, justo e cheio do Espírito, esperava a consolação de Israel. Com o menino nos braços, diz que já pode partir em paz: seus olhos viram a salvação, luz para as nações e glória de Israel.'],
+  [33,35,'Simeão avisa Maria: o menino será motivo de queda e de levantamento de muitos, sinal contestado, e uma espada atravessará a alma dela, anúncio da dor da cruz.'],
+  [36,38,'Ana, profetisa idosa, viúva havia muito tempo, servia a Deus no templo com jejuns e orações. Ela agradece e fala do menino a todos que esperavam a redenção de Jerusalém.'],
+  [39,40,'A família volta a Nazaré. O menino cresce, fica forte, cheio de sabedoria, e a graça de Deus está sobre ele.'],
+  [41,45,'Aos doze anos, perto da idade adulta para os judeus, Jesus vai à Páscoa. Na volta, os pais andam um dia achando que ele estava na caravana e voltam a procurá-lo.'],
+  [46,50,'Três dias depois o encontram no templo, ouvindo e perguntando aos mestres, que se admiram. Às palavras da mãe, ele responde: não sabíeis que eu devia estar na casa de meu Pai? São as primeiras palavras de Jesus em Lucas.'],
+  [51,52,'Jesus volta a Nazaré e é obediente aos pais. Cresce em sabedoria, em estatura e em graça diante de Deus e dos homens: um crescimento humano completo.']
+ ],
+ 'lucas-3':[
+  [1,2,'Lucas data o início do ministério de João: 15.º ano de Tibério (por volta de 28–29 d.C.), com Pilatos, Herodes Antipas e os sumos sacerdotes Anás e Caifás. A palavra de Deus não vem a nenhum desses poderosos, mas a João, no deserto.'],
+  [3,6,'João prega um batismo de arrependimento para perdão dos pecados. Lucas cita Isaías 40 até o fim: "toda carne verá a salvação de Deus". A salvação é para todos.'],
+  [7,9,'"Raça de víboras": não basta dizer "temos Abraão por pai". O machado já está posto à raiz das árvores; é preciso dar frutos de arrependimento.'],
+  [10,14,'As multidões perguntam: que faremos? João dá respostas concretas: quem tem duas túnicas, reparta; cobradores de impostos, não cobrem mais que o devido; soldados, não extorquam e contentem-se com o salário.'],
+  [15,17,'O povo se pergunta se João é o Cristo. Ele aponta para alguém mais poderoso, que batizará com o Espírito Santo e com fogo e separará o trigo da palha.'],
+  [18,20,'João anuncia as boas-novas, mas repreende Herodes por tomar Herodias, mulher do irmão, e é preso.'],
+  [21,22,'Lucas destaca que Jesus estava orando no batismo. O céu se abre, o Espírito desce em forma de pomba e a voz diz: tu és meu Filho amado. A oração é marca de Jesus neste evangelho.'],
+  [23,38,'Jesus tem cerca de trinta anos. A genealogia sobe de Jesus até Adão, "filho de Deus". Diferente de Mateus, que começa em Abraão, Lucas mostra Jesus ligado a toda a humanidade.']
+ ],
+ 'lucas-4':[
+  [1,4,'Cheio do Espírito, Jesus é levado ao deserto e tentado por quarenta dias. Com fome, o diabo sugere transformar pedra em pão. Jesus responde com Deuteronômio 8.3: nem só de pão viverá o homem.'],
+  [5,8,'O diabo mostra os reinos do mundo e oferece tudo em troca de adoração. Jesus responde com Deuteronômio 6.13: ao Senhor teu Deus adorarás.'],
+  [9,13,'No pináculo do templo, o diabo cita o Salmo 91. Jesus responde com Deuteronômio 6.16: não tentarás o Senhor teu Deus. O diabo se afasta "até momento oportuno".'],
+  [14,15,'Jesus volta à Galileia no poder do Espírito e ensina nas sinagogas, sendo elogiado por todos.'],
+  [16,21,'Em Nazaré, na sinagoga, Jesus lê Isaías 61: o Espírito do Senhor está sobre mim para anunciar boas-novas aos pobres, libertação aos presos, vista aos cegos e o ano aceitável do Senhor. Então diz: hoje se cumpriu esta Escritura. É o programa da missão de Jesus.'],
+  [22,24,'Todos se admiram, mas logo perguntam: não é este o filho de José? Jesus diz que nenhum profeta é bem recebido em sua terra.'],
+  [25,30,'Jesus lembra que Elias foi enviado a uma viúva estrangeira em Sarepta, e Eliseu curou Naamã, um sírio. A graça de Deus alcança os de fora. Furiosos, tentam jogá-lo de um precipício, mas ele passa pelo meio deles.'],
+  [31,37,'Em Cafarnaum, Jesus ensina com autoridade e expulsa um demônio que grita: sei quem és, o Santo de Deus. O povo se espanta com a autoridade de sua palavra.'],
+  [38,41,'Jesus repreende a febre da sogra de Simão, e ela se levanta para servir. Ao pôr do sol, impõe as mãos sobre cada doente, um por um.'],
+  [42,44,'De manhã, procura um lugar deserto. O povo quer retê-lo, mas ele diz: é necessário anunciar o Reino de Deus também a outras cidades.']
+ ],
+ 'lucas-5':[
+  [1,3,'À beira do lago de Genesaré (o mar da Galileia), a multidão aperta Jesus. Ele entra no barco de Simão e ensina dali.'],
+  [4,7,'Jesus manda lançar as redes em águas profundas. Simão, pescador experiente, diz que trabalharam a noite toda, "mas sobre tua palavra" lança. A pesca é tão grande que dois barcos quase afundam.'],
+  [8,11,'Pedro cai aos pés de Jesus: retira-te de mim, que sou pecador. Diante da santidade, ele vê a si mesmo. Jesus responde: não temas, daqui em diante serás pescador de homens. Eles deixam tudo e o seguem.'],
+  [12,16,'Um homem cheio de lepra diz: se quiseres, podes limpar-me. Jesus o toca: quero, sê limpo. Manda-o ao sacerdote, como a lei exigia. A fama cresce, mas Jesus se retira para orar.'],
+  [17,20,'Fariseus e mestres da lei vieram de toda parte. Amigos descem um paralítico pelo telhado. Vendo a fé deles, Jesus diz: homem, teus pecados te são perdoados.'],
+  [21,26,'Os escribas pensam: só Deus pode perdoar pecados. Jesus cura o homem para mostrar que o Filho do Homem tem autoridade para perdoar. Todos glorificam a Deus.'],
+  [27,32,'Jesus chama Levi, cobrador de impostos, e ele deixa tudo. Levi dá um grande banquete com outros cobradores. Jesus responde às críticas: não vim chamar justos, mas pecadores ao arrependimento.'],
+  [33,35,'Perguntam por que os discípulos não jejuam. Jesus diz que os convidados de um casamento não jejuam enquanto o noivo está com eles; virão dias em que o noivo será tirado.'],
+  [36,39,'Ninguém remenda roupa velha com pano novo nem põe vinho novo em odres velhos. O que Jesus traz não cabe nas formas antigas. E quem bebe o vinho velho diz que o velho é melhor: há resistência ao novo.']
+ ],
+ 'lucas-6':[
+  [1,5,'No sábado, os discípulos colhem espigas e as debulham com as mãos. Os fariseus veem nisso trabalho proibido. Jesus lembra Davi comendo os pães da proposição e afirma: o Filho do Homem é Senhor do sábado.'],
+  [6,11,'Noutro sábado, há um homem com a mão direita atrofiada. Jesus pergunta se é lícito fazer o bem ou o mal, salvar a vida ou destruí-la, e o cura. Os opositores se enchem de fúria.'],
+  [12,16,'Antes de escolher os doze, Jesus passa a noite inteira orando no monte. Doze apóstolos, como as doze tribos de Israel: um novo povo começa. A lista inclui Simão, o zelote, e Judas Iscariotes.'],
+  [17,19,'Num lugar plano, uma multidão de toda a Judeia, Jerusalém e do litoral de Tiro e Sidom vem ouvir e ser curada. Sai poder de Jesus que cura a todos.'],
+  [20,23,'O "sermão da planície", paralelo ao sermão do monte de Mateus. Felizes os pobres, os famintos, os que choram e os perseguidos: Deus está do lado deles, e a recompensa é grande no céu.'],
+  [24,26,'Os "ais" são o reverso: ai dos ricos, dos fartos, dos que riem e de quem todos falam bem. Já receberam o seu consolo.'],
+  [27,31,'Amai vossos inimigos, fazei bem a quem vos odeia, abençoai quem vos amaldiçoa. Oferecer a outra face e dar a quem pede. É a "regra de ouro": tratai os outros como quereis ser tratados.'],
+  [32,36,'Amar quem nos ama até os pecadores fazem. O discípulo empresta sem esperar retorno e imita o Pai, que é bondoso até com os ingratos. Sede misericordiosos como vosso Pai é misericordioso.'],
+  [37,38,'Não julgueis, não condeneis, perdoai, dai. A medida generosa, recalcada e transbordando, é imagem de um cesto de grãos cheio até derramar.'],
+  [39,42,'Um cego não pode guiar outro cego. Antes de tirar o cisco do olho do irmão, tira a trave do teu. O exagero da imagem é intencional e quase cômico.'],
+  [43,45,'Árvore boa dá fruto bom. A boca fala do que está cheio o coração.'],
+  [46,49,'Por que me chamais Senhor e não fazeis o que digo? Quem ouve e pratica é como quem cavou fundo e construiu sobre a rocha. A enchente vem para todos; o que muda é o alicerce.']
+ ]
+});

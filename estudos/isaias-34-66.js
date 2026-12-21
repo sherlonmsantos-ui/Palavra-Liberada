@@ -1,0 +1,368 @@
+Object.assign(STUDY,{
+ 'isaias-34':{
+  sum:'O SENHOR está irado contra todas as nações. Edom, símbolo dos inimigos de Deus, será destruído: a terra virá piche ardente e morada de corujas e chacais. O "livro do SENHOR" confirma que nada falhará.',
+  ctx:'Par contrastante com o capítulo 35: juízo sobre o mundo rebelde antes da alegria de Sião.',
+  outline:[[1,7,'A espada do SENHOR sobre as nações'],[8,17,'Edom vira deserto']],
+  exp:['Os céus se enrolam como um livro e o exército celeste cai como folhas. A espada de Deus desce sobre Edom e Bozra.',
+   'É o dia da vingança do SENHOR, ano de retribuição pela causa de Sião. Espinhos e animais selvagens tomam os palácios.'],
+  keys:['Juízo','Nações','Edom','Vingança','Palavra cumprida'],
+  refs:[['Apocalipse 6.12–14','Os céus se enrolam como um livro'],['Obadias 1.10–15','O juízo de Edom'],['Isaías 63.1–6','Aquele que vem de Edom']],
+  q:{obs:['Que imagem é usada para os céus?','O que ocupará a terra de Edom?'],int:['Por que Edom representa os inimigos de Deus?','O que significa "buscai no livro do SENHOR"?'],apl:['Você crê que Deus fará justiça mesmo quando demora?','Como o juízo de Deus aumenta seu valor pela salvação?']}
+ },
+ 'isaias-35':{
+  sum:'O deserto florescerá. Mãos fracas são fortalecidas: "Fortalecei-vos! Não temais! Eis que nosso Deus virá". Os olhos dos cegos se abrem, o coxo salta como cervo, e surge uma estrada, o "Caminho da Santidade", por onde os resgatados voltam a Sião com cânticos e alegria eterna.',
+  ctx:'Visão de restauração que Jesus cumpre em seus milagres (Mateus 11.5).',
+  outline:[[1,4,'O deserto floresce; coragem'],[5,7,'Cura e águas'],[8,10,'O Caminho da Santidade']],
+  exp:['A glória do Líbano e do Carmelo é dada ao deserto. "Dizei aos perturbados de coração: Fortalecei-vos!"',
+   'Cegos veem, surdos ouvem, coxos saltam, mudos cantam; brotam águas no deserto.',
+   'Nenhum leão andará ali; os resgatados voltam a Sião, e a tristeza e o gemido fogem.'],
+  keys:['Restauração','Cura','Coragem','Caminho','Alegria'],
+  refs:[['Mateus 11.4–5','Os cegos veem, os coxos andam'],['Hebreus 12.12–13','Fortalecei as mãos cansadas'],['Apocalipse 21.4','Não haverá mais pranto']],
+  q:{obs:['Que curas são anunciadas?','Quem anda no Caminho da Santidade?'],int:['Como Jesus mostrou que esta profecia se cumpria nele?','O que o deserto florido simboliza?'],apl:['Que área "deserta" da sua vida precisa da visita de Deus?','A quem você pode dizer hoje "sede fortes"?']}
+ },
+ 'isaias-36':{
+  sum:'No 14.º ano de Ezequias, Senaqueribe, rei da Assíria, toma as cidades de Judá e envia o Rabsaqué a Jerusalém. Junto ao aqueduto, ele zomba: em quem confiais? No Egito, cana quebrada? Nos deuses? Nenhum deus livrou as nações. O povo cala, como o rei mandou.',
+  ctx:'Os capítulos 36–39 repetem 2 Reis 18–20 e ligam a parte assíria à babilônica do livro.',
+  outline:[[1,10,'O desafio do Rabsaqué'],[11,21,'Propaganda ao povo'],[22,22,'Relato a Ezequias']],
+  exp:['Ele ataca a confiança de Judá no Egito e até afirma que o SENHOR o enviou.',
+   'Fala em hebraico para o povo ouvir: "Não vos engane Ezequias". Promete outra terra boa. O povo não responde nada.',
+   'Os oficiais voltam com as roupas rasgadas.'],
+  keys:['Confiança','Zombaria','Assíria','Silêncio','Fé provada'],
+  refs:[['2 Reis 18.13–37','O mesmo relato'],['2 Crônicas 32.9–19','A versão de Crônicas'],['Salmos 20.7','Uns confiam em carros']],
+  q:{obs:['Que perguntas o Rabsaqué faz?','O que o rei mandou o povo fazer?'],int:['Qual a estratégia do inimigo nos discursos?','Por que o silêncio foi sábio?'],apl:['Que vozes tentam abalar sua confiança em Deus?','Quando é melhor calar diante da zombaria?']}
+ },
+ 'isaias-37':{
+  sum:'Ezequias rasga as vestes, vai ao templo e manda chamar Isaías: "Não temas". Senaqueribe escreve uma carta ameaçadora; Ezequias a estende diante do SENHOR e ora. Deus responde por Isaías: o rei assírio voltará pelo caminho por onde veio. Naquela noite, o anjo do SENHOR fere 185 mil assírios, e Senaqueribe acaba morto por seus filhos.',
+  ctx:'Um dos maiores livramentos do Antigo Testamento (701 a.C.).',
+  outline:[[1,7,'Ezequias busca Isaías'],[8,20,'A carta e a oração'],[21,35,'A resposta de Deus'],[36,38,'O livramento']],
+  exp:['"Não temas as palavras que ouviste."',
+   '"Tu és o único Deus de todos os reinos da terra... livra-nos, para que todos saibam que só tu és o SENHOR."',
+   'A virgem filha de Sião zomba do assírio. Deus o conduzirá com anzol no nariz e defenderá a cidade por amor de Davi.',
+   'Os assírios morrem, Senaqueribe volta a Nínive e é morto no templo de seu deus.'],
+  keys:['Oração','Livramento','Soberania','Humildade','Fidelidade'],
+  refs:[['2 Reis 19.14–37','O mesmo relato'],['Salmos 46.1–11','Deus é nosso refúgio'],['Filipenses 4.6','Apresentai vossos pedidos a Deus']],
+  q:{obs:['O que Ezequias fez com a carta?','Quantos assírios morreram?'],int:['Qual o principal argumento da oração de Ezequias?','Por que Deus defende Jerusalém?'],apl:['Que "carta" você precisa estender diante de Deus?','Suas orações buscam a glória de Deus?']}
+ },
+ 'isaias-38':{
+  sum:'Ezequias fica doente de morte. Ele vira o rosto para a parede e chora. Deus responde: "Ouvi tua oração, vi tuas lágrimas" e acrescenta quinze anos à sua vida, com o sinal da sombra que recua no relógio de Acaz. Ezequias escreve um cântico de gratidão.',
+  ctx:'Mesmo episódio de 2 Reis 20, com o salmo de Ezequias, que só aparece aqui.',
+  outline:[[1,8,'Doença, oração e sinal'],[9,22,'O cântico de Ezequias']],
+  exp:['A sombra volta dez graus como prova da promessa.',
+   'Ele lamenta a vida cortada como tenda de pastor e louva: "Lançaste para trás de ti todos os meus pecados". Os vivos é que te louvam.'],
+  keys:['Oração','Cura','Lágrimas','Gratidão','Perdão'],
+  refs:[['2 Reis 20.1–11','O mesmo relato'],['Tiago 5.15–16','A oração da fé'],['Miqueias 7.19','Lançarás nossos pecados no mar']],
+  q:{obs:['Quantos anos Deus acrescentou?','Qual foi o sinal?'],int:['O que mudou a resposta de Deus?','O que o cântico ensina sobre sofrimento?'],apl:['Você leva suas lágrimas a Deus?','Como você agradece depois de uma resposta de oração?']}
+ },
+ 'isaias-39':{
+  sum:'Mensageiros da Babilônia visitam Ezequias, e ele lhes mostra todos os tesouros. Isaías anuncia: tudo será levado para a Babilônia, e descendentes do rei servirão lá. Ezequias responde: "Boa é a palavra do SENHOR... haverá paz em meus dias".',
+  ctx:'Prepara os capítulos 40–66, que falam ao povo exilado na Babilônia.',
+  outline:[[1,2,'A visita e a vaidade'],[3,8,'A profecia do exílio']],
+  exp:['Ezequias mostra a casa do tesouro, as armas e tudo o que tinha.',
+   'Nada ficará. A resposta de Ezequias mostra alívio por si mesmo, mas pouca preocupação com o futuro.'],
+  keys:['Orgulho','Babilônia','Exílio','Legado','Profecia'],
+  refs:[['2 Reis 20.12–19','O mesmo relato'],['2 Crônicas 32.31','Deus o deixou para prová-lo'],['Daniel 1.1–4','Jovens da família real na Babilônia']],
+  q:{obs:['O que Ezequias mostrou aos visitantes?','O que seria levado?'],int:['Por que mostrar os tesouros foi um erro?','O que a resposta do rei revela?'],apl:['Você se preocupa com a geração que vem depois?','Onde o orgulho pode abrir portas ao inimigo?']}
+ },
+ 'isaias-40':{
+  sum:'"Consolai, consolai a meu povo." A guerra de Jerusalém acabou e o pecado foi perdoado. Uma voz clama: preparai no deserto o caminho do SENHOR. A erva seca, mas a palavra de Deus permanece. O Deus que mede as águas na mão cuida do rebanho como pastor; ninguém se compara a ele. Os que confiam no SENHOR renovarão as forças.',
+  ctx:'Começa a segunda grande parte do livro, de consolo aos exilados.',
+  outline:[[1,11,'Consolo e boas-novas'],[12,26,'Ninguém se compara a Deus'],[27,31,'Força para os cansados']],
+  exp:['"Eis o vosso Deus!" Ele vem com poder e apascenta como pastor, levando os cordeiros no colo.',
+   'As nações são como gota no balde. Ídolos são feitos por artesãos. Deus chama as estrelas pelo nome.',
+   'Deus não se cansa e dá força ao cansado. Subirão com asas como águias.'],
+  keys:['Consolo','Palavra','Pastor','Grandeza de Deus','Força renovada'],
+  refs:[['Marcos 1.2–3','João Batista, a voz no deserto'],['1 Pedro 1.24–25','A palavra permanece'],['João 10.11','O bom pastor']],
+  q:{obs:['O que a voz no deserto anuncia?','O que permanece para sempre?'],int:['Por que comparar Deus às nações e aos ídolos?','O que significa "confiar no SENHOR"?'],apl:['Onde você está cansado e precisa esperar em Deus?','Como a grandeza de Deus muda sua visão dos problemas?']}
+ },
+ 'isaias-41':{
+  sum:'Deus convoca as nações para julgamento: quem levantou um conquistador do oriente? Eu, o SENHOR, o primeiro e o último. A Israel, seu servo, ele diz: "Não temas, porque eu estou contigo... eu te sustento com a destra da minha justiça". Os ídolos são desafiados a predizer o futuro e ficam calados.',
+  ctx:'O "conquistador" é Ciro, nomeado mais adiante (44.28).',
+  outline:[[1,7,'Quem dirige a história?'],[8,20,'Não temas, Israel, meu servo'],[21,29,'Os ídolos são nada']],
+  exp:['As ilhas tremem e fabricam ídolos, animando uns aos outros.',
+   'Israel, o "verme de Jacó", será como trilho que debulha montes. Deus abre rios nas alturas.',
+   '"Anunciai-nos as coisas que hão de vir." Os ídolos nada fazem; são vento e vazio.'],
+  keys:['Não temas','Soberania','Servo','Idolatria','Presença de Deus'],
+  refs:[['Josué 1.9','Esforça-te e tem bom ânimo'],['Romanos 8.31','Se Deus é por nós'],['Apocalipse 1.17','O primeiro e o último']],
+  q:{obs:['Como Deus chama Israel?','Que desafio é feito aos ídolos?'],int:['Por que a capacidade de predizer o futuro prova que Deus é Deus?','O que as promessas do v. 10 significam para um povo exilado?'],apl:['Que medo você precisa entregar com base no v. 10?','Em que "ídolos" você busca segurança?']}
+ },
+ 'isaias-42':{
+  sum:'"Eis aqui meu servo, a quem sustento; meu escolhido." Primeiro cântico do Servo: ele trará justiça às nações sem gritar, sem quebrar a cana esmagada nem apagar o pavio que fumega. Será luz das nações e abrirá olhos cegos. Segue um cântico novo, mas Israel, o servo cego e surdo, não entende.',
+  ctx:'Mateus 12.18–21 aplica este cântico a Jesus.',
+  outline:[[1,9,'O Servo gentil'],[10,17,'Cântico novo e o guerreiro'],[18,25,'O servo cego']],
+  exp:['Deus pôs seu Espírito sobre ele; será aliança do povo e luz para os gentios.',
+   'O SENHOR sai como herói, guia os cegos por caminhos que não conheciam.',
+   'Israel viu muito, mas não observou; por isso foi saqueado.'],
+  keys:['Servo','Mansidão','Justiça','Luz das nações','Cegueira'],
+  refs:[['Mateus 12.18–21','Cumprido em Jesus'],['Mateus 3.17','Em quem me agrado'],['Lucas 2.32','Luz para os gentios']],
+  q:{obs:['Como o Servo trata os fracos?','Quem é chamado cego e surdo?'],int:['Qual a diferença entre o Servo ideal e Israel?','Como Jesus mostrou essa mansidão?'],apl:['Você se sente "cana esmagada"? O que o v. 3 diz a você?','Como tratar os fracos à maneira do Servo?']}
+ },
+ 'isaias-43':{
+  sum:'"Não temas, porque eu te resgatei; chamei a ti por teu nome; tu és meu." Quando passares pelas águas, estarei contigo. Israel é testemunha de que só o SENHOR é Deus e Salvador. Ele fará "uma coisa nova": caminho no deserto. Apesar das ofensas do povo, ele apaga as transgressões por amor de si mesmo.',
+  ctx:'Um dos capítulos mais consoladores sobre a identidade do povo de Deus.',
+  outline:[[1,7,'Tu és meu'],[8,13,'Vós sois minhas testemunhas'],[14,21,'Uma coisa nova'],[22,28,'Graça apesar da ingratidão']],
+  exp:['Deus deu nações como resgate; o povo é precioso aos seus olhos.',
+   '"Antes de mim nenhum deus se formou." Não há salvador além dele.',
+   '"Não vos lembreis das coisas passadas"; rios no ermo para o povo que ele formou.',
+   'O povo o cansou com pecados, mas "eu, eu mesmo, sou o que apago as tuas transgressões".'],
+  keys:['Redenção','Identidade','Testemunho','Coisa nova','Perdão'],
+  refs:[['Atos 1.8','Sereis minhas testemunhas'],['2 Coríntios 5.17','Eis que tudo se fez novo'],['1 Pedro 2.9','Povo de propriedade exclusiva']],
+  q:{obs:['O que Deus promete nas águas e no fogo?','O que Deus faz com as transgressões?'],int:['O que significa ser "chamado pelo nome"?','Por que Deus perdoa "por amor de si mesmo"?'],apl:['Que "águas" você atravessa agora?','Que coisa nova Deus pode estar fazendo em você?']}
+ },
+ 'isaias-44':{
+  sum:'Deus derramará seu Espírito sobre a descendência de Jacó. "Eu sou o primeiro e o último." Segue a sátira do ídolo: com metade da árvore o homem se aquece e cozinha; com a outra metade faz um deus e se prostra. Deus apagou os pecados como nuvem e chama Ciro de seu pastor para reconstruir Jerusalém.',
+  ctx:'Ciro é nomeado cerca de 150 anos antes de seu decreto (539 a.C.).',
+  outline:[[1,5,'O Espírito derramado'],[6,8,'Não há outro Deus'],[9,20,'A loucura do ídolo'],[21,28,'O Redentor e Ciro']],
+  exp:['Como águas sobre terra seca; uns dirão "eu sou do SENHOR".',
+   '"Há outra Rocha? Não conheço nenhuma."',
+   'O artesão se cansa e tem fome; adora um pedaço de lenha. "Uma mentira está em minha mão direita?"',
+   '"Volta para mim, porque eu te remi." Deus diz de Ciro: "É meu pastor".'],
+  keys:['Espírito','Idolatria','Redenção','Ciro','Soberania'],
+  refs:[['Joel 2.28–29','Derramarei meu Espírito'],['Salmos 115.4–8','Os ídolos têm boca e não falam'],['Esdras 1.1–4','O decreto de Ciro']],
+  q:{obs:['O que o homem faz com a árvore?','Como Deus chama Ciro?'],int:['Por que a idolatria é ridicularizada?','O que mostra Deus chamar Ciro pelo nome?'],apl:['O que você fabrica e depois adora?','Você confia que Deus governa até líderes que não o conhecem?']}
+ },
+ 'isaias-45':{
+  sum:'Deus toma Ciro pela mão direita e abre portas diante dele, embora Ciro não o conheça, para que todos saibam: "Eu sou o SENHOR, e não há outro; formo a luz e crio as trevas". O barro não discute com o oleiro. "Virai-vos a mim, e sede salvos, vós todos os limites da terra"; todo joelho se dobrará.',
+  ctx:'Ciro é chamado "ungido" (v. 1), alguém escolhido para uma missão.',
+  outline:[[1,8,'Ciro, o ungido'],[9,13,'O oleiro e o barro'],[14,25,'Salvação para todos os povos']],
+  exp:['Tesouros escondidos serão dados a ele por amor de Israel.',
+   'Ai de quem contende com seu Criador! Deus levanta Ciro para libertar os cativos sem preço.',
+   '"Virai-vos a mim, e sede salvos." Diante de Deus todo joelho se dobrará.'],
+  keys:['Soberania','Ciro','Criador','Salvação universal','Adoração'],
+  refs:[['Filipenses 2.10–11','Todo joelho se dobrará'],['Romanos 9.20–21','O oleiro e o barro'],['Esdras 1.1–2','Ciro cumpre a palavra']],
+  q:{obs:['Como Deus chama Ciro no v. 1?','A quem é feito o convite do v. 22?'],int:['Como Deus pode usar quem não o conhece?','O que a imagem do oleiro ensina?'],apl:['Você discute com Deus sobre como ele o formou?','Como o v. 22 alimenta sua visão de missões?']}
+ },
+ 'isaias-46':{
+  sum:'Os deuses da Babilônia, Bel e Nebo, são carregados por animais cansados na fuga. O contraste é forte: os ídolos precisam ser carregados, mas Deus carrega seu povo desde o ventre até a velhice. Ele anuncia o fim desde o princípio; o seu conselho permanecerá.',
+  ctx:'Bel (Marduque) e Nebo eram os principais deuses babilônicos.',
+  outline:[[1,7,'Carregados ou carregando'],[8,13,'O conselho de Deus']],
+  exp:['"Até a vossa velhice eu serei o mesmo... eu vos carregarei." Os ídolos não respondem nem salvam.',
+   'Deus chama uma ave de rapina do oriente (Ciro). Sua salvação não tardará.'],
+  keys:['Ídolos','Cuidado de Deus','Velhice','Soberania','Fidelidade'],
+  refs:[['Deuteronômio 1.31','Como um homem leva seu filho'],['Salmos 71.17–18','Até a velhice'],['Jeremias 50.2','Bel é confundido']],
+  q:{obs:['Quem carrega os ídolos?','Até quando Deus carregará seu povo?'],int:['Qual o contraste entre os ídolos e Deus?','O que significa anunciar o fim desde o princípio?'],apl:['O que você "carrega" que deveria carregar você?','Como o v. 4 consola em cada fase da vida?']}
+ },
+ 'isaias-47':{
+  sum:'A Babilônia, virgem e senhora dos reinos, desce ao pó. Ela foi cruel com o povo de Deus e disse: "Eu sou, e não há outra". Feitiçarias e astrólogos não a salvarão: virão perda de filhos e viuvez num só dia.',
+  ctx:'Canto de zombaria sobre a queda da Babilônia (539 a.C.).',
+  outline:[[1,7,'A rainha humilhada'],[8,15,'Segurança falsa e magia inútil']],
+  exp:['Ela usou o povo sem misericórdia, até os velhos; achou que seria senhora para sempre.',
+   'Os que contemplam os astros serão como palha no fogo.'],
+  keys:['Orgulho','Babilônia','Ocultismo','Juízo','Crueldade'],
+  refs:[['Apocalipse 18.7–8','Estou sentada como rainha'],['Jeremias 51.6–8','A queda da Babilônia'],['Provérbios 16.18','A soberba precede a ruína']],
+  q:{obs:['O que a Babilônia dizia de si?','Que recursos ela usou?'],int:['Por que a frase "eu sou, e não há outra" é ofensiva?','Por que a Babilônia virou símbolo no Apocalipse?'],apl:['Onde a autossuficiência aparece em você?','Você busca segurança em horóscopos ou superstições?']}
+ },
+ 'isaias-48':{
+  sum:'Deus fala a Israel, teimoso, de "nervo de ferro" e "testa de bronze". Ele anunciou as coisas antes para que não dissessem que os ídolos as fizeram. Refinou o povo na fornalha da aflição. "Se tivesses dado ouvidos, tua paz teria sido como um rio." Saí da Babilônia!',
+  ctx:'Fecha a primeira seção de consolo (40–48) com o chamado a sair do exílio.',
+  outline:[[1,11,'Um povo obstinado'],[12,16,'O SENHOR que chama Ciro'],[17,22,'Saí da Babilônia']],
+  exp:['Deus adia sua ira por amor do seu nome e não dará sua glória a outro.',
+   '"Eu sou o primeiro e o último; minha mão fundou a terra."',
+   '"Eu sou o SENHOR teu Deus, que te ensina o que é útil." Não há paz para os ímpios.'],
+  keys:['Obstinação','Refino','Obediência','Paz','Êxodo novo'],
+  refs:[['Salmos 81.13–16','Se o meu povo me escutasse'],['1 Pedro 1.6–7','Fé provada no fogo'],['Apocalipse 18.4','Saí dela, povo meu']],
+  q:{obs:['Como Deus descreve a teimosia do povo?','Como seria a paz do obediente?'],int:['Por que Deus anuncia o futuro antes?','O que é a "fornalha da aflição"?'],apl:['Em que área você tem "testa de bronze"?','Que "Babilônia" você precisa deixar?']}
+ },
+ 'isaias-49':{
+  sum:'Segundo cântico do Servo: chamado desde o ventre, ele parece ter trabalhado em vão, mas Deus o faz "luz para os gentios", para que a salvação chegue até os confins da terra. Sião diz: "O SENHOR me esqueceu". Deus responde: pode uma mãe esquecer o filho? Mesmo que ela esqueça, eu não me esquecerei; "eu te tenho escrito nas minhas palmas".',
+  ctx:'Paulo e Barnabé citam o v. 6 como sua missão (Atos 13.47).',
+  outline:[[1,7,'O Servo, luz das nações'],[8,13,'Libertação dos cativos'],[14,21,'Sião não esquecida'],[22,26,'Reis servirão Sião']],
+  exp:['Sua boca é espada afiada; parece ter gasto sua força em vão, mas sua recompensa está com Deus.',
+   '"No tempo aceitável te ouvi." Ninguém terá fome nem sede; os montes viram estradas.',
+   'Os filhos voltarão; a terra ficará apertada para tantos.',
+   'Até o cativo do poderoso será libertado; toda carne saberá quem é o Redentor.'],
+  keys:['Servo','Missão','Amor de Deus','Memória','Restauração'],
+  refs:[['Atos 13.47','Luz para os gentios'],['2 Coríntios 6.2','Agora é o tempo aceitável'],['Apocalipse 7.16–17','Nunca mais terão fome']],
+  q:{obs:['Para que o Servo foi chamado?','Onde Sião está gravada?'],int:['Por que a missão vai além de Israel?','O que a imagem da mãe ensina?'],apl:['Você já sentiu que Deus o esqueceu? O que o v. 16 diz?','Como você participa da luz às nações?']}
+ },
+ 'isaias-50':{
+  sum:'Israel não foi abandonado por divórcio nem vendido por dívida: foi por seus pecados. Terceiro cântico do Servo: ele tem "língua de instruídos", ouve cada manhã, não se rebela e oferece as costas a quem o fere e o rosto a quem arranca a barba. Põe o rosto como pedra, certo de que Deus o justifica.',
+  ctx:'O cântico antecipa os sofrimentos de Jesus na paixão.',
+  outline:[[1,3,'Não houve divórcio'],[4,9,'O Servo obediente'],[10,11,'Confiar no escuro']],
+  exp:['"Encurtou-se minha mão, que não pode remir?" Deus seca o mar.',
+   'Ele sabe dizer palavra a tempo ao cansado; não esconde o rosto dos insultos.',
+   'Quem anda em trevas confie no nome do SENHOR; os que acendem seu próprio fogo vão se deitar em tormento.'],
+  keys:['Servo','Obediência','Sofrimento','Confiança','Discipulado'],
+  refs:[['Mateus 26.67','Cuspiram-lhe no rosto'],['Lucas 9.51','Firmou o rosto para Jerusalém'],['Romanos 8.33–34','Quem condenará?']],
+  q:{obs:['O que o Servo faz cada manhã?','O que ele ofereceu aos agressores?'],int:['Como Jesus cumpriu este cântico?','O que significa andar no escuro confiando?'],apl:['Você ouve Deus a cada manhã para consolar os cansados?','Você acende seu próprio "fogo" em vez de confiar?']}
+ },
+ 'isaias-51':{
+  sum:'"Olhai para a rocha de onde fostes cortados", Abraão e Sara. Deus consolará Sião e fará do deserto um Éden. Sua salvação é eterna, mas os céus envelhecem. "Desperta, braço do SENHOR", como no mar Vermelho. Jerusalém, que bebeu o cálice da ira, não o beberá mais.',
+  ctx:'Série de chamados para "ouvir" e "despertar".',
+  outline:[[1,8,'Olhai para Abraão'],[9,16,'Desperta, braço do SENHOR'],[17,23,'O cálice passa aos opressores']],
+  exp:['Deus chamou Abraão sozinho e o multiplicou. Não temais a afronta dos homens.',
+   'Os resgatados voltam a Sião cantando. "Quem és tu, para que temas o homem mortal?"',
+   'Jerusalém cambaleou; agora o cálice vai para quem a afligiu.'],
+  keys:['Herança','Consolo','Poder de Deus','Medo dos homens','Cálice'],
+  refs:[['Gênesis 12.1–3','A chamada de Abraão'],['Êxodo 14.21–22','O mar aberto'],['Mateus 26.39','Passa de mim este cálice']],
+  q:{obs:['Para quem o povo deve olhar?','O que acontece com o cálice da ira?'],int:['Por que lembrar de Abraão encoraja?','O que o "braço do SENHOR" representa?'],apl:['Que história de fidelidade de Deus você pode lembrar?','A quem você teme mais que a Deus?']}
+ },
+ 'isaias-52':{
+  sum:'"Desperta, Sião, veste-te de tua força!" Como são agradáveis sobre os montes os pés do que anuncia boas notícias: "Teu Deus reina!". Os vigias cantam porque o SENHOR volta a Sião. Saí, purificai-vos. Começa o quarto cântico: o Servo será exaltado, mas antes terá a aparência desfigurada, e muitas nações ficarão admiradas.',
+  ctx:'Os vv. 13–15 abrem o cântico que continua no capítulo 53.',
+  outline:[[1,6,'Desperta, Sião'],[7,12,'As boas notícias'],[13,15,'O Servo exaltado e desfigurado']],
+  exp:['Sião foi vendida de graça e será resgatada sem dinheiro.',
+   'O SENHOR desnudou seu santo braço diante das nações; não sairão às pressas, pois ele vai na frente e na retaguarda.',
+   'Reis fecharão a boca diante do que nunca ouviram.'],
+  keys:['Boas-novas','Reino de Deus','Santidade','Servo','Exaltação'],
+  refs:[['Romanos 10.15','Os pés dos que anunciam'],['Marcos 1.14–15','O reino de Deus chegou'],['Filipenses 2.8–9','Humilhado e exaltado']],
+  q:{obs:['O que o mensageiro anuncia?','Como o Servo é descrito?'],int:['Por que os "pés" do mensageiro são agradáveis?','Como exaltação e desfiguração se unem?'],apl:['Você é portador de boas notícias?','Que impureza você precisa deixar ao "sair"?']}
+ },
+ 'isaias-53':{
+  sum:'O Servo cresce como raiz em terra seca, sem beleza, desprezado, homem de dores. Ele levou nossas enfermidades; foi ferido por nossas transgressões, e por suas feridas fomos sarados. Todos nos desviamos como ovelhas, e o SENHOR fez cair sobre ele a iniquidade de todos. Como cordeiro ficou calado; foi sepultado com o rico. Depois, verá descendência e justificará a muitos.',
+  ctx:'O texto mais claro do Antigo Testamento sobre a morte substitutiva de Jesus.',
+  outline:[[1,3,'Desprezado'],[4,6,'Ferido por nós'],[7,9,'Calado como cordeiro'],[10,12,'Vitorioso']],
+  exp:['"Quem creu em nossa pregação?" Ele não tinha aparência que nos atraísse.',
+   'Pensávamos que era castigado por Deus, mas o castigo que nos traz paz estava sobre ele.',
+   'Oprimido, não abriu a boca; foi tirado da terra dos viventes pela transgressão do povo.',
+   'Ele dá sua vida como oferta pela culpa, intercede pelos transgressores e é contado com eles.'],
+  keys:['Substituição','Sofrimento','Cordeiro','Cura','Justificação'],
+  refs:[['Atos 8.32–35','Filipe explica este texto'],['1 Pedro 2.24–25','Por suas feridas fostes sarados'],['Marcos 15.27–28','Contado com os malfeitores']],
+  q:{obs:['Quais palavras mostram que ele sofreu por outros?','O que acontece depois do sofrimento?'],int:['Por que esta é a "pregação" que muitos não creem?','Como Jesus cumpriu cada parte?'],apl:['Você já reconheceu que ele foi ferido por você?','Como este capítulo muda sua forma de ver o sofrimento?']}
+ },
+ 'isaias-54':{
+  sum:'"Canta alegremente, ó estéril": a mulher abandonada terá mais filhos do que a casada. "Aumenta o espaço da tua tenda." Teu Criador é teu marido. Por um momento te deixei, mas com grandes misericórdias te recolherei. Os montes se retirarão, mas minha bondade não se afastará; nenhuma arma forjada contra ti prosperará.',
+  ctx:'Depois do sacrifício do Servo (cap. 53), a festa da restauração.',
+  outline:[[1,3,'Alarga a tenda'],[4,10,'O Criador é teu marido'],[11,17,'A cidade de pedras preciosas']],
+  exp:['A descendência possuirá as nações e povoará cidades.',
+   'Como nos dias de Noé, Deus jura não se irar mais; seu pacto de paz não será removido.',
+   'Todos os teus filhos serão ensinados pelo SENHOR. Esta é a herança dos servos do SENHOR.'],
+  keys:['Esperança','Crescimento','Amor fiel','Pacto de paz','Proteção'],
+  refs:[['Gálatas 4.26–27','Alegra-te, ó estéril'],['João 6.45','Todos serão ensinados por Deus'],['Apocalipse 21.18–21','A cidade de pedras preciosas']],
+  q:{obs:['O que a estéril deve fazer com a tenda?','O que não se afastará?'],int:['Por que o "pacto de paz" vem depois do capítulo 53?','Como o v. 17 deve ser entendido?'],apl:['Que área sua precisa "alargar a tenda" pela fé?','Você descansa no amor que não se afasta?']}
+ },
+ 'isaias-55':{
+  sum:'"Ó todos vós que tendes sede, vinde às águas", comprai sem dinheiro. Por que gastar com o que não satisfaz? Buscai o SENHOR enquanto se pode achar. Os pensamentos de Deus não são os nossos. Como a chuva rega a terra, sua palavra não volta vazia. Saireis com alegria, e os montes cantarão.',
+  ctx:'Convite universal à graça gratuita.',
+  outline:[[1,5,'Vinde às águas'],[6,9,'Buscai o SENHOR'],[10,13,'A palavra eficaz']],
+  exp:['Deus fará uma aliança eterna, as fiéis misericórdias prometidas a Davi.',
+   'O ímpio deixe seu caminho, e Deus será grandioso em perdoar.',
+   'Em lugar do espinho crescerá o cipreste, como memorial eterno.'],
+  keys:['Graça','Convite','Arrependimento','Palavra','Alegria'],
+  refs:[['João 7.37–38','Se alguém tem sede, venha a mim'],['Atos 13.34','As fiéis misericórdias de Davi'],['Apocalipse 22.17','Quem quiser, receba de graça a água']],
+  q:{obs:['Qual o preço das águas?','O que a palavra de Deus faz?'],int:['Por que a graça é "sem dinheiro"?','O que significa "enquanto se pode achar"?'],apl:['Com o que você gasta força sem se saciar?','Você confia que a Palavra que lê produz fruto?']}
+ },
+ 'isaias-56':{
+  sum:'"Guardai o juízo e fazei justiça." Estrangeiros e eunucos que guardam o sábado e se apegam ao pacto não ficarão de fora: terão nome melhor que filhos e filhas, e a casa de Deus será "casa de oração para todos os povos". Mas os líderes de Israel são vigias cegos e cães mudos, pastores sem entendimento.',
+  ctx:'Abre a terceira parte do livro (56–66): o povo de volta à terra, com velhos e novos desafios.',
+  outline:[[1,8,'Inclusão dos de fora'],[9,12,'Líderes cegos']],
+  exp:['Deus ajunta os dispersos de Israel e outros além deles.',
+   'Os vigias dormem e só buscam o próprio ganho e o vinho.'],
+  keys:['Inclusão','Justiça','Oração','Liderança','Sábado'],
+  refs:[['Marcos 11.17','Casa de oração para todos os povos'],['Atos 8.27–39','O eunuco etíope'],['Ezequiel 34.2–10','Pastores que se apascentam a si mesmos']],
+  q:{obs:['Quem recebe promessas especiais?','Como os líderes são descritos?'],int:['Por que a promessa aos eunucos e estrangeiros é surpreendente?','Por que Jesus citou o v. 7 no templo?'],apl:['Quem sua comunidade tende a deixar de fora?','Como líderes podem evitar ser "cães mudos"?']}
+ },
+ 'isaias-57':{
+  sum:'O justo morre e ninguém percebe; ele é poupado do mal. Deus denuncia a idolatria sensual sob as árvores e o sacrifício de filhos. Mas o Alto e Sublime, que habita na eternidade, habita também com o contrito e humilde de espírito. "Paz, paz para os que estão longe e para os que estão perto"; para os ímpios não há paz.',
+  ctx:'Contraste entre a idolatria do povo e a proximidade de Deus com os humildes.',
+  outline:[[1,2,'A morte do justo'],[3,13,'Idolatria denunciada'],[14,21,'Deus com o contrito']],
+  exp:['Os justos entram em paz e descansam.',
+   'Filhos da feiticeira! Clamem pelos seus ídolos: o vento os levará. Quem confia em Deus herdará a terra.',
+   '"Aplanai o caminho." Deus cura e consola; os ímpios são como mar agitado.'],
+  keys:['Humildade','Idolatria','Paz','Santidade','Proximidade de Deus'],
+  refs:[['Salmos 51.17','Coração quebrantado'],['Efésios 2.17','Paz aos de longe e aos de perto'],['Tiago 4.6','Deus dá graça aos humildes']],
+  q:{obs:['Onde o Alto e Sublime habita?','O que os ímpios não têm?'],int:['Como santidade e proximidade se encontram no v. 15?','Por que o ímpio é como o mar agitado?'],apl:['Seu espírito é contrito diante de Deus?','Onde você procura paz fora dele?']}
+ },
+ 'isaias-58':{
+  sum:'"Clama em alta voz": o povo jejua e pergunta por que Deus não vê. Resposta: no dia do jejum, vocês exploram os trabalhadores e brigam. O jejum que Deus escolhe é soltar as amarras da injustiça, repartir o pão com o faminto e vestir o nu. Então a luz romperá como a alva e serás como jardim regado. Chama ao sábado "deleite".',
+  ctx:'Crítica profética à religiosidade sem compaixão.',
+  outline:[[1,5,'Jejum vazio'],[6,12,'O jejum que Deus escolhe'],[13,14,'O sábado como deleite']],
+  exp:['Inclinar a cabeça como junco e se cobrir de saco não agrada a Deus.',
+   'Quem se doa ao faminto será guiado continuamente e reconstruirá ruínas antigas.',
+   'Quem honra o dia do SENHOR se deleitará nele.'],
+  keys:['Jejum','Justiça social','Compaixão','Luz','Sábado'],
+  refs:[['Mateus 6.16–18','Quando jejuardes'],['Tiago 1.27','A religião pura'],['Mateus 25.35–40','Tive fome e me destes de comer']],
+  q:{obs:['O que o povo fazia no dia do jejum?','Que práticas formam o jejum verdadeiro?'],int:['Por que Deus rejeita um jejum aparentemente sincero?','Qual a ligação entre justiça e luz?'],apl:['Sua devoção chega às necessidades do próximo?','Como fazer do dia de descanso um deleite?']}
+ },
+ 'isaias-59':{
+  sum:'A mão do SENHOR não está encolhida; são os pecados que fazem separação entre o povo e Deus. Mãos de sangue, pés que correm para o mal, teias de aranha. O povo confessa: esperamos luz e há trevas; a verdade tropeçou na praça. Deus vê que não há intercessor e veste a justiça como couraça. Um Redentor virá a Sião.',
+  ctx:'Do pecado à confissão e à intervenção do próprio Deus.',
+  outline:[[1,8,'A separação causada pelo pecado'],[9,15,'A confissão do povo'],[16,21,'Deus intervém']],
+  exp:['Ovos de víbora e teias de aranha: obras que não servem de roupa.',
+   '"Apalpamos a parede como cegos." Transgressões se multiplicaram diante de Deus.',
+   'Capacete da salvação e couraça de justiça. Meu Espírito e minhas palavras não se apartarão de ti.'],
+  keys:['Pecado','Separação','Confissão','Redentor','Justiça de Deus'],
+  refs:[['Romanos 3.15–17','Pés velozes para derramar sangue'],['Efésios 6.14–17','A armadura de Deus'],['Romanos 11.26','Virá de Sião o Libertador']],
+  q:{obs:['O que separa o povo de Deus?','O que Deus veste?'],int:['Por que Deus mesmo precisa intervir?','Como Paulo usa estas imagens em Efésios?'],apl:['Há pecado criando distância entre você e Deus?','Você confessa com sinceridade como o povo fez?']}
+ },
+ 'isaias-60':{
+  sum:'"Levanta-te! Brilha! Porque já chegou a tua luz." Trevas cobrem a terra, mas a glória do SENHOR brilha sobre Sião, e as nações vêm à sua luz trazendo riquezas: camelos de Midiã, ouro e incenso de Sabá. Os muros se chamam Salvação e as portas, Louvor. O SENHOR será a luz eterna, e o sol não se porá mais.',
+  ctx:'Visão da Jerusalém glorificada, retomada em Apocalipse 21.',
+  outline:[[1,9,'A luz atrai as nações'],[10,16,'Os estrangeiros reconstroem'],[17,22,'O SENHOR, luz eterna']],
+  exp:['Filhos vêm de longe e o coração se alegra; navios trazem os teus filhos.',
+   'Portas abertas dia e noite. "Saberás que eu sou o SENHOR, teu Salvador."',
+   'Em vez de bronze, ouro; paz como governo. O menor virá a ser mil.'],
+  keys:['Luz','Glória','Nações','Restauração','Eternidade'],
+  refs:[['Mateus 2.11','Magos trazem ouro e incenso'],['Apocalipse 21.23–26','A cidade não precisa de sol'],['Mateus 5.14–16','Vós sois a luz do mundo']],
+  q:{obs:['O que as nações trazem?','Que nomes recebem os muros e as portas?'],int:['Por que a luz vem antes do levantar-se?','Como os magos ecoam este capítulo?'],apl:['De que maneira você reflete a luz recebida?','Você vive na esperança da glória futura?']}
+ },
+ 'isaias-61':{
+  sum:'"O Espírito do Senhor DEUS está sobre mim, porque o SENHOR me ungiu para dar boas novas aos mansos", curar os quebrantados, proclamar libertação aos cativos e o ano do favor do SENHOR. Em vez de cinzas, coroa; em vez de pranto, óleo de alegria. O povo será chamado "sacerdotes do SENHOR" e vestido com roupas de salvação.',
+  ctx:'Jesus leu este texto em Nazaré e disse: "Hoje se cumpriu" (Lucas 4.21).',
+  outline:[[1,3,'A missão do Ungido'],[4,9,'Reconstrução e herança dobrada'],[10,11,'Vestido de salvação']],
+  exp:['Serão chamados "carvalhos de justiça", plantados pelo SENHOR.',
+   'Estrangeiros cuidam dos rebanhos; em vez de vergonha, porção dobrada; pacto eterno.',
+   '"Muito me alegrarei no SENHOR": como noivo e noiva enfeitados.'],
+  keys:['Ungido','Libertação','Alegria','Sacerdócio','Justiça'],
+  refs:[['Lucas 4.16–21','Hoje se cumpriu esta Escritura'],['Mateus 5.3–4','Bem-aventurados os que choram'],['1 Pedro 2.9','Sacerdócio real']],
+  q:{obs:['Quais são as tarefas do Ungido?','O que substitui as cinzas e o pranto?'],int:['Por que Jesus parou a leitura antes do "dia da vingança"?','O que significa "ano do favor"?'],apl:['Que tristeza sua Jesus quer trocar por alegria?','Como você participa dessa missão hoje?']}
+ },
+ 'isaias-62':{
+  sum:'Por amor de Sião não me calarei, até que sua justiça brilhe como luz. Ela receberá um novo nome: não mais "abandonada", mas "Nela Está Meu Prazer"; como o noivo se alegra da noiva, Deus se alegrará dela. Vigias foram postos sobre os muros para não descansar nem dar descanso a Deus em oração.',
+  ctx:'Linguagem de casamento para a relação de Deus com seu povo.',
+  outline:[[1,5,'Um novo nome'],[6,9,'Vigias em oração'],[10,12,'Preparai o caminho']],
+  exp:['Coroa de glória na mão do SENHOR; a terra será "Casada".',
+   'Deus jura que estrangeiros não comerão mais o trigo do povo.',
+   '"Eis que vem tua salvação." Serão chamados "Povo santo" e "Procurada".'],
+  keys:['Novo nome','Noivado','Intercessão','Vigilância','Salvação'],
+  refs:[['Apocalipse 2.17','Um novo nome'],['Apocalipse 21.2','Como noiva adornada'],['Lucas 18.1–8','Orar sem desanimar']],
+  q:{obs:['Quais nomes são trocados?','O que fazem os vigias?'],int:['O que a imagem do casamento ensina sobre Deus?','Por que "não dar descanso" a Deus na oração?'],apl:['Que nome antigo você ainda carrega que Deus já trocou?','Você é vigia em oração por alguém?']}
+ },
+ 'isaias-63':{
+  sum:'Quem vem de Edom, com vestes vermelhas? É o SENHOR, que pisou sozinho o lagar da ira contra os inimigos. Depois, o profeta recorda as misericórdias do SENHOR: em toda a angústia do povo ele se angustiou e os carregou nos dias antigos. Mas eles entristeceram seu Espírito Santo. A oração clama: "Tu és nosso Pai".',
+  ctx:'Começa uma longa oração de lamento que segue até 64.12.',
+  outline:[[1,6,'O guerreiro vindo de Edom'],[7,14,'Lembrança das misericórdias'],[15,19,'Oração: tu és nosso Pai']],
+  exp:['"Olhei, e não havia quem ajudasse"; seu braço trouxe salvação.',
+   'Como no êxodo, o Espírito do SENHOR lhes deu descanso, para fazer um nome glorioso.',
+   '"Abraão não nos conhece... tu, SENHOR, és nosso Pai, nosso Redentor."'],
+  keys:['Juízo','Misericórdia','Espírito Santo','Paternidade de Deus','Lamento'],
+  refs:[['Apocalipse 19.13–15','Veste salpicada de sangue'],['Efésios 4.30','Não entristeçais o Espírito Santo'],['Hebreus 4.15','Compadece-se das nossas fraquezas']],
+  q:{obs:['De onde vem o guerreiro?','O que Deus sentiu na angústia do povo?'],int:['Como juízo e compaixão convivem?','O que significa entristecer o Espírito?'],apl:['Você se lembra das misericórdias passadas quando ora?','Como chamar Deus de Pai muda sua oração?']}
+ },
+ 'isaias-64':{
+  sum:'"Ah, se tu rompesses os céus e descesses!" O povo lembra que Deus faz coisas terríveis que ninguém esperava; nenhum olho viu um Deus que age a favor de quem espera nele. Confissão: todos somos como imundos, e nossas justiças como roupas contaminadas. "Porém agora, SENHOR, tu és nosso Pai; nós somos barro, e tu és nosso oleiro."',
+  ctx:'Continuação da oração do capítulo 63.',
+  outline:[[1,4,'Desce, SENHOR!'],[5,7,'Confissão de pecado'],[8,12,'Tu és nosso Pai e oleiro']],
+  exp:['Como o fogo faz a água ferver, que as nações tremam diante do teu nome.',
+   'Murchamos como folhas; ninguém invoca teu nome.',
+   'As cidades viraram deserto e o templo foi queimado. "Ficarás calado?"'],
+  keys:['Clamor','Confissão','Graça','Oleiro','Avivamento'],
+  refs:[['1 Coríntios 2.9','O que olho nenhum viu'],['Romanos 3.10–12','Não há justo nem um sequer'],['Jeremias 18.1–6','O barro na mão do oleiro']],
+  q:{obs:['O que o povo pede no v. 1?','Como são descritas nossas justiças?'],int:['Por que a confissão vem antes do pedido final?','O que a imagem do oleiro oferece de esperança?'],apl:['Você clama por um agir de Deus em seu tempo?','Você confia em sua própria justiça?']}
+ },
+ 'isaias-65':{
+  sum:'Deus se deixou achar por quem não o buscava e estendeu as mãos todo o dia a um povo rebelde. Por causa do resto, não destruirá tudo. Os servos de Deus comerão, os rebeldes passarão fome. "Eis que crio novos céus e nova terra": não haverá mais choro, as pessoas viverão longamente, construirão e habitarão, e o lobo e o cordeiro pastarão juntos.',
+  ctx:'Resposta de Deus à oração de 63–64.',
+  outline:[[1,7,'Um povo rebelde'],[8,16,'O resto e os servos'],[17,25,'Novos céus e nova terra']],
+  exp:['Sacrificam em jardins e dizem "não te chegues a mim, sou mais santo que tu".',
+   'Como se diz do cacho de uvas "não o destruas, há bênção nele".',
+   'Antes que clamem, Deus responderá. Não farão mal nem dano em todo o seu santo monte.'],
+  keys:['Rebeldia','Resto','Nova criação','Esperança','Paz'],
+  refs:[['Romanos 10.20–21','Fui achado pelos que não me buscavam'],['Apocalipse 21.1–4','Novo céu e nova terra'],['Isaías 11.6–9','O lobo e o cordeiro']],
+  q:{obs:['Como Deus descreve o povo rebelde?','Como será a nova criação?'],int:['O que Paulo vê no v. 1?','Por que as imagens de vida longa e trabalho fecundo?'],apl:['Você vive com a esperança dos novos céus e nova terra?','Há algo de "sou mais santo que tu" em você?']}
+ },
+ 'isaias-66':{
+  sum:'"Os céus são meu trono, e a terra o escabelo dos meus pés": que casa me edificareis? Deus olha para o humilde e contrito, que treme da sua palavra. Sião dará à luz num só dia; Deus a consola como mãe. Ele virá com fogo para julgar e ajuntará todas as nações para ver sua glória; mensageiros irão às terras distantes.',
+  ctx:'Conclusão do livro: nova criação, adoração universal e um aviso final.',
+  outline:[[1,6,'O verdadeiro templo'],[7,14,'Sião dá à luz'],[15,24,'Juízo e glória para as nações']],
+  exp:['Sacrifícios sem coração são como crimes. Deus escuta quem treme de sua palavra.',
+   '"Como alguém a quem sua mãe consola, assim eu vos consolarei."',
+   'Das nações, Deus tomará sacerdotes e levitas. Toda carne virá adorar; o fim dos rebeldes é um alerta.'],
+  keys:['Humildade','Consolo materno','Missão','Juízo','Adoração'],
+  refs:[['Atos 7.48–50','Estêvão cita o v. 1'],['Mateus 23.37','Como a galinha ajunta os pintinhos'],['Marcos 9.47–48','O verme que não morre']],
+  q:{obs:['Para quem Deus olha?','Quem virá adorar?'],int:['Por que Deus não depende de um templo?','Como o livro termina com consolo e alerta?'],apl:['Você treme diante da Palavra de Deus?','Como ser mensageiro às "terras distantes"?']}
+ }
+});
+GLOSS.push(
+ ['Redentor','O parente que resgata (em hebraico, go\'el). Isaías usa o título para Deus, que liberta seu povo do cativeiro e do pecado (Isaías 41.14; 59.20).'],
+ ['Ciro','Rei persa que conquistou a Babilônia em 539 a.C. e deixou os judeus voltarem. Isaías o chama de "pastor" e "ungido" de Deus (Isaías 44.28; 45.1).']
+);

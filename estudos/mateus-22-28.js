@@ -1,0 +1,92 @@
+Object.assign(NOTES,{
+ 'mateus-22':[
+  [1,7,'O reino é como um rei que prepara o casamento do filho. Os convidados recusam, alguns até matam os servos. O rei se ira e destrói a cidade deles.'],
+  [8,10,'Os servos vão às encruzilhadas e chamam todos, maus e bons, e a sala se enche. O convite se abre a quem antes estava de fora.'],
+  [11,14,'Um convidado está sem roupa de festa e é lançado fora. Aceitar o convite inclui ser transformado por ele. Muitos são chamados, poucos escolhidos.'],
+  [15,22,'Fariseus e herodianos perguntam se é lícito pagar tributo a César. Jesus pede a moeda: de quem é a imagem? Dai a César o que é de César e a Deus o que é de Deus.'],
+  [23,28,'Os saduceus, que negam a ressurreição, contam o caso da mulher que casou com sete irmãos. De quem será esposa?'],
+  [29,33,'Eles erram por não conhecer as Escrituras nem o poder de Deus. Na ressurreição não há casamento. Deus é Deus de Abraão, Isaque e Jacó: Deus de vivos.'],
+  [34,40,'Um intérprete da lei pergunta qual o maior mandamento. Amar a Deus de todo o coração (Deuteronômio 6.5) e ao próximo como a si mesmo (Levítico 19.18). Deles dependem toda a Lei e os Profetas.'],
+  [41,46,'Jesus pergunta de quem o Cristo é filho. De Davi. Então como Davi o chama de Senhor no Salmo 110.1? Ninguém responde, e ninguém ousa perguntar mais.']
+ ],
+ 'mateus-23':[
+  [1,4,'Os escribas e fariseus ocupam a cadeira de Moisés: façam o que dizem, mas não o que fazem. Amarram fardos pesados nos outros e não os tocam.'],
+  [5,7,'Fazem tudo para serem vistos: filactérios largos, franjas grandes, primeiros lugares e títulos.'],
+  [8,12,'Não se façam chamar de rabi, pai ou mestre: um só é o Mestre, todos são irmãos. O maior seja servo. Quem se exalta será humilhado.'],
+  [13,13,'Primeiro ai: fecham o reino diante das pessoas; não entram nem deixam entrar.'],
+  [14,14,'Este versículo não está nos manuscritos mais antigos e aparece vazio na Bíblia Livre. O conteúdo está em Marcos 12.40 e Lucas 20.47: devoram as casas das viúvas.'],
+  [15,15,'Percorrem mar e terra para fazer um convertido e o tornam duas vezes pior.'],
+  [16,22,'Guias cegos: inventam regras sobre juramentos válidos e inválidos. Quem jura pelo altar ou pelo templo jura por Deus que neles habita.'],
+  [23,24,'Dão o dízimo da hortelã, do endro e do cominho, mas desprezam o mais importante: a justiça, a misericórdia e a fé. Coam o mosquito e engolem o camelo.'],
+  [25,28,'Limpam o exterior do copo e por dentro estão cheios de roubo. São como sepulcros caiados: bonitos por fora, cheios de ossos por dentro.'],
+  [29,33,'Constroem túmulos aos profetas e dizem que não teriam participado das mortes, mas são filhos dos que os mataram. Serpentes, raça de víboras.'],
+  [34,36,'Jesus enviará profetas e sábios, e eles os perseguirão. Sobre esta geração virá o sangue dos justos, de Abel a Zacarias.'],
+  [37,39,'Jerusalém, Jerusalém, que mata os profetas: quantas vezes Jesus quis reunir seus filhos como a galinha os pintinhos, e não quiseram. A casa ficará deserta até dizerem: bendito o que vem em nome do Senhor.']
+ ],
+ 'mateus-24':[
+  [1,2,'Os discípulos mostram as construções do templo. Jesus anuncia que não ficará pedra sobre pedra. Aconteceu no ano 70.'],
+  [3,8,'No monte das Oliveiras perguntam quando será e qual o sinal da sua vinda e do fim. Cuidado com enganadores. Guerras, fomes e terremotos são o princípio das dores, não o fim.'],
+  [9,14,'Haverá perseguição, traições, falsos profetas e o amor de muitos esfriará. Quem perseverar até o fim será salvo. O evangelho será pregado a todas as nações, e então virá o fim.'],
+  [15,22,'Quando virem a abominação da desolação, de Daniel 9.27, no lugar santo, fujam da Judeia para os montes. Será tribulação como nunca houve, mas os dias serão abreviados por causa dos escolhidos.'],
+  [23,28,'Não acreditem em quem disser que o Cristo está aqui ou ali. Sua vinda será visível como o relâmpago que vai do oriente ao ocidente.'],
+  [29,31,'O sol escurecerá e as estrelas cairão, imagens dos profetas para grandes intervenções de Deus. O Filho do Homem virá nas nuvens (Daniel 7.13), e os anjos reunirão os escolhidos.'],
+  [32,35,'Aprendam com a figueira: quando brota, o verão está perto. O céu e a terra passarão, mas as palavras de Jesus não passarão.'],
+  [36,41,'Ninguém sabe o dia nem a hora, nem os anjos, nem o Filho, só o Pai. Será como nos dias de Noé: a vida seguia normal até o dilúvio. Um será tomado e outro deixado.'],
+  [42,44,'Vigiem, porque não sabem o dia. Se o dono soubesse a hora do ladrão, vigiaria. Estejam preparados.'],
+  [45,51,'O servo fiel cuida da casa enquanto o senhor está fora e será colocado sobre todos os bens. O servo mau, que se aproveita da demora, será castigado.']
+ ],
+ 'mateus-25':[
+  [1,5,'O reino é como dez virgens que esperam o noivo com lâmpadas. Cinco são prudentes e levam azeite de reserva; cinco são imprudentes. O noivo demora, e todas adormecem.'],
+  [6,9,'À meia-noite: o noivo vem! As imprudentes pedem azeite, mas a preparação não se empresta. Vão comprar.'],
+  [10,13,'Enquanto vão, o noivo chega e a porta se fecha. Eu não vos conheço. Vigiem, pois não sabem o dia nem a hora.'],
+  [14,18,'Um homem confia seus bens a três servos: cinco talentos, dois e um, segundo a capacidade de cada um. Um talento era uma quantia enorme. Dois negociam; o terceiro enterra o dinheiro.'],
+  [19,23,'Depois de muito tempo, o senhor acerta contas. Os dois que multiplicaram ouvem o mesmo elogio: servo bom e fiel, foste fiel no pouco; entra no gozo do teu senhor.'],
+  [24,30,'O terceiro culpa o senhor, a quem chama de duro, e devolve o talento. É chamado de mau e negligente. O medo paralisou a fidelidade.'],
+  [31,33,'Quando o Filho do Homem vier em glória, todas as nações se reunirão diante dele, e ele separará uns dos outros como o pastor separa ovelhas e cabritos.'],
+  [34,40,'Aos da direita: vinde, benditos. Tive fome e me destes de comer, estive nu, doente, preso, e me visitastes. Quando? Sempre que fizeram a um destes pequeninos irmãos, a ele o fizeram.'],
+  [41,46,'Aos da esquerda: não fizeram a esses pequeninos, logo não fizeram a ele. Irão para o castigo eterno, e os justos para a vida eterna. A fé verdadeira se mostra no cuidado com os necessitados.']
+ ],
+ 'mateus-26':[
+  [1,5,'Faltam dois dias para a Páscoa. Jesus anuncia que será crucificado. Os líderes se reúnem na casa de Caifás e tramam prendê-lo com astúcia, mas não na festa.'],
+  [6,13,'Em Betânia, uma mulher derrama perfume caríssimo na cabeça de Jesus. Os discípulos falam em desperdício. Jesus diz que ela o preparou para o sepultamento, e isso será lembrado no mundo inteiro.'],
+  [14,16,'Judas vai aos principais sacerdotes e recebe trinta moedas de prata, o preço de um escravo (Êxodo 21.32; Zacarias 11.12). Desde então busca ocasião de entregá-lo.'],
+  [17,19,'No primeiro dia dos pães sem fermento, os discípulos preparam a Páscoa na casa indicada por Jesus.'],
+  [20,25,'À mesa, Jesus diz que um deles o trairá. Todos perguntam: sou eu, Senhor? Judas também pergunta, e Jesus responde: tu o disseste.'],
+  [26,29,'Jesus toma o pão: tomai, comei, isto é o meu corpo. Toma o cálice: isto é o meu sangue do novo pacto, derramado por muitos para perdão dos pecados. Ele beberá de novo no reino do Pai.'],
+  [30,35,'Cantam um hino, provavelmente os Salmos 113–118, e vão ao monte das Oliveiras. Jesus cita Zacarias 13.7: ferirei o pastor e as ovelhas se dispersarão. Pedro jura que nunca o negará.'],
+  [36,41,'No Getsêmani, Jesus se entristece até a morte e ora: Pai, se possível, passe de mim este cálice; contudo, não seja como eu quero, mas como tu queres. Os discípulos dormem. O espírito está pronto, mas a carne é fraca.'],
+  [42,46,'Jesus ora uma segunda e uma terceira vez, rendendo-se à vontade do Pai. Encontra os discípulos dormindo de novo. Levantai-vos, o traidor chegou.'],
+  [47,50,'Judas chega com uma multidão armada e dá o sinal combinado: um beijo. Jesus o chama de amigo e pergunta a que veio.'],
+  [51,56,'Um discípulo fere o servo do sumo sacerdote. Jesus manda guardar a espada: quem usa a espada morrerá por ela. Poderia pedir legiões de anjos, mas as Escrituras devem se cumprir. Todos fogem.'],
+  [57,61,'Levam Jesus a Caifás, onde o conselho busca falso testemunho. Por fim dois dizem que ele falou em destruir o templo e reconstruí-lo em três dias.'],
+  [62,66,'Jesus fica em silêncio. Sob juramento, Caifás pergunta se ele é o Cristo, o Filho de Deus. Tu o disseste; e vereis o Filho do Homem assentado à direita do Poder. Caifás rasga as vestes: blasfêmia.'],
+  [67,68,'Cospem no rosto de Jesus, dão-lhe socos e bofetadas e zombam: profetiza quem te bateu.'],
+  [69,75,'No pátio, Pedro nega três vezes, a terceira com juramento. O galo canta. Pedro lembra a palavra de Jesus, sai e chora amargamente.']
+ ],
+ 'mateus-27':[
+  [1,2,'De manhã, o conselho decide matar Jesus e o entrega amarrado a Pilatos, o governador romano, que tinha o poder de executar.'],
+  [3,5,'Judas, vendo Jesus condenado, devolve as trinta moedas: pequei, traí sangue inocente. Os líderes respondem que isso é problema dele. Ele joga as moedas no templo e se enforca.'],
+  [6,10,'Com o dinheiro de sangue compram o campo do oleiro para sepultar estrangeiros. Mateus liga o fato a Jeremias e a Zacarias 11.12–13.'],
+  [11,14,'Pilatos pergunta: tu és o rei dos judeus? Tu o dizes. Diante das acusações, Jesus não responde, e Pilatos se admira.'],
+  [15,18,'Era costume soltar um preso na festa. Pilatos oferece Barrabás ou Jesus, sabendo que o entregaram por inveja.'],
+  [19,23,'A mulher de Pilatos manda avisar que sofreu em sonho por causa desse justo. Os líderes persuadem o povo a pedir Barrabás. Que mal ele fez? Eles gritam mais: crucifica-o.'],
+  [24,26,'Pilatos lava as mãos diante do povo, dizendo-se inocente do sangue. O povo assume a responsabilidade. Barrabás é solto; Jesus é açoitado e entregue.'],
+  [27,31,'Os soldados vestem Jesus com manto vermelho, coroa de espinhos e uma cana como cetro. Ajoelham-se zombando: salve, rei dos judeus. Cospem e batem nele.'],
+  [32,34,'Simão de Cirene é obrigado a carregar a cruz. No Gólgota, lugar da Caveira, oferecem vinho com fel; Jesus prova e não bebe.'],
+  [35,38,'Repartem as roupas lançando sortes (Salmo 22.18). Sobre a cabeça, a acusação: este é Jesus, o Rei dos Judeus. Dois ladrões são crucificados com ele.'],
+  [39,44,'Os que passam, os líderes e até os ladrões zombam: salvou outros e não pode salvar a si mesmo; desça da cruz e creremos. Confiou em Deus, que Deus o livre (Salmo 22.8).'],
+  [45,50,'Do meio-dia às três há trevas. Jesus clama o Salmo 22.1: Deus meu, Deus meu, por que me desamparaste? Alguns acham que chama Elias. Ele clama de novo e entrega o espírito.'],
+  [51,53,'O véu do templo se rasga de alto a baixo: o acesso a Deus está aberto. A terra treme, sepulcros se abrem e santos ressuscitam, aparecendo após a ressurreição de Jesus.'],
+  [54,56,'O centurião e os guardas, com medo, dizem: verdadeiramente ele era Filho de Deus. Muitas mulheres que o serviram olham de longe.'],
+  [57,61,'José de Arimateia, rico e discípulo, pede o corpo, o envolve em lençol limpo e o põe no próprio túmulo novo, rolando uma grande pedra. As Marias ficam sentadas diante do sepulcro.'],
+  [62,66,'Os líderes lembram que Jesus falou em ressuscitar e pedem guarda. Pilatos concede; eles selam a pedra e põem guardas. Sem querer, garantem testemunhas do túmulo vazio.']
+ ],
+ 'mateus-28':[
+  [1,4,'Ao amanhecer do primeiro dia da semana, Maria Madalena e a outra Maria vão ao sepulcro. Há um terremoto; um anjo rola a pedra e se senta sobre ela. Os guardas tremem e ficam como mortos.'],
+  [5,7,'O anjo diz: não temais; buscais Jesus, que foi crucificado. Ele não está aqui, ressuscitou como disse. Vão contar aos discípulos que ele os precede na Galileia.'],
+  [8,10,'Elas correm com medo e grande alegria. Jesus vem ao encontro delas; abraçam seus pés e o adoram. Ele chama os discípulos de meus irmãos.'],
+  [11,15,'Os guardas contam aos sacerdotes, que lhes pagam para dizer que os discípulos roubaram o corpo de noite. Essa versão circulava ainda quando Mateus escreveu.'],
+  [16,17,'Os onze vão ao monte na Galileia. Ao verem Jesus, o adoram, mas alguns duvidam. Fé e dúvida convivem até na presença do Ressuscitado.'],
+  [18,20,'Toda autoridade foi dada a Jesus. Ide, fazei discípulos de todas as nações, batizando em nome do Pai, do Filho e do Espírito Santo, ensinando a guardar tudo. Eu estou convosco todos os dias, até o fim: o Emanuel de 1.23.']
+ ]
+});

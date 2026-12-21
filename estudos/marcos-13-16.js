@@ -1,0 +1,185 @@
+/* Estudos de Marcos 13 a 16 */
+Object.assign(STUDY,{
+ 'marcos-13':{
+  sum:'Sentado no monte das Oliveiras, Jesus anuncia a destruição do Templo e fala dos sinais do fim: enganos, perseguições, grande aflição e a vinda do Filho do Homem. O chamado final é um só: vigiai.',
+  ctx:'É o discurso mais longo de Marcos, no estilo apocalíptico dos profetas, com imagens de céu abalado e de juízo. Ele mistura dois horizontes: a destruição de Jerusalém pelos romanos, que aconteceu no ano 70, e a vinda final de Jesus. O objetivo não é calcular datas, mas preparar os discípulos para permanecer fiéis.',
+  outline:[[1,4,'A destruição do Templo'],[5,13,'O princípio das dores'],[14,23,'A grande aflição'],[24,27,'A vinda do Filho do Homem'],[28,31,'A lição da figueira'],[32,37,'Vigiai']],
+  exp:['Um discípulo admira as pedras enormes do Templo. Jesus diz que não ficará pedra sobre pedra. Quatro discípulos perguntam quando e com que sinal.',
+   'Haverá falsos messias, guerras, terremotos e fomes, mas isso ainda não é o fim. Os discípulos serão levados a tribunais, e o Espírito Santo lhes dará palavras. O Evangelho precisa ser pregado a todas as nações.',
+   'A "abominação da desolação" é o sinal para fugir da Judeia. Virão dias de aflição sem igual, mas Deus os abreviará por causa dos escolhidos. Não se deve seguir falsos cristos.',
+   'Com imagens dos profetas, Jesus descreve o céu abalado e a vinda do Filho do Homem com poder, reunindo seus escolhidos de toda a terra.',
+   'Como os brotos da figueira anunciam o verão, os sinais mostram que a hora está perto. As palavras de Jesus não passarão.',
+   'Ninguém sabe o dia nem a hora. Como servos à espera do dono da casa, os discípulos devem vigiar, para não serem achados dormindo.'],
+  keys:['Templo','Vigiar','Filho do Homem','Perseverança','Figueira'],
+  refs:[['Daniel 9.27','A abominação que causa desolação'],['Daniel 12.1','Tempo de angústia sem igual'],['Isaías 13.10','O sol e a lua escurecidos'],['Daniel 7.13–14','O Filho do Homem nas nuvens']],
+  q:{obs:['Que perguntas os discípulos fazem no v. 4?','Quantas vezes Jesus repete "vigiai" ou "cuidado" no capítulo?'],int:['Por que Jesus não dá a data da sua vinda?','Como este discurso prepara para a paixão contada logo depois?'],apl:['O que significa para você "vigiar" no dia a dia?','Que tipo de engano espiritual você precisa evitar hoje?']}
+ },
+ 'marcos-14':{
+  sum:'Uma mulher unge Jesus em Betânia, Judas combina a traição, e Jesus celebra a Páscoa com os doze, dando sentido novo ao pão e ao vinho. No Getsêmani ele ora em angústia, é preso, julgado pelo conselho judaico, e Pedro o nega três vezes.',
+  ctx:'É a noite mais longa do Evangelho. A narrativa alterna fidelidade e abandono: a mulher que dá tudo e Judas que vende o Mestre; Jesus que se entrega ao Pai e os discípulos que dormem e fogem; Jesus que confessa quem é e Pedro que nega conhecê-lo.',
+  outline:[[1,2,'O plano para matar Jesus'],[3,9,'A unção em Betânia'],[10,11,'A traição de Judas'],[12,21,'A preparação da Páscoa'],[22,26,'A ceia do Senhor'],[27,31,'Jesus prevê a negação de Pedro'],[32,42,'A oração no Getsêmani'],[43,52,'A prisão'],[53,65,'Diante do conselho'],[66,72,'Pedro nega Jesus']],
+  exp:['Os líderes querem prender Jesus sem causar tumulto na festa.',
+   'Uma mulher quebra um vaso de perfume caríssimo sobre a cabeça de Jesus. Alguns reclamam do desperdício; Jesus diz que ela o ungiu para a sepultura e que sua atitude será lembrada no mundo todo.',
+   'Judas, um dos doze, vai aos chefes dos sacerdotes para entregar Jesus e recebe promessa de dinheiro.',
+   'Jesus envia dois discípulos para preparar a Páscoa e, à mesa, anuncia que um deles vai traí-lo.',
+   'Jesus toma o pão e diz: "isto é o meu corpo"; toma o copo e diz: "isto é o meu sangue, da aliança, derramado por muitos". A refeição da libertação do Egito ganha um novo centro.',
+   'Jesus diz que todos o abandonarão, citando Zacarias, mas promete ir adiante deles para a Galileia. Pedro jura que não o negará.',
+   'No Getsêmani, Jesus sente angústia de morte e ora: "Aba, Pai... não o que eu quero, mas o que tu queres". Os discípulos dormem três vezes.',
+   'Judas chega com uma multidão armada e beija Jesus. Um discípulo fere o servo do sumo sacerdote. Todos fogem.',
+   'Testemunhas falsas se contradizem. Quando o sumo sacerdote pergunta se ele é o Cristo, Jesus responde "Eu sou" e fala do Filho do Homem à direita de Deus. É condenado por blasfêmia.',
+   'No pátio, Pedro nega três vezes que conhece Jesus. O galo canta, ele se lembra e chora.'],
+  keys:['Páscoa','Ceia','Getsêmani','Oração','Negação'],
+  refs:[['Êxodo 24.8','O sangue da aliança'],['Jeremias 31.31','A nova aliança'],['Zacarias 13.7','Fere o pastor'],['Salmo 41.9','O amigo que comia do meu pão']],
+  q:{obs:['O que a mulher faz e como os presentes reagem?','Quais palavras Jesus diz sobre o pão e o copo?'],int:['O que a oração no Getsêmani revela sobre Jesus?','Por que Marcos conta a confissão de Jesus e a negação de Pedro ao mesmo tempo?'],apl:['O que você pode oferecer a Jesus com a generosidade dessa mulher?','Em que situação você precisa orar "não o que eu quero, mas o que tu queres"?']}
+ },
+ 'marcos-15':{
+  sum:'Jesus é entregue a Pilatos, trocado por Barrabás, zombado pelos soldados e crucificado como "Rei dos Judeus". Morre clamando as palavras do Salmo 22. O véu do Templo se rasga, um centurião o reconhece como Filho de Deus, e José de Arimateia o sepulta.',
+  ctx:'Marcos narra a crucificação com sobriedade, marcando as horas: terceira, sexta e nona. Ironias atravessam a cena: os soldados coroam Jesus de espinhos e o chamam de rei sem saber que dizem a verdade; os líderes dizem que ele não pode salvar a si mesmo, e é exatamente assim que ele salva os outros.',
+  outline:[[1,5,'Jesus diante de Pilatos'],[6,15,'Barrabás ou Jesus?'],[16,20,'Os soldados zombam de Jesus'],[21,32,'A crucificação'],[33,41,'A morte de Jesus'],[42,47,'O sepultamento']],
+  exp:['De manhã, o conselho leva Jesus a Pilatos, o governador romano. Pilatos pergunta se ele é o Rei dos Judeus. Jesus responde pouco e depois se cala.',
+   'Era costume soltar um preso na festa. A multidão, incitada pelos chefes dos sacerdotes, pede Barrabás, um rebelde, e grita "Crucifica-o!". Pilatos cede.',
+   'No pretório, os soldados vestem Jesus de púrpura, coroam-no de espinhos e o saúdam como rei, batendo nele e cuspindo.',
+   'Simão de Cirene é obrigado a carregar a cruz. No Gólgota, Jesus é crucificado entre dois bandidos. A acusação diz: "O Rei dos Judeus". Todos zombam dele.',
+   'Trevas cobrem a terra. Jesus grita: "Deus meu, Deus meu, por que me desamparaste?" e expira. O véu do Templo se rasga, e o centurião romano declara: "Verdadeiramente este homem era Filho de Deus". Mulheres que o seguiam assistem de longe.',
+   'José de Arimateia, membro do conselho, pede o corpo a Pilatos e o sepulta num túmulo cavado na rocha. Duas Marias veem onde ele foi colocado.'],
+  keys:['Cruz','Rei dos Judeus','Pilatos','Véu','Centurião'],
+  refs:[['Salmo 22.1','Deus meu, por que me desamparaste?'],['Isaías 53.7','Como cordeiro mudo'],['Salmo 22.18','Repartem minhas roupas'],['Amós 8.9','O sol se põe ao meio-dia']],
+  q:{obs:['Quem são as pessoas que zombam de Jesus na cruz?','O que acontece logo depois da morte de Jesus?'],int:['Por que o grito do Salmo 22 é tão importante?','O que significa o véu do Templo se rasgar?'],apl:['Diante da cruz, o que você pode dizer com o centurião?','Como você pode, como José de Arimateia, mostrar coragem pela fé?']}
+ },
+ 'marcos-16':{
+  sum:'No domingo de manhã, as mulheres encontram o túmulo aberto e ouvem do jovem vestido de branco: "Ele ressuscitou, não está aqui". O final mais antigo termina com o medo e o silêncio delas; um final acrescentado mais tarde resume as aparições e o envio dos discípulos.',
+  ctx:'As mulheres que viram Jesus morrer e ser sepultado são as primeiras testemunhas do túmulo vazio. A mensagem inclui Pedro pelo nome, depois da negação. A promessa é reencontrar Jesus na Galileia, onde tudo começou.',
+  outline:[[1,8,'O túmulo vazio'],[9,20,'As aparições e o envio (final mais longo)']],
+  exp:['As mulheres vão ungir o corpo e se preocupam com a pedra. Encontram-na removida e um jovem que anuncia a ressurreição e as envia aos discípulos "e a Pedro". Elas fogem com temor e não dizem nada. O final abrupto convida o leitor a responder.',
+   'Os vv. 9-20 não estão nos manuscritos mais antigos. Eles resumem aparições contadas nos outros evangelhos: a Maria Madalena, a dois discípulos no caminho e aos onze, com o envio a pregar a todo o mundo e a ascensão.'],
+  keys:['Ressurreição','Túmulo vazio','Galileia','Testemunhas','Missão'],
+  refs:[['Oseias 6.2','Ao terceiro dia nos levantará'],['Isaías 25.8','Ele devorará a morte'],['Salmo 110.1','À direita de Deus'],['Isaías 43.10','Vós sois minhas testemunhas']],
+  q:{obs:['Quem vai ao túmulo e para quê?','O que o jovem manda as mulheres fazerem?'],int:['Por que a mensagem menciona Pedro pelo nome?','Por que Marcos termina com o medo das mulheres?'],apl:['Como a ressurreição muda a forma como você enfrenta o medo?','A quem você pode contar o que Jesus fez por você?']}
+ }
+});
+
+Object.assign(NOTES,{
+ 'marcos-13':[
+  [1,2,'O Templo reformado por Herodes tinha blocos de pedra enormes, alguns com mais de 10 metros. Jesus anuncia que tudo será derrubado. Isso aconteceu no ano 70, quando os romanos destruíram Jerusalém.'],
+  [3,4,'Do monte das Oliveiras se via o Templo de frente. Os quatro primeiros discípulos chamados (Marcos 1.16-20) perguntam em particular.'],
+  [5,8,'O primeiro cuidado é não ser enganado. Guerras, terremotos e fomes são "o princípio das dores", imagem das dores de parto: sofrimento que anuncia algo novo, não o fim em si.'],
+  [9,11,'"Entregar" é o mesmo verbo usado para Jesus: os discípulos seguirão o caminho do Mestre. Diante de tribunais, o Espírito Santo dará as palavras. Antes do fim, o Evangelho deve chegar a todas as nações.'],
+  [12,13,'A fé pode dividir até famílias. "Quem perseverar até o fim será salvo": o chamado é para a fidelidade, não para a curiosidade.'],
+  [14,18,'A "abominação da desolação" vem de Daniel 9.27, que falava da profanação do Templo. O parêntese "quem lê, entenda" é um aviso de Marcos aos leitores. Os cristãos de Jerusalém, segundo a tradição antiga, fugiram para Pela antes do cerco romano.'],
+  [19,20,'A linguagem de aflição "como nunca houve" vem de Daniel 12.1. Deus permanece no controle: ele abrevia aqueles dias por causa dos escolhidos.'],
+  [21,23,'Haverá falsos messias e falsos profetas com sinais impressionantes. Sinais, sozinhos, não provam que algo vem de Deus.'],
+  [24,25,'Sol escuro, lua sem brilho e estrelas caindo são imagens dos profetas para grandes intervenções de Deus na história (Isaías 13.10; Joel 2.10).'],
+  [26,27,'O Filho do Homem vindo nas nuvens retoma Daniel 7.13-14. Os "quatro ventos" são os quatro pontos cardeais: o povo de Deus será reunido de todos os lugares.'],
+  [28,29,'A figueira perde as folhas no inverno; quando brota, o verão está perto. Depois da figueira estéril do capítulo 11, aqui ela é sinal de esperança.'],
+  [30,31,'"Esta geração" verá a destruição do Templo, que aconteceu cerca de 40 anos depois. As palavras de Jesus são mais firmes que o céu e a terra.'],
+  [32,32,'Nem os anjos nem o Filho sabem o dia, só o Pai. Jesus não quer que seus seguidores vivam calculando datas, mas vivendo prontos.'],
+  [33,37,'As quatro horas citadas (tarde, meia-noite, cantar do galo, manhã) são as quatro vigílias romanas. Elas aparecerão na paixão: a ceia à tarde, o Getsêmani à noite, a negação ao cantar do galo, Pilatos de manhã. Ali os discípulos dormem.']
+ ],
+ 'marcos-14':[
+  [1,2,'A Páscoa lembrava a libertação do Egito e era seguida por sete dias de pães sem fermento (Êxodo 12.15). Jerusalém se enchia de peregrinos, e os líderes temiam uma revolta popular.'],
+  [3,5,'O nardo vinha da Índia; trezentos denários eram quase um ano de salário. Quebrar o vaso de alabastro significa usar tudo de uma vez. Ungir a cabeça era também o gesto de ungir um rei.'],
+  [6,9,'Jesus defende a mulher. "Pobres sempre tendes" ecoa Deuteronômio 15.11, que manda abrir a mão ao pobre. Ela fez o que podia e entendeu algo que os discípulos ainda não entendiam: Jesus ia morrer.'],
+  [10,11,'O contraste é forte: ela gasta uma fortuna por Jesus, Judas o entrega por dinheiro. Mateus 26.15 diz que foram trinta moedas de prata, valor citado em Zacarias 11.12.'],
+  [12,16,'O cordeiro era sacrificado no Templo à tarde e comido à noite, em Jerusalém (Êxodo 12.6-8). Um homem carregando cântaro de água chamava atenção, porque normalmente isso era tarefa de mulheres.'],
+  [17,21,'Comer do mesmo prato era sinal de amizade. A traição de um amigo íntimo ecoa o Salmo 41.9. Jesus segue o caminho escrito para ele, mas isso não tira a responsabilidade de quem o trai.'],
+  [22,22,'Os gestos repetem a multiplicação dos pães (Marcos 6.41): tomar, abençoar, partir e dar. Agora o pão é o próprio corpo de Jesus, entregue.'],
+  [23,25,'"Sangue da aliança" lembra Moisés no Sinai (Êxodo 24.8) e a nova aliança prometida em Jeremias 31.31. "Por muitos" retoma Marcos 10.45. Jesus olha além da cruz, para o banquete do Reino.'],
+  [26,26,'O hino era provavelmente a segunda parte do Hallel, os Salmos 113 a 118, cantados no fim da ceia pascal, que inclui "Bendito o que vem em nome do Senhor".'],
+  [27,31,'Jesus cita Zacarias 13.7: ferido o pastor, as ovelhas se dispersam. Mas já promete o reencontro na Galileia depois da ressurreição. Pedro confia demais em si mesmo.'],
+  [32,34,'Getsêmani quer dizer "prensa de azeite". Pedro, Tiago e João, que viram a glória no monte (Marcos 9.2), agora veem a angústia. "Triste até a morte" lembra os Salmos 42 e 43.'],
+  [35,36,'"Aba" é a palavra aramaica de intimidade com o pai. O "copo" é o sofrimento e o juízo (Marcos 10.38). Jesus é totalmente humano no medo e totalmente fiel na entrega.'],
+  [37,42,'Três vezes Jesus ora, três vezes os discípulos dormem. "O espírito está pronto, mas a carne é fraca" descreve a luta de todo discípulo. "Vigiai" retoma Marcos 13.37.'],
+  [43,46,'"Rabi" quer dizer "meu mestre". O beijo era a saudação de um discípulo ao mestre, aqui transformado em sinal de traição. Espadas e bastões mostram que esperavam resistência.'],
+  [47,50,'João 18.10 diz que foi Pedro quem feriu Malco, o servo. Jesus aceita a prisão "para que se cumpram as Escrituras". Todos fogem, como ele havia dito.'],
+  [51,52,'Só Marcos conta este detalhe. Muitos pensam que o jovem era o próprio Marcos. A cena mostra o abandono total: até quem tentou seguir foge sem nada.'],
+  [53,59,'O tribunal é o Sinédrio, o conselho de 71 membros. Pela Lei eram necessárias duas testemunhas concordes (Deuteronômio 19.15), e as acusações não batem.'],
+  [60,62,'Jesus fica em silêncio, como o servo de Isaías 53.7. Quando perguntado se é o Cristo, ele quebra o segredo: "Eu sou". E une o Salmo 110.1 (sentado à direita) com Daniel 7.13 (vindo com as nuvens).'],
+  [63,65,'Rasgar as roupas era sinal de luto e indignação diante de uma blasfêmia (Levítico 24.16). Mandam Jesus "profetizar" enquanto, no pátio, uma profecia dele está se cumprindo com Pedro.'],
+  [66,72,'O sotaque denunciava Pedro como galileu. Ele nega cada vez com mais força, até jurar. O galo canta, e Pedro chora. A história não termina aí: em Marcos 16.7 ele será chamado pelo nome.']
+ ],
+ 'marcos-15':[
+  [1,1,'De manhã, o conselho confirma a decisão e leva Jesus a Pilatos, porque só Roma podia aplicar a pena de morte. A acusação muda de religiosa para política.'],
+  [2,5,'Pôncio Pilatos governou a Judeia de 26 a 36 d.C. "Rei dos Judeus", para Roma, era título de rebelde. O silêncio de Jesus lembra o servo que "não abriu a boca" (Isaías 53.7).'],
+  [6,10,'Barrabás era um rebelde preso por assassinato. Ironicamente, seu nome significa "filho do pai". Pilatos percebe que a acusação nasce da inveja.'],
+  [11,15,'A mesma cidade que gritou "Hosana" agora grita "Crucifica-o". Pilatos prefere agradar a multidão a fazer justiça. O açoite romano, com tiras de couro com pedaços de osso e metal, deixava o condenado em carne viva.'],
+  [16,20,'O pretório era a residência do governador em Jerusalém. A tropa podia ter cerca de 600 soldados. Púrpura e coroa imitam a roupa de um imperador; a cana faz o papel de cetro. Zombando, eles proclamam a verdade.'],
+  [21,21,'Cirene ficava no norte da África, onde hoje é a Líbia. Simão é identificado pelos filhos, Alexandre e Rufo, provavelmente conhecidos dos primeiros leitores (veja Romanos 16.13).'],
+  [22,24,'Gólgota é aramaico para "caveira". O vinho com mirra era um anestésico; Jesus o recusa. Repartir as roupas cumpre o Salmo 22.18.'],
+  [25,28,'A "hora terceira" é por volta das 9h. A acusação escrita dizia o crime do condenado. Os dois crucificados à direita e à esquerda lembram o pedido de Tiago e João (Marcos 10.37). O v. 28 não está nos manuscritos mais antigos.'],
+  [29,32,'Balançar a cabeça e zombar ecoa o Salmo 22.7-8. "Salvou a outros, a si mesmo não pode salvar" é verdade de um modo que eles não entendem: ele não desce da cruz justamente para salvar.'],
+  [33,33,'Da hora sexta à nona é do meio-dia às 15h. As trevas lembram a praga do Egito e Amós 8.9: "farei o sol se pôr ao meio-dia".'],
+  [34,36,'"Eloí, Eloí, lamá sabactâni" é o começo do Salmo 22 em aramaico. O salmo começa no abandono e termina em vitória e louvor. Alguns confundem "Eloí" com Elias. O vinagre lembra o Salmo 69.21.'],
+  [37,38,'O véu separava o lugar santíssimo, onde só o sumo sacerdote entrava uma vez por ano (Êxodo 26.33). Ele se rasga "de cima para baixo", como obra de Deus: o acesso a Deus está aberto. É o mesmo verbo dos céus "rasgados" no batismo (Marcos 1.10).'],
+  [39,39,'O centurião comandava cerca de cem soldados. Um oficial romano, não judeu, faz a confissão que resume o livro (Marcos 1.1): Jesus é o Filho de Deus, revelado na cruz.'],
+  [40,41,'Os discípulos fugiram, mas as mulheres ficaram. Elas seguiam e "serviam" Jesus desde a Galileia e serão as testemunhas da morte, do sepultamento e do túmulo vazio.'],
+  [42,45,'A "preparação" era a sexta-feira, véspera do sábado. A Lei mandava não deixar um corpo pendurado durante a noite (Deuteronômio 21.22-23). José, membro respeitado do conselho, arrisca a reputação ao pedir o corpo.'],
+  [46,47,'Túmulos cavados na rocha eram de famílias ricas, como em Isaías 53.9. Uma pedra redonda rolava num trilho para fechar a entrada. As mulheres observam onde ele foi posto: elas sabem que túmulo era.']
+ ],
+ 'marcos-16':[
+  [1,2,'O sábado terminava ao pôr do sol; elas compram especiarias e vão ao amanhecer do "primeiro dia da semana", o domingo. Os cristãos passaram a se reunir nesse dia por causa da ressurreição.'],
+  [3,4,'A pedra era grande demais para elas. Ao chegar, já estava removida: a ressurreição é obra de Deus, não delas.'],
+  [5,6,'O jovem de branco é um mensageiro de Deus. "Jesus Nazareno, o crucificado" ainda é seu nome: o ressuscitado é o mesmo que foi crucificado. "Não está aqui; eis o lugar": o túmulo vazio é a primeira prova.'],
+  [7,7,'"E a Pedro": quem negou três vezes é chamado pelo nome. A Galileia, onde tudo começou, é o lugar do recomeço, como Jesus prometeu em Marcos 14.28.'],
+  [8,8,'Os manuscritos mais antigos terminam aqui. O final surpreende: temor, espanto e silêncio. O leitor sabe que a notícia se espalhou, porque está lendo este livro, e é convidado a ser a testemunha que faltou.'],
+  [9,11,'Os vv. 9-20 foram acrescentados cedo à cópia de Marcos e resumem relatos dos outros evangelhos. Maria Madalena, de Magdala, é a primeira a ver Jesus (João 20.11-18). Os discípulos não acreditam.'],
+  [12,14,'Os dois no caminho lembram os discípulos de Emaús (Lucas 24.13-35). Jesus repreende a incredulidade dos onze, como fez muitas vezes ao longo de Marcos.'],
+  [15,18,'O envio "a todo o mundo" ecoa Mateus 28.19 e Atos 1.8. Os sinais descritos aparecem em Atos, como Paulo picado por uma víbora em Malta (Atos 28.3-5). Não são um convite a testar Deus.'],
+  [19,20,'Jesus é elevado e se senta "à direita de Deus", como no Salmo 110.1 citado em Marcos 12.36 e 14.62. O livro termina com os discípulos pregando e o Senhor agindo com eles.']
+ ]
+});
+
+GLOSS.push(
+ ['abominação da desolação','Expressão de Daniel para a profanação do Templo. Lembrava o altar pagão posto no Templo em 167 a.C. e, para Jesus, anunciava uma nova profanação antes da destruição de Jerusalém.'],
+ ['Páscoa','Festa que lembra a libertação de Israel do Egito, com o cordeiro sacrificado e comido em família (Êxodo 12).'],
+ ['pães sem fermento','Festa de sete dias logo após a Páscoa, em que só se comia pão sem fermento, lembrando a pressa da saída do Egito.'],
+ ['alabastro','Pedra macia e translúcida usada para fazer frascos de perfume caro, com gargalo fino que era quebrado para usar tudo.'],
+ ['nardo','Perfume caríssimo extraído de uma planta do Himalaia, trazido da Índia.'],
+ ['Aba','Palavra aramaica para "pai", usada pelos filhos com intimidade e respeito.'],
+ ['Rabi','"Meu mestre": título de respeito dado aos mestres da Lei.'],
+ ['sumo sacerdote','O principal sacerdote de Israel e presidente do Sinédrio. No julgamento de Jesus era Caifás.'],
+ ['tribunal','Aqui, o Sinédrio, conselho de 71 membros com chefes dos sacerdotes, anciãos e escribas, que julgava questões religiosas.'],
+ ['blasfêmia','Ofensa ao nome ou à honra de Deus. Pela Lei, era punida com a morte (Levítico 24.16).'],
+ ['Pilatos','Pôncio Pilatos, governador romano da Judeia de 26 a 36 d.C. Uma inscrição com seu nome foi encontrada em Cesareia.'],
+ ['Barrabás','Preso por participar de uma rebelião e cometer homicídio. Seu nome quer dizer "filho do pai".'],
+ ['pretório','Residência oficial do governador romano. Em Jerusalém, provavelmente o antigo palácio de Herodes.'],
+ ['púrpura','Tecido tingido de vermelho-arroxeado, caríssimo, usado por reis e imperadores.'],
+ ['cireneu','Natural de Cirene, cidade grega no norte da África, hoje Shahhat, na Líbia, que tinha uma grande comunidade judaica.'],
+ ['centurião','Oficial romano que comandava cerca de cem soldados.'],
+ ['véu','Cortina grossa que separava o lugar santíssimo do resto do santuário no Templo (Êxodo 26.33).'],
+ ['Eloí','"Meu Deus", em aramaico. As palavras de Jesus na cruz são o início do Salmo 22.'],
+ ['preparação','A sexta-feira, dia de preparar tudo para o sábado, quando não se podia trabalhar.'],
+ ['Maria Madalena','Maria de Magdala, cidade de pescadores na margem oeste do mar da Galileia. Seguia Jesus desde a Galileia e foi a primeira testemunha da ressurreição.']
+);
+
+PLACES.push(
+ {n:'Getsêmani',z:'cid',foto:{f:'fotos/getsemani.jpg',cap:'Oliveiras antigas no jardim do Getsêmani, ao pé do monte das Oliveiras',by:'Viktor Solomonik',u:'solomonikvik'},ant:'Getsêmani, "prensa de azeite"',hoje:'Jardim do Getsêmani e Igreja de Todas as Nações, Jerusalém',d:'Olival ao pé do monte das Oliveiras, do outro lado do vale do Cedrom, em frente ao Templo. Jesus costumava ir ali com os discípulos. Hoje há oliveiras muito antigas e uma igreja construída sobre o local tradicional da oração.',lat:31.7794,lon:35.2397,k:'hills',lp:'r'},
+ {n:'Gólgota',z:'cid',foto:{f:'fotos/golgota.jpg',cap:'Cúpula da Igreja do Santo Sepulcro, vista do telhado',by:'Lisa Forkner',u:'attentivesoul'},ant:'Gólgota, "lugar da caveira", fora da muralha da cidade',hoje:'Igreja do Santo Sepulcro, na Cidade Velha de Jerusalém',d:'As execuções eram feitas fora da cidade, perto de estradas, para servir de aviso. No século 1 o local ficava logo fora da muralha, numa antiga pedreira com túmulos escavados na rocha. Desde o século 4 a Igreja do Santo Sepulcro marca o local tradicional da crucificação e do túmulo.',lat:31.7785,lon:35.2296,k:'city',lp:'t'},
+ {n:'Arimateia',ant:'Arimateia, "cidade dos judeus" segundo Lucas',hoje:'Local incerto; talvez Rentis, a noroeste de Jerusalém',d:'Cidade de José, o membro do conselho que sepultou Jesus. Muitos a identificam com Ramá ou Ramataim, a terra do profeta Samuel, nas colinas a noroeste de Jerusalém.',lat:32.04,lon:35.03,k:'village'}
+);
+
+Object.assign(REFSTUDY,{
+ 'DAN 9.27-27':'Daniel anuncia que alguém fará cessar o sacrifício e trará "a abominação que causa desolação" ao santuário. Jesus usa a expressão para o que viria sobre o Templo.',
+ 'DAN 12.1-1':'Daniel fala de um tempo de angústia como nunca houve, mas também de livramento para o povo de Deus.',
+ 'ISA 13.10-10':'O profeta descreve o juízo sobre a Babilônia com estrelas e sol escurecidos. Jesus usa a mesma linguagem para grandes intervenções de Deus.',
+ 'JOL 2.10-10':'No dia do Senhor, a terra treme, e o sol, a lua e as estrelas perdem o brilho.',
+ 'DEU 15.11-11':'Sempre haverá pobres na terra, por isso a Lei manda abrir a mão ao necessitado. Jesus lembra o texto, não para desprezar os pobres, mas para mostrar a urgência do momento.',
+ 'ZEC 11.12-12':'O pastor recebe como salário trinta moedas de prata, o preço de um escravo. Mateus vê aqui o preço da traição de Judas.',
+ 'EXO 12.6-8':'O cordeiro era sacrificado ao entardecer, seu sangue posto nas portas, e a carne comida à noite com pães sem fermento e ervas amargas.',
+ 'PSA 41.9-9':'"Até o amigo íntimo, que comia do meu pão, levantou contra mim o calcanhar." Jesus vive essa traição à mesa.',
+ 'EXO 24.8-8':'Moisés asperge o povo com o sangue e diz: "Eis o sangue da aliança". Jesus usa a mesma expressão para o seu sangue.',
+ 'JER 31.31-31':'Deus promete uma nova aliança, escrita no coração. Na ceia, Jesus inaugura essa aliança.',
+ 'ZEC 13.7-7':'"Fere o pastor, e as ovelhas se dispersarão." Jesus aplica o texto à sua prisão e à fuga dos discípulos.',
+ 'ISA 53.7-7':'O servo, oprimido, não abre a boca, como cordeiro levado ao matadouro. Jesus fica em silêncio diante dos acusadores.',
+ 'LEV 24.16-16':'Quem blasfemasse o nome do Senhor devia ser morto. Essa é a base da condenação de Jesus pelo Sinédrio.',
+ 'PSA 22.1-1':'Começo do salmo do justo que sofre: "Deus meu, Deus meu, por que me desamparaste?". O salmo termina com louvor e com as nações adorando a Deus.',
+ 'PSA 22.7-8':'Os que veem o justo zombam e balançam a cabeça: "Confiou no Senhor; que ele o livre". A cena se repete aos pés da cruz.',
+ 'PSA 22.18-18':'"Repartem entre si as minhas roupas e lançam sortes." Os soldados fazem exatamente isso.',
+ 'PSA 69.21-21':'"Na minha sede me deram vinagre." Outro salmo do justo perseguido ecoado na cruz.',
+ 'AMO 8.9-9':'Deus anuncia que fará o sol se pôr ao meio-dia e escurecerá a terra em pleno dia. Marcos registra trevas do meio-dia às três da tarde.',
+ 'EXO 26.33-33':'O véu separava o lugar santo do santíssimo, onde ficava a arca. Rasgado, mostra que o caminho até Deus foi aberto.',
+ 'DEU 21.22-23':'O corpo de um executado não podia ficar pendurado durante a noite. Por isso José se apressa em sepultar Jesus antes do sábado.',
+ 'ISA 53.9-9':'O servo teria sepultura com ímpios, mas estaria com um rico na morte. Jesus morre entre bandidos e é sepultado no túmulo de um homem rico.',
+ 'HOS 6.2-2':'"Ao terceiro dia nos levantará." O texto alimentou a esperança de que Deus traria vida nova depois da morte.',
+ 'ISA 25.8-8':'Deus "devorará a morte para sempre" e enxugará as lágrimas de todos os rostos. A ressurreição de Jesus é o começo dessa promessa.',
+ 'ISA 43.10-10':'"Vós sois as minhas testemunhas." As mulheres e depois os discípulos se tornam testemunhas do que Deus fez.'
+});

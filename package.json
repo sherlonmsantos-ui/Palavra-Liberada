@@ -1,0 +1,10 @@
+{
+  "name": "palavra-liberada",
+  "private": true,
+  "description": "Palavra liberada: estudo bíblico capítulo a capítulo, com login e progresso na nuvem",
+  "scripts": {
+    "build": "node tools/build.cjs . public/index.html data/versiculos-por-capitulo.json data/marcos-blivre.json data/livros-codigos.json public/estudo",
+    "dev": "npm run build && npx --yes serve public -l 5173"
+  },
+  "engines": { "node": ">=18" }
+}
