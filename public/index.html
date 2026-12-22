@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Palavra liberada</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#173a6b">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Palavra liberada">
 <meta name="claude:search" content="Protótipo de um site de estudo bíblico para celular. A pessoa escolhe livro e capítulo, lê o texto com a explicação de cada trecho logo abaixo dos versículos, toca em palavras para ver o significado, abre referências cruzadas e vê mapas e fotos dos lugares citados, marca versículos como lidos, salva favoritos com cor e nota e acompanha o progresso da leitura. Visual colorido, com cada grupo de livros da Bíblia em uma cor, parecido com um app de leitura da Bíblia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
@@ -668,7 +676,7 @@ function vHome(){
     <h1 id="hHi">${heroHi()}</h1>
     <p>Você parou em <b>${esc(lastTxt)}</b>. Continue de onde parou ou escolha outro capítulo.</p>
     <a class="btn" href="${lastHref}">Continuar ${esc(lastTxt)}</a></div></div>
-  ${feelHome()}${acctCta()}
+  ${feelHome()}${acctCta()}${instCard()}
   <div class="grid2">
     ${S.plan?todayCard(planInfo(),true):`<div class="card" style="--c:${SEC.evan.c}"><h2>Trilha, fase 1: Marcos</h2>
       <p class="muted small">O evangelho mais curto, ideal para começar.</p>
@@ -1456,6 +1464,28 @@ function acctEvents(e){const am=e.target.closest('[data-am]');if(am){acctMode=am
   if(id==='aDelYes'){SB.from('progresso').delete().eq('user_id',USER.id).then(({error})=>{if(error){toast('Não foi possível apagar agora');return}S={read:{},favs:[],last:null,days:[],fs:S.fs,resetAt:Date.now()};saveLocal();stampS.p=snapS();lastSync=0;toast('Progresso apagado');render()});return true}
   return false}
 
+/* ---- app instalável (PWA) ---- */
+// Service worker só fora de iframe (o artifact roda dentro de um). Cartão "Instale o app": Android/Chrome usa o aviso do navegador; iPhone mostra o passo a passo.
+let instEv=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=()=>/android/i.test(navigator.userAgent);
+const APK=window.PLC&&window.PLC.apk||'';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(document.getElementById('instCard')||['','inicio'].includes(app.dataset.h||''))render()});
+addEventListener('appinstalled',()=>{instEv=null;S.hideInst=true;save();render()});
+function instCard(){if(isStandalone()||S.hideInst||window.top!==window)return '';
+  let body='';
+  if(instEv)body=`<p style="margin:0 0 10px"><b>Instale o Palavra liberada.</b> Fica com ícone na tela inicial, abre em tela cheia e funciona sem internet nos capítulos que você já abriu.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" id="instBtn">📲 Instalar app</button>${APK&&isAndroid()?`<a class="btn ghost sm" href="${esc(APK)}" download>Baixar APK</a>`:''}<button class="btn ghost sm" id="instLater">Agora não</button></div>`;
+  else if(isIOS())body=`<p style="margin:0 0 8px"><b>Instale o Palavra liberada no iPhone.</b> No Safari, toque em <b>Compartilhar</b> <span aria-hidden="true">⬆️</span> e depois em <b>Adicionar à Tela de Início</b>.</p><button class="btn ghost sm" id="instLater">Entendi</button>`;
+  else if(APK&&isAndroid())body=`<p style="margin:0 0 10px"><b>Use o Palavra liberada como app.</b> Baixe o APK para Android.</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" href="${esc(APK)}" download>Baixar APK</a><button class="btn ghost sm" id="instLater">Agora não</button></div>`;
+  else return '';
+  return `<div class="card acta" id="instCard">${body}</div>`}
+function instEvents(e){const id=e.target.id;
+  if(id==='instBtn'&&instEv){const ev=instEv;instEv=null;ev.prompt();ev.userChoice.then(r=>{if(r&&r.outcome==='accepted'){S.hideInst=true;save()}render()}).catch(()=>render());return true}
+  if(id==='instLater'){S.hideInst=true;save();render();return true}
+  return false}
+function swInit(){try{if('serviceWorker' in navigator&&window.top===window&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+
 /* ---- seletor ---- */
 const sheet=document.getElementById('sheet'),veil=document.getElementById('veil'),sb=document.getElementById('sheetBody');
 function openSheet(html){sb.innerHTML=html;sheet.classList.add('show');veil.classList.add('show');const f=sb.querySelector('button,input,textarea');f&&f.focus()}
@@ -1519,6 +1549,7 @@ app.addEventListener('change',e=>{planChange(e)||feelChange(e)||encChange(e)});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^a(Email|Senha|Nome)$/.test(e.target.id)){const b=app.querySelector('.aform [data-aa]');if(b){e.preventDefault();b.click()}return}if(e.key==='Enter'&&e.target.id==='fTxt'){const b=document.getElementById('fGo');b&&b.click();return}if(e.key==='Enter'&&(e.target.id==='bq'||e.target.id==='hq')){if(e.target.id==='hq'){bq=e.target.value;location.hash='busca'}else e.target.blur()}});
 app.addEventListener('click',e=>{
   if(acctEvents(e))return;
+  if(instEvents(e))return;
   if(planEvents(e))return;
   if(quizEvents(e))return;
   if(feelEvents(e))return;
@@ -1574,7 +1605,7 @@ sb.addEventListener('click',e=>{
 });
 app.addEventListener('click',e=>{const s=e.target.closest('[data-sec]');if(s){biblFilt=SECS.findIndex(x=>x[0]===s.dataset.sec)<5?'at':'nt'}},true);
 window.addEventListener('hashchange',render);
-encWelcome();render();sbInit();setTimeout(()=>{planRemind();feelRemind()},1500);
+encWelcome();render();sbInit();swInit();setTimeout(()=>{planRemind();feelRemind()},1500);
 }
 </script>
 </body>
