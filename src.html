@@ -153,7 +153,11 @@ nav.tabs svg{width:24px;height:24px}
 .hero .over{padding:4px 20px 20px;background:#123d6b}
 .hero h1{font-size:clamp(28px,6vw,44px)}
 .hero h1 .hnm{color:#ffd9a8}
-body.gate header.top .hs,body.gate #pick,body.gate nav.tabs,body.gate #encb{display:none!important}
+@media (max-width:400px){header.top:has(#acctBtn:not([hidden])) .brand{font-size:0;gap:0}header.top:has(#acctBtn:not([hidden])) .brand svg{width:30px;height:30px}}
+.help details{padding:0;margin:0 0 10px}.help summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:800;font-size:17px}
+.help summary::-webkit-details-marker{display:none}.help summary::after{content:'›';margin-left:auto;font-size:22px;color:var(--soft);transition:transform .2s}.help details[open] summary::after{transform:rotate(90deg)}
+.help .hic{font-size:22px;width:28px;text-align:center}.help .hbody{padding:0 16px 14px}.help .hbody p{margin:0 0 10px}.help .hbody ul{margin:0 0 10px;padding-left:20px}.help .hbody li{margin-bottom:6px;line-height:1.45}
+body.gate header.top .hs:not(#helpBtn),body.gate #pick,body.gate nav.tabs,body.gate #encb{display:none!important}
 .gatehero{text-align:center;margin:18px 0 18px}.gatehero h1{margin:6px 0 4px;font-size:clamp(30px,7vw,42px)}.gatehero p{margin:0;color:var(--soft)}
 .splash{min-height:60vh;display:grid;place-items:center;align-content:center;gap:10px;text-align:center}
 .aprow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}.aprow:first-of-type{border-top:0}.aprow>div:first-child{display:flex;flex-direction:column;min-width:0}.aprow .small{overflow-wrap:anywhere}
@@ -325,6 +329,7 @@ h3.dl{margin:16px 0 8px;font-size:20px;color:var(--acc)}
     Palavra liberada
   </button>
   <a class="hs" href="#busca" aria-label="Pesquisar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+  <a class="hs" id="helpBtn" href="#ajuda" aria-label="Ajuda: como usar o app"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><path d="M12 17.6h.01" stroke-width="3"/></svg></a>
   <a class="hs acb" id="acctBtn" href="#conta" aria-label="Entrar" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
   <button class="pick" id="pick" aria-haspopup="dialog">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
@@ -477,7 +482,7 @@ function vHome(){
     ${last?`<p>Você parou em <b>${esc(lastTxt)}</b>. Continue de onde parou ou escolha outro capítulo.</p>
     <a class="btn" href="${lastHref}">Continuar ${esc(lastTxt)}</a>`:`<p>Que bom ter você aqui! Comece pelo evangelho de <b>Marcos</b>, o mais curto, ou escolha outro capítulo.</p>
     <a class="btn" href="${lastHref}">Começar em Marcos 1</a>`}</div></div>
-  ${PERFIL&&PERFIL.admin?admCard(false):''}${feelHome()}${acctCta()}${instCard()}
+  ${PERFIL&&PERFIL.admin?admCard(false):''}${helpCard()}${feelHome()}${acctCta()}${instCard()}
   <div class="grid2">
     ${S.plan?todayCard(planInfo(),true):`<div class="card" style="--c:${SEC.evan.c}"><h2>Trilha, fase 1: Marcos</h2>
       <p class="muted small">O evangelho mais curto, ideal para começar.</p>
@@ -1254,6 +1259,7 @@ const LOGO=`<svg width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><
 const gateHero=()=>`<div class="gatehero">${LOGO}<h1>Palavra liberada</h1><p>Estudo bíblico capítulo a capítulo.</p></div>`;
 // Portão de entrada (só na versão publicada, com config.js): sem login só aparece a tela de entrar; conta nova espera aprovação do administrador.
 function gateView(){if(!PLC)return null;
+  if(location.hash==='#ajuda'&&!(USER&&aprovado()))return vHelp(true);
   if(!AUTHOK||(USER&&!PERFIL)||(USER&&aprovado()&&!READY))return `<div class="splash">${LOGO}<p class="muted">Carregando…</p></div>`;
   if(!USER||(acctMode==='nova-senha'&&!aprovado()))return vAcct();
   if(!aprovado())return vPend();
@@ -1344,6 +1350,26 @@ function appGet(){if(window.top!==window)return '';
   return `<h2 style="margin:24px 0 10px">Baixe o app</h2>${isStandalone()?'<p class="small muted">✓ Você já está usando o app instalado neste aparelho.</p>':''}${isIOS()?iosCard+andCard:andCard+iosCard}`}
 function swInit(){try{if('serviceWorker' in navigator&&window.top===window&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 
+/* ---- ajuda ---- */
+// Tela #ajuda (ícone ? no topo): resumo de como usar cada parte do app, em seções que abrem e fecham.
+const HELP=[
+ ['👋','Primeiros passos',`<p>O Palavra liberada ajuda você a ler e estudar a Bíblia inteira, capítulo por capítulo, com explicações simples.</p><ol class="isteps"><li>Toque em <b>Capítulos</b> (no topo) ou na aba <b>Bíblia</b> e escolha um livro e um capítulo.</li><li>Leia o texto. A explicação de cada trecho aparece logo abaixo dos versículos.</li><li>No fim, toque em <b>Marcar capítulo inteiro como lido</b>. Seu progresso fica salvo na sua conta.</li></ol><p>Sem saber por onde começar? Comece por <b>Marcos</b>, o evangelho mais curto, ou crie um <b>plano de estudo</b> na aba Progresso.</p>`],
+ ['📖','Ler um capítulo',`<p>Cada capítulo tem duas abas:</p><ul><li><b>Texto:</b> a Bíblia Livre com a explicação versículo a versículo.</li><li><b>Estudo:</b> resumo, contexto, esboço, palavras-chave, ligações com outros textos e perguntas para observar, interpretar e aplicar.</li></ul><p>Toque em um ou mais versículos para selecioná-los. Aparece uma barra com <b>Lido</b>, <b>Favoritar</b>, <b>Copiar</b> e <b>Compartilhar</b>.</p>`],
+ ['🔗','Palavras, lugares e referências',`<ul><li><b>Palavras sublinhadas:</b> toque para ver o significado e onde mais a palavra aparece.</li><li><b>📍 Lugares:</b> abrem o mapa, a foto ou ilustração e o nome antigo e atual. No mapa, use + e −, ou dois dedos, para aproximar.</li><li><b>Referências</b> (como João 3.16): toque para ler o texto citado e o estudo dele sem sair do capítulo.</li></ul>`],
+ ['🔍','Pesquisa',`<p>Toque na <b>lupa</b> no topo ou use o campo do Início. Você pode buscar:</p><ul><li>uma passagem: <i>jo 3:16</i>, <i>Salmos 23</i>, <i>1 co 13.4-7</i>;</li><li>uma palavra ou frase em toda a Bíblia: <i>graça</i>, <i>o Senhor é o meu pastor</i>.</li></ul><p>A pesquisa também mostra termos do dicionário e lugares.</p>`],
+ ['📚','Dicionário',`<p>A aba <b>Dicionário</b> reúne as palavras explicadas, com a origem em hebraico, aramaico ou grego e o sentido literal. Use a busca ou filtre por língua.</p>`],
+ ['⭐','Favoritos',`<p>Selecione versículos e toque em <b>Favoritar</b>. Escolha uma cor, escreva uma anotação e adicione marcadores. Tudo fica na aba <b>Favoritos</b>, onde você pode filtrar e editar.</p>`],
+ ['📈','Progresso e plano de estudo',`<p>Na aba <b>Progresso</b> você vê os capítulos lidos, a sequência de dias e o tempo de estudo.</p><p>Toque em <b>Criar meu plano de estudo</b> para montar um cronograma: escolha a ordem (trilha sugerida, Bíblia toda ou Novo Testamento), o prazo, os dias e os minutos por dia. O app mostra a leitura de cada dia, como estudar e, se você atrasar, reorganiza o plano a partir de hoje.</p>`],
+ ['🧠','Quiz bíblico',`<p>Teste o que você aprendeu com perguntas nos níveis <b>básico</b>, <b>intermediário</b>, <b>avançado</b> ou <b>misto</b>. Acertos rápidos e em sequência valem mais pontos. Seus recordes e seu nível ficam na aba Progresso.</p>`],
+ ['💛','Como você está?',`<p>No Início, conte como você está se sentindo (triste, alegre, chateado, com raiva e outros) ou escreva com suas palavras. O app traz versículos e uma oração para o seu momento.</p>`],
+ ['🔤','Tamanho das letras e tema',`<p>Dentro de um capítulo, use <b>A−</b> e <b>A+</b> para diminuir ou aumentar as letras de todo o app. O tema claro ou escuro acompanha o do seu celular.</p>`],
+ ['👤','Sua conta',`<p>Em <b>Minha conta</b> (ícone de pessoa no topo) você vê se tudo está salvo, pode sincronizar e sair. Seu progresso aparece em qualquer aparelho em que você entrar com a mesma conta.</p><p>Contas novas são liberadas depois da aprovação do administrador.</p>`],
+ ['📲','Instalar no celular',`<p>Em <b>Minha conta › Baixe o app</b> estão o <b>APK para Android</b> e o passo a passo para o <b>iPhone</b> (Safari › Compartilhar › Adicionar à Tela de Início). Instalado, o app abre em tela cheia e os capítulos que você já abriu funcionam sem internet.</p>`]];
+function vHelp(gate){return `${gate?'<p style="margin:4px 0 0"><a class="btn ghost sm" href="#conta">‹ Voltar</a></p>':''}<h1>Como usar o Palavra liberada</h1><p class="muted">Um resumo de tudo o que o app faz. Toque em um tema para abrir.</p>
+  <div class="help">${HELP.map(([ic,t,b],i)=>`<details class="card"${i===0?' open':''}><summary><span class="hic" aria-hidden="true">${ic}</span>${t}</summary><div class="hbody">${b}</div></details>`).join('')}</div>
+  <p class="small muted" style="margin-top:14px">Texto bíblico: Bíblia Livre (CC BY 3.0 BR).</p>`}
+const helpCard=()=>FIRST?`<div class="card acta"><p style="margin:0 0 10px"><b>Novo por aqui?</b> Veja em 2 minutos como usar o app e tudo o que ele oferece.</p><a class="btn sm" href="#ajuda">❔ Como usar o app</a></div>`:'';
+
 /* ---- seletor ---- */
 const sheet=document.getElementById('sheet'),veil=document.getElementById('veil'),sb=document.getElementById('sheetBody');
 function openSheet(html){sb.innerHTML=html;sheet.classList.add('show');veil.classList.add('show');const f=sb.querySelector('button,input,textarea');f&&f.focus()}
@@ -1383,6 +1409,7 @@ function render(){
   else if(h==='dicionario')html=vDict();
   else if(h==='conta'){html=vAcct();t='conta'}
   else if(h==='aprovacoes'){html=vAprov();t='conta'}
+  else if(h==='ajuda'){html=vHelp();t='ajuda'}
   else if(h==='sentimento'){html=vFeel();t='sentimento'}
   else if(h==='quiz'){html=vQuiz();t='quiz'}
   else if(h==='busca'){html=vSearch();t='busca';lab='Capítulos'}
