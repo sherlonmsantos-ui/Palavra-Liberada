@@ -153,6 +153,7 @@ nav.tabs svg{width:24px;height:24px}
 .hero .over{padding:4px 20px 20px;background:#123d6b}
 .hero h1{font-size:clamp(28px,6vw,44px)}
 .hero h1 .hnm{color:#ffd9a8}
+ol.isteps{margin:12px 0 0;padding-left:22px}ol.isteps li{margin:0 0 8px;line-height:1.45}
 .hero p{margin:6px 0 12px;font-size:16px;opacity:.95}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:900;min-height:48px;text-decoration:none;background:var(--acc);color:#1b1205}
 .btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
@@ -1433,7 +1434,8 @@ async function acctAct(kind){const val={};['aNome','aEmail','aSenha'].forEach(id
     else if(kind==='google'){r=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:backTo()}})}
     if(r&&r.error)acctMsg=authErr(r.error)}catch(e){if(e)acctMsg=acctMsg||authErr(e)}
   acctBusy=false;render()}
-function vAcct(){const h=`<h1 style="font-size:clamp(30px,6vw,44px)">Minha conta</h1>`;
+function vAcct(){return vAcct0()+appGet()}
+function vAcct0(){const h=`<h1 style="font-size:clamp(30px,6vw,44px)">Minha conta</h1>`;
   if(!PLC)return h+`<div class="card"><p>O login fica disponível na versão publicada do Palavra liberada. Neste protótipo, seu progresso fica salvo só neste aparelho.</p></div>`;
   const msg=acctMsg?`<p class="amsg${acctMsg.startsWith('✓')?' ok':''}">${esc(acctMsg)}</p>`:'';
   if(USER&&acctMode!=='nova-senha'){const st=syncSt==='erro'?'⚠️ Não foi possível sincronizar agora. Tentaremos de novo.':syncSt==='sync'?'Sincronizando…':lastSync?'✓ Tudo salvo na sua conta '+new Date(lastSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
@@ -1484,6 +1486,12 @@ function instEvents(e){const id=e.target.id;
   if(id==='instBtn'&&instEv){const ev=instEv;instEv=null;ev.prompt();ev.userChoice.then(r=>{if(r&&r.outcome==='accepted'){S.hideInst=true;save()}render()}).catch(()=>render());return true}
   if(id==='instLater'){S.hideInst=true;save();render();return true}
   return false}
+// "Baixe o app" na tela Minha conta: APK para Android e passo a passo para iPhone (a plataforma do aparelho aparece primeiro).
+function appGet(){if(window.top!==window)return '';
+  const andCard=`<div class="card"><h3 style="margin:0 0 8px">🤖 Android</h3><div class="row" style="gap:8px;flex-wrap:wrap">${instEv?`<button class="btn" id="instBtn">📲 Instalar pelo navegador</button>`:''}${APK?`<a class="btn${instEv?' ghost':''}" href="${esc(APK)}" download>Baixar APK</a>`:''}</div>
+   <ol class="isteps"><li>Toque em <b>Baixar APK</b> e aguarde o download.</li><li>Abra o arquivo <b>palavra-liberada.apk</b> (pela notificação ou na pasta Downloads).</li><li>Se o Android pedir, toque em <b>Configurações</b>, permita <b>instalar apps desconhecidos</b> para o navegador e volte.</li><li>Toque em <b>Instalar</b>. Se aparecer um aviso do Play Protect, toque em <b>Mais detalhes</b> e depois em <b>Instalar mesmo assim</b>.</li><li>Abra o <b>Palavra liberada</b> pelo ícone na tela inicial.</li></ol></div>`;
+  const iosCard=`<div class="card"><h3 style="margin:0 0 8px">🍎 iPhone e iPad</h3><ol class="isteps"><li>Abra <b>palavra-liberada.vercel.app</b> no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b>, o quadrado com a seta para cima <span aria-hidden="true">⬆️</span>. Nas versões mais novas do iOS, ele fica dentro do menu <b>⋯</b>.</li><li>Role a lista e toque em <b>Adicionar à Tela de Início</b>.</li><li>Confira o nome e toque em <b>Adicionar</b>.</li><li>Abra o <b>Palavra liberada</b> pelo ícone na tela inicial. Ele abre em tela cheia, como um app.</li></ol></div>`;
+  return `<h2 style="margin:24px 0 10px">Baixe o app</h2>${isStandalone()?'<p class="small muted">✓ Você já está usando o app instalado neste aparelho.</p>':''}${isIOS()?iosCard+andCard:andCard+iosCard}`}
 function swInit(){try{if('serviceWorker' in navigator&&window.top===window&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 
 /* ---- seletor ---- */
