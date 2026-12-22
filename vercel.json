@@ -57,7 +57,20 @@
       ]
     },
     {
-      "source": "/(biblia|estudo|fotos)/(.*)",
+      "source": "/(biblia|estudo)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, max-age=3600"
+        },
+        {
+          "key": "Vary",
+          "value": "Authorization"
+        }
+      ]
+    },
+    {
+      "source": "/fotos/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

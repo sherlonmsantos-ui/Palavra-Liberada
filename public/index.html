@@ -632,7 +632,9 @@ const VC = {"juizes":[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,4
 const BIB={marcos:MRK},LOADING={};
 const verses=(b,c)=>BIB[b]&&BIB[b][c-1]?BIB[b][c-1]:null;
 const nv=(b,c)=>VC[b]?VC[b][c-1]||0:0;
-const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+// Bíblia e estudos ficam atrás do porteiro do servidor (middleware.js): vão com o login da conta.
+const authHdr=async u=>{try{if(window.PLC&&window.PLC.url&&/^(biblia|estudo)\//.test(u)&&SB){const t=(await SB.auth.getSession()).data.session;if(t)return {Authorization:'Bearer '+t.access_token}}}catch(e){}return {}};
+const getJSON=async u=>{const r=await fetch(u,{headers:await authHdr(u)});if(!r.ok)throw 0;return r.json()};
 const bookP={},studyP={};
 const needBook=b=>BIB[b]?Promise.resolve():bookP[b]||(bookP[b]=getJSON('biblia/'+b+'.json').then(d=>{BIB[b]=d}).catch(e=>{delete bookP[b];throw e}));
 function mergeStudy(b,d){if(d.i)INTRO[b]=d.i;for(const c in d.s||{})STUDY[b+'-'+c]=d.s[c];for(const c in d.n||{})NOTES[b+'-'+c]=d.n[c];
@@ -1493,7 +1495,7 @@ function acctCta(){if(!PLC||USER||S.hideAcct)return '';return `<div class="card 
 function acctEvents(e){const am=e.target.closest('[data-am]');if(am){acctMode=am.dataset.am;acctMsg='';if(am.tagName!=='A')render();return am.tagName!=='A'}
   const aa=e.target.closest('[data-aa]');if(aa){if(!acctBusy)acctAct(aa.dataset.aa);return true}
   const id=e.target.closest('button')&&e.target.closest('button').id;
-  if(id==='aSair'){(syncLater.t?push():Promise.resolve()).catch(()=>{}).then(()=>SB.auth.signOut()).then(()=>{S=freshS();saveLocal();acctMode='entrar';acctMsg='Você saiu. Seu progresso continua salvo na conta.';location.hash='conta';render()});return true}
+  if(id==='aSair'){(syncLater.t?push():Promise.resolve()).catch(()=>{}).then(()=>SB.auth.signOut()).then(()=>{S=freshS();saveLocal();try{window.caches&&caches.delete('pl-dados')}catch(e){}acctMode='entrar';acctMsg='Você saiu. Seu progresso continua salvo na conta.';location.hash='conta';render()});return true}
   if(id==='aCheck'){acctMsg='';loadPerfil().then(()=>{if(!aprovado()){acctMsg='Sua conta ainda está aguardando aprovação.';render()}});return true}
   if(id==='aSync'){pull();return true}
   if(id==='aLater'){S.hideAcct=true;save();render();return true}
