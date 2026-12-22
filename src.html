@@ -153,6 +153,10 @@ nav.tabs svg{width:24px;height:24px}
 .hero .over{padding:4px 20px 20px;background:#123d6b}
 .hero h1{font-size:clamp(28px,6vw,44px)}
 .hero h1 .hnm{color:#ffd9a8}
+body.gate header.top .hs,body.gate #pick,body.gate nav.tabs,body.gate #encb{display:none!important}
+.gatehero{text-align:center;margin:18px 0 18px}.gatehero h1{margin:6px 0 4px;font-size:clamp(30px,7vw,42px)}.gatehero p{margin:0;color:var(--soft)}
+.splash{min-height:60vh;display:grid;place-items:center;align-content:center;gap:10px;text-align:center}
+.aprow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}.aprow:first-of-type{border-top:0}.aprow>div:first-child{display:flex;flex-direction:column;min-width:0}.aprow .small{overflow-wrap:anywhere}
 ol.isteps{margin:12px 0 0;padding-left:22px}ol.isteps li{margin:0 0 8px;line-height:1.45}
 .hero p{margin:6px 0 12px;font-size:16px;opacity:.95}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:900;min-height:48px;text-decoration:none;background:var(--acc);color:#1b1205}
@@ -395,7 +399,7 @@ const HC = {sol:'#f2c200',rosa:'#ec5f95',ceu:'#3d9be9',folha:'#4cb34a'};
 
 /* ---- armazenamento ---- */
 const KEY='palavra-viva-v1';
-const SYNCK=['plan','qz','enc','feel','fs','moods','hideAcct']; // partes do progresso sincronizadas inteiras (vale a mais recente)
+const SYNCK=['plan','qz','enc','feel','fs','moods','hideAcct','bv']; // partes do progresso sincronizadas inteiras (vale a mais recente)
 let S;
 try{ S = JSON.parse(localStorage.getItem(KEY)) || null }catch(e){ S=null }
 if(!S){ S={read:{},favs:[],last:null,days:[],fs:19};
@@ -438,7 +442,7 @@ const streak=()=>{let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'
 const refTxt=(b,c,v1,v2)=>BY[b].name+' '+c+'.'+v1+(v2&&v2!==v1?'–'+v2:'');
 
 const app=document.getElementById('app');
-const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)};
+const toast=t=>{if(document.body.classList.contains('gate'))return;const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)};
 let sel=[];let inline=true;let openN=new Set();let tab='texto';let filt='todos';let biblFilt='todos';
 
 /* ---- telas ---- */
@@ -458,7 +462,7 @@ function scene(){return `<svg class="scene" viewBox="0 0 800 380" preserveAspect
 
 // Saudação do Início: com login, mostra o primeiro nome (perfil ou dados da conta).
 function firstName(){const n=((PERFIL&&PERFIL.nome)||(USER&&USER.user_metadata&&(USER.user_metadata.nome||USER.user_metadata.full_name))||'').trim().split(/\s+/)[0]||'';return n?n.charAt(0).toUpperCase()+n.slice(1):''}
-function heroHi(){const n=USER?firstName():'';return 'Bem-vindo de volta'+(n?`, <span class="hnm">${esc(n)}</span>!`:'')}
+function heroHi(){if(!PLC||!USER)return 'Bem-vindo de volta';const n=firstName();return FIRST||!n?'Bem-vindo!':`Bem-vindo, <span class="hnm">${esc(n)}</span>!`}
 function vHome(){
   const last=S.last && parseCh(S.last);
   const tc=allDone();
@@ -468,9 +472,10 @@ function vHome(){
   return `<input type="text" inputmode="search" id="hq" class="dict-in hq" placeholder="🔍 Palavra, capítulo ou versículo" autocomplete="off" aria-label="Pesquisar na Bíblia">
   <div class="hero">${scene()}<div class="over">
     <h1 id="hHi">${heroHi()}</h1>
-    <p>Você parou em <b>${esc(lastTxt)}</b>. Continue de onde parou ou escolha outro capítulo.</p>
-    <a class="btn" href="${lastHref}">Continuar ${esc(lastTxt)}</a></div></div>
-  ${feelHome()}${acctCta()}${instCard()}
+    ${last?`<p>Você parou em <b>${esc(lastTxt)}</b>. Continue de onde parou ou escolha outro capítulo.</p>
+    <a class="btn" href="${lastHref}">Continuar ${esc(lastTxt)}</a>`:`<p>Que bom ter você aqui! Comece pelo evangelho de <b>Marcos</b>, o mais curto, ou escolha outro capítulo.</p>
+    <a class="btn" href="${lastHref}">Começar em Marcos 1</a>`}</div></div>
+  ${PERFIL&&PERFIL.admin?admCard(false):''}${feelHome()}${acctCta()}${instCard()}
   <div class="grid2">
     ${S.plan?todayCard(planInfo(),true):`<div class="card" style="--c:${SEC.evan.c}"><h2>Trilha, fase 1: Marcos</h2>
       <p class="muted small">O evangelho mais curto, ideal para começar.</p>
@@ -1171,6 +1176,7 @@ window.PLE={encRandom,encShow,encS,encTick};
 /* ---- conta (Supabase): login e sincronização do progresso ---- */
 // Ativa só quando config.js traz url e chave do Supabase (versão publicada). No protótipo, o app segue só com dados no aparelho.
 const PLC=(window.PLC&&window.PLC.url&&window.PLC.key)?window.PLC:null;
+let AUTHOK=false,READY=false,FIRST=false,APR={list:null,busy:''};
 let acctV={aNome:'',aEmail:''},SB=null,USER=null,PERFIL=null,syncSt='',lastSync=0,lastPull=0,acctMode='entrar',acctMsg='',acctBusy=false;
 function snapS(){return {read:Object.fromEntries(Object.entries(S.read||{}).map(([k,v])=>[k,JSON.stringify(v)])),favs:Object.fromEntries((S.favs||[]).map(f=>[String(f.id),JSON.stringify(f)])),k:Object.fromEntries(SYNCK.map(k=>[k,JSON.stringify(S[k]===undefined?null:S[k])]))}}
 // marca a hora de cada mudança, para juntar dois aparelhos sem perder nem ressuscitar dados
@@ -1191,29 +1197,44 @@ function mergeS(L,R){const o=Object.assign({},R,L),lt=L.rt||{},rt=R.rt||{},lr=L.
   if(Array.isArray(L.moods)||Array.isArray(R.moods)){const m=new Map();[...(R.moods||[]),...(L.moods||[])].forEach(x=>m.set(x.d,x));o.moods=[...m.values()].sort((a,b)=>a.d<b.d?-1:1).slice(-90)}
   o.last=L.last||R.last;delete o.demo;return o}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-async function pull(){if(!SB||!USER)return;syncSt='sync';acctRefresh();
+const aprovado=()=>!!(PERFIL&&PERFIL.status==='aprovado');
+const freshS=()=>({read:{},favs:[],last:null,days:[],fs:S&&S.fs||19});
+// Marca o fim do primeiro carregamento da conta: decide se é o primeiro acesso ("Bem-vindo!") ou retorno ("Bem-vindo, nome!").
+function markReady(){if(READY)return;READY=true;if(USER&&!S.bv){FIRST=true;S.bv=Date.now();(S.ts=S.ts||{}).bv=S.bv;saveLocal()}}
+async function pull(){if(!SB||!USER||!aprovado())return;syncSt='sync';acctRefresh();
+  if(!READY)setTimeout(()=>{if(!READY){markReady();render()}},8000);
   const {data,error}=await SB.from('progresso').select('dados,atualizado_em').eq('user_id',USER.id).maybeSingle();
-  if(error){syncSt='erro';acctRefresh();return}
-  if(S.demo){const rt=S.rt||{};S.favs=S.favs.filter(f=>f.id>2||f.up);['marcos-1','marcos-2','marcos-3'].forEach(k=>{if(!rt[k])delete S.read[k]});delete S.demo}
+  if(error){syncSt='erro';if(!READY){markReady();render()}acctRefresh();return}
+  if(S.owner&&S.owner!==USER.id)S=freshS(); // aparelho usado antes por outra conta: não mistura os dados
+  if(S.demo){const rt=S.rt||{};S.favs=S.favs.filter(f=>f.id>2||f.up);['marcos-1','marcos-2','marcos-3'].forEach(k=>{if(!rt[k])delete S.read[k]});if(S.last==='marcos-3'&&!rt['marcos-3'])S.last=null;delete S.demo}
   if(data&&data.dados&&Object.keys(data.dados).length)S=mergeS(S,data.dados);
+  S.owner=USER.id;markReady();
   saveLocal();stampS.p=snapS();SESS_K='';applyFs();lastPull=Date.now();await push();render()}
-async function push(){if(!SB||!USER)return;clearTimeout(syncLater.t);syncLater.t=0;
+async function push(){if(!SB||!USER||!aprovado())return;clearTimeout(syncLater.t);syncLater.t=0;
   const {error}=await SB.from('progresso').upsert({user_id:USER.id,dados:S});syncSt=error?'erro':'ok';if(!error)lastSync=Date.now();acctRefresh()}
-function syncLater(){if(!SB||!USER||syncLater.t)return;const wait=Math.max(2500,20000-(Date.now()-lastSync));syncLater.t=setTimeout(push,wait)}
-document.addEventListener('visibilitychange',()=>{if(!SB||!USER)return;if(document.visibilityState==='hidden'){if(syncLater.t)push()}else if(Date.now()-lastPull>30000)pull()});
+function syncLater(){if(!SB||!USER||!aprovado()||syncLater.t)return;const wait=Math.max(2500,20000-(Date.now()-lastSync));syncLater.t=setTimeout(push,wait)}
+document.addEventListener('visibilitychange',()=>{if(!SB||!USER)return;if(!aprovado()){if(document.visibilityState==='visible')loadPerfil();return}if(document.visibilityState==='hidden'){if(syncLater.t)push()}else if(Date.now()-lastPull>30000)pull()});
 function acctRefresh(){{const h=document.getElementById('hHi');if(h)h.innerHTML=heroHi()}const b=document.getElementById('acctBtn');if(b){b.hidden=!PLC;const n=(PERFIL&&PERFIL.nome)||(USER&&USER.email)||'';b.innerHTML=USER?`<b>${esc(n.charAt(0).toUpperCase())}</b>`:b.dataset.ico;b.setAttribute('aria-label',USER?'Minha conta':'Entrar')}
   if(cur==='conta')render()}
-async function loadPerfil(){if(!SB||!USER)return;const {data}=await SB.from('perfis').select('nome').eq('id',USER.id).maybeSingle();PERFIL=data||{nome:(USER.user_metadata||{}).nome||(USER.user_metadata||{}).full_name||''};acctRefresh()}
+// Perfil: nome, situação da conta (pendente/aprovado/recusado) e se é administrador. Guarda uma cópia para abrir sem internet.
+async function loadPerfil(){if(!SB||!USER)return;const uid=USER.id,ck='pl-perfil-'+uid;let p=null;
+  try{const {data,error}=await SB.from('perfis').select('nome,status,admin').eq('id',uid).maybeSingle();if(error)throw error;p=data;if(p)localStorage.setItem(ck,JSON.stringify(p))}
+  catch(e){try{p=JSON.parse(localStorage.getItem(ck)||'null')}catch(_){}}
+  if(!USER||USER.id!==uid)return;
+  PERFIL=p||{nome:(USER.user_metadata||{}).nome||(USER.user_metadata||{}).full_name||'',status:'pendente'};
+  if(aprovado()&&!READY)pull();
+  if(PERFIL.admin)loadAprov();
+  acctRefresh();render()}
 async function sbInit(){if(!PLC)return;const b=document.getElementById('acctBtn');if(b){b.dataset.ico=b.innerHTML;b.hidden=false}
   try{const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm');
     SB=m.createClient(PLC.url,PLC.key,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     SB.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user||null,was=USER;USER=u;
       if(ev==='PASSWORD_RECOVERY'){acctMode='nova-senha';location.hash='conta'}
-      if(u&&(!was||was.id!==u.id))setTimeout(()=>{pull();loadPerfil()},0);
-      if(!u){PERFIL=null;syncSt=''}acctRefresh()});
-    await SB.auth.getSession();
+      if(u&&(!was||was.id!==u.id)){PERFIL=null;READY=false;FIRST=false;setTimeout(loadPerfil,0);if(AUTHOK&&ev==='SIGNED_IN'&&acctMode!=='nova-senha'&&/^#?conta$/.test(location.hash))location.hash='inicio'}
+      if(!u){PERFIL=null;READY=false;FIRST=false;syncSt='';APR={list:null,busy:''}}acctRefresh();render()});
+    await SB.auth.getSession();AUTHOK=true;render();
     if(/[?&](code|error)=/.test(location.search)){const er=new URLSearchParams(location.search).get('error_description');history.replaceState(null,'',location.pathname+(location.hash||'#conta'));if(er){acctMsg='Não foi possível entrar: '+er;location.hash='conta'}}
-  }catch(e){syncSt='erro';acctMsg='Não foi possível conectar ao servidor de contas.';acctRefresh()}}
+  }catch(e){AUTHOK=true;syncSt='erro';acctMsg='Não foi possível conectar ao servidor de contas. Verifique a internet e recarregue a página.';acctRefresh();render()}}
 const authErr=e=>{const m=String(e&&e.message||e);return /Invalid login credentials/i.test(m)?'E-mail ou senha incorretos.':/already registered|already been registered/i.test(m)?'Este e-mail já tem conta. Use "Entrar".':/Email not confirmed/i.test(m)?'Confirme seu e-mail pelo link que enviamos antes de entrar.':/at least 6|Password should/i.test(m)?'A senha precisa ter pelo menos 6 caracteres.':/rate limit|too many|security purposes/i.test(m)?'Muitas tentativas. Aguarde um minuto e tente de novo.':/not authorized|sending (confirmation|magic|recovery)|Error sending/i.test(m)?'O envio de e-mails do sistema ainda não está ativo. Tente mais tarde ou entre com o Google.':/invalid.*email|Unable to validate email/i.test(m)?'Confira o e-mail digitado.':'Não foi possível: '+m};
 const backTo=()=>location.origin+location.pathname;
 async function acctAct(kind){const val={};['aNome','aEmail','aSenha'].forEach(id=>{const e=document.getElementById(id);val[id]=e?e.value.trim():''});acctV.aNome=val.aNome||acctV.aNome;acctV.aEmail=val.aEmail||acctV.aEmail;const v=id=>val[id];
@@ -1228,13 +1249,27 @@ async function acctAct(kind){const val={};['aNome','aEmail','aSenha'].forEach(id
     if(r&&r.error)acctMsg=authErr(r.error)}catch(e){if(e)acctMsg=acctMsg||authErr(e)}
   acctBusy=false;render()}
 function vAcct(){return vAcct0()+appGet()}
-function vAcct0(){const h=`<h1 style="font-size:clamp(30px,6vw,44px)">Minha conta</h1>`;
+const LOGO=`<svg width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7c5-2 9-1 13 2v18c-4-3-8-4-13-2z" fill="#ffb35c"/><path d="M29 7c-5-2-9-1-13 2v18c4-3 8-4 13-2z" fill="#ffd9a8"/><path d="M16 9v18" stroke="#173a6b" stroke-width="1.5"/></svg>`;
+const gateHero=()=>`<div class="gatehero">${LOGO}<h1>Palavra liberada</h1><p>Estudo bíblico capítulo a capítulo.</p></div>`;
+// Portão de entrada (só na versão publicada, com config.js): sem login só aparece a tela de entrar; conta nova espera aprovação do administrador.
+function gateView(){if(!PLC)return null;
+  if(!AUTHOK||(USER&&!PERFIL)||(USER&&aprovado()&&!READY))return `<div class="splash">${LOGO}<p class="muted">Carregando…</p></div>`;
+  if(!USER||(acctMode==='nova-senha'&&!aprovado()))return vAcct();
+  if(!aprovado())return vPend();
+  return null}
+function vPend(){const r=PERFIL&&PERFIL.status==='recusado',msg=acctMsg?`<p class="amsg${acctMsg.startsWith('✓')?' ok':''}">${esc(acctMsg)}</p>`:'',n=firstName();
+  return gateHero()+`<div class="card acct"><h2 style="margin-top:0">${r?'Acesso não liberado':'⏳ Aguardando aprovação'}</h2>
+   <p>${r?'Seu pedido de acesso não foi aprovado. Se achar que foi um engano, fale com quem te indicou o Palavra liberada.':`Olá${n?', <b>'+esc(n)+'</b>':''}! Sua conta foi criada e está aguardando a aprovação do administrador. Assim que for aprovada, você terá acesso a todo o conteúdo.`}</p>
+   <p class="small muted">Conta: ${esc(USER.email||'')}</p>${msg}
+   <div class="row" style="gap:8px;flex-wrap:wrap">${r?'':'<button class="btn" id="aCheck">Verificar de novo</button>'}<button class="btn ghost" id="aSair">Sair</button></div></div>`}
+function vAcct0(){const h=USER?`<h1 style="font-size:clamp(30px,6vw,44px)">Minha conta</h1>`:(PLC?gateHero():`<h1 style="font-size:clamp(30px,6vw,44px)">Minha conta</h1>`);
   if(!PLC)return h+`<div class="card"><p>O login fica disponível na versão publicada do Palavra liberada. Neste protótipo, seu progresso fica salvo só neste aparelho.</p></div>`;
   const msg=acctMsg?`<p class="amsg${acctMsg.startsWith('✓')?' ok':''}">${esc(acctMsg)}</p>`:'';
   if(USER&&acctMode!=='nova-senha'){const st=syncSt==='erro'?'⚠️ Não foi possível sincronizar agora. Tentaremos de novo.':syncSt==='sync'?'Sincronizando…':lastSync?'✓ Tudo salvo na sua conta '+new Date(lastSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
     return h+`<div class="card acct"><div class="fhead"><span class="av">${esc(((PERFIL&&PERFIL.nome)||USER.email||'?').charAt(0).toUpperCase())}</span><div><h2 style="margin:0">${esc((PERFIL&&PERFIL.nome)||'Sua conta')}</h2><p class="small muted" style="margin:2px 0 0">${esc(USER.email||'')}</p></div></div>
      <p>Seu progresso (lidos, favoritos, plano, tempo, sentimentos e quiz) fica salvo na conta e aparece em qualquer aparelho em que você entrar.</p><p class="small" style="font-weight:800">${st}</p>${msg}
      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost" id="aSync">Sincronizar agora</button><button class="btn ghost" id="aSair">Sair</button></div></div>
+     ${PERFIL&&PERFIL.admin?admCard(true):''}
      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">Apagar meus dados</h3><p class="small muted">Apaga o progresso salvo na conta e neste aparelho. Para excluir a conta inteira, fale com o suporte.</p><div id="aDelBox"><button class="btn ghost sm" id="aDel">Apagar meu progresso da conta</button></div></div>`}
   const m=acctMode,tab=(k,l)=>`<button data-am="${k}" class="${m===k?'on':''}">${l}</button>`;
   const email=`<label>E-mail<input type="email" id="aEmail" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" value="${esc(acctV.aEmail)}"></label>`,senha=(ac)=>`<label>Senha<input type="password" id="aSenha" autocomplete="${ac}" placeholder="Pelo menos 6 caracteres"></label>`;
@@ -1243,7 +1278,7 @@ function vAcct0(){const h=`<h1 style="font-size:clamp(30px,6vw,44px)">Minha cont
     link:`<p class="small muted">Enviamos um link para o seu e-mail. Tocando nele, você entra sem senha.</p>`+email+`<button class="btn" data-aa="link">Enviar link</button>`,
     esqueci:`<p class="small muted">Digite o e-mail da conta. Enviaremos um link para criar uma nova senha.</p>`+email+`<button class="btn" data-aa="esqueci">Enviar link</button>`,
     'nova-senha':`<p class="small muted">Digite a nova senha.</p>`+senha('new-password')+`<button class="btn" data-aa="nova-senha">Salvar nova senha</button>`};
-  return h+`<div class="card acct"><p style="margin-top:0">Entre para salvar seu progresso na nuvem e usar o app em qualquer aparelho. O que você já marcou aqui vai junto para a conta.</p>
+  return h+`<div class="card acct"><p style="margin-top:0">Entre com sua conta para acessar o Palavra liberada. Ainda não tem conta? Toque em <b>Criar conta</b>. Seu acesso é liberado depois da aprovação.</p>
    ${m==='nova-senha'?'':`<div class="filters">${tab('entrar','Entrar')}${tab('criar','Criar conta')}</div>`}<div class="aform${acctBusy?' busy':''}">${forms[m]||forms.entrar}</div>${msg}
    ${PLC.google&&m!=='nova-senha'?`<div class="aor"><span>ou</span></div><button class="btn ghost gbtn" data-aa="google"><b>G</b> Continuar com Google</button>`:''}</div>`}
 window.PLA={get USER(){return USER},get SB(){return SB},get msg(){return acctMsg},get st(){return syncSt}};
@@ -1251,7 +1286,8 @@ function acctCta(){if(!PLC||USER||S.hideAcct)return '';return `<div class="card 
 function acctEvents(e){const am=e.target.closest('[data-am]');if(am){acctMode=am.dataset.am;acctMsg='';if(am.tagName!=='A')render();return am.tagName!=='A'}
   const aa=e.target.closest('[data-aa]');if(aa){if(!acctBusy)acctAct(aa.dataset.aa);return true}
   const id=e.target.closest('button')&&e.target.closest('button').id;
-  if(id==='aSair'){SB.auth.signOut().then(()=>{acctMsg='Você saiu. Seu progresso continua salvo na conta.';render()});return true}
+  if(id==='aSair'){(syncLater.t?push():Promise.resolve()).catch(()=>{}).then(()=>SB.auth.signOut()).then(()=>{S=freshS();saveLocal();acctMode='entrar';acctMsg='Você saiu. Seu progresso continua salvo na conta.';location.hash='conta';render()});return true}
+  if(id==='aCheck'){acctMsg='';loadPerfil().then(()=>{if(!aprovado()){acctMsg='Sua conta ainda está aguardando aprovação.';render()}});return true}
   if(id==='aSync'){pull();return true}
   if(id==='aLater'){S.hideAcct=true;save();render();return true}
   if(id==='aDel'){document.getElementById('aDelBox').innerHTML='<p><b>Apagar todo o progresso da conta e deste aparelho?</b></p><button class="btn" id="aDelYes" style="background:#d64545;color:#fff">Sim, apagar</button> <button class="btn ghost" id="aDelNo">Cancelar</button>';return true}
@@ -1280,6 +1316,27 @@ function instEvents(e){const id=e.target.id;
   if(id==='instLater'){S.hideInst=true;save();render();return true}
   return false}
 // "Baixe o app" na tela Minha conta: APK para Android e passo a passo para iPhone (a plataforma do aparelho aparece primeiro).
+/* ---- aprovações (administrador) ---- */
+const pendN=()=>APR.list?APR.list.filter(x=>x.status==='pendente').length:0;
+async function loadAprov(){if(!SB||!PERFIL||!PERFIL.admin)return;const {data,error}=await SB.from('perfis').select('id,nome,email,status,criado_em').order('criado_em',{ascending:false});
+  APR.list=error?[]:data;APR.err=error?'Não foi possível carregar a lista.':'';if(['aprovacoes','inicio','conta'].includes(cur))render()}
+function admCard(acct){const n=pendN();if(!acct&&!n)return '';
+  return `<div class="card acta" style="margin-top:14px"><p style="margin:0 0 10px"><b>${n?`🔔 ${n} ${n>1?'contas aguardando':'conta aguardando'} aprovação.`:'Aprovação de contas'}</b>${n?'':' Nenhum pedido pendente agora.'}</p><a class="btn sm" href="#aprovacoes">Ver aprovações</a></div>`}
+function vAprov(){if(!PERFIL||!PERFIL.admin)return `<div class="card"><p>Somente o administrador vê esta página.</p></div>`;
+  if(!APR.list){loadAprov();return `<h1>Aprovações</h1><p class="muted">Carregando…</p>`}
+  const dt=d=>new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+  const row=(x,btns)=>`<div class="aprow"><div><b>${esc(x.nome||'(sem nome)')}</b><span class="small muted">${esc(x.email||'')} · ${dt(x.criado_em)}</span></div><div class="row" style="gap:6px;flex-wrap:wrap">${x.id===USER.id?'<span class="pill">você</span>':btns.map(([st,l,cl])=>`<button class="btn sm${cl}" data-apr="${x.id}" data-st="${st}"${APR.busy===x.id?' disabled':''}>${l}</button>`).join('')}</div></div>`;
+  const grp=(st,t,btns,empty)=>{const l=APR.list.filter(x=>x.status===st);return `<div class="card"><h2 style="margin-top:0">${t} <span class="muted small">(${l.length})</span></h2>${l.length?l.map(x=>row(x,btns)).join(''):`<p class="muted small">${empty}</p>`}</div>`};
+  return `<h1>Aprovações</h1><p class="muted">Contas novas só acessam o conteúdo depois que você aprova.</p>${APR.err?`<p class="amsg">${esc(APR.err)}</p>`:''}
+   ${grp('pendente','Aguardando aprovação',[['aprovado','✓ Aprovar',''],['recusado','Recusar',' ghost']],'Nenhum pedido pendente.')}
+   ${grp('aprovado','Aprovadas',[['recusado','Bloquear',' ghost']],'Nenhuma conta aprovada ainda.')}
+   ${grp('recusado','Recusadas ou bloqueadas',[['aprovado','Aprovar',' ghost']],'Nenhuma.')}
+   <button class="btn ghost" id="aprRel">↻ Atualizar lista</button>`}
+function aprEvents(e){const b=e.target.closest('[data-apr]');
+  if(b){const id=b.dataset.apr,st=b.dataset.st;APR.busy=id;render();SB.rpc('decidir_conta',{alvo:id,novo:st}).then(({error})=>{APR.busy='';if(error){toast('Não foi possível: '+error.message);render()}else{toast(st==='aprovado'?'Conta aprovada ✓':st==='recusado'?'Acesso bloqueado':'Atualizado');loadAprov()}});return true}
+  if(e.target.id==='aprRel'){APR.list=null;render();return true}
+  return false}
+
 function appGet(){if(window.top!==window)return '';
   const andCard=`<div class="card"><h3 style="margin:0 0 8px">🤖 Android</h3><div class="row" style="gap:8px;flex-wrap:wrap">${instEv?`<button class="btn" id="instBtn">📲 Instalar pelo navegador</button>`:''}${APK?`<a class="btn${instEv?' ghost':''}" href="${esc(APK)}" download>Baixar APK</a>`:''}</div>
    <ol class="isteps"><li>Toque em <b>Baixar APK</b> e aguarde o download.</li><li>Abra o arquivo <b>palavra-liberada.apk</b> (pela notificação ou na pasta Downloads).</li><li>Se o Android pedir, toque em <b>Configurações</b>, permita <b>instalar apps desconhecidos</b> para o navegador e volte.</li><li>Toque em <b>Instalar</b>. Se aparecer um aviso do Play Protect, toque em <b>Mais detalhes</b> e depois em <b>Instalar mesmo assim</b>.</li><li>Abra o <b>Palavra liberada</b> pelo ícone na tela inicial.</li></ol></div>`;
@@ -1312,6 +1369,8 @@ function favSheet(f){const isNew=!f.id;let col=f.col||'sol';
 function parseCh(h){const m=h.match(/^(.*)-(\d+)$/);if(m&&BY[m[1]]){const c=+m[2];if(c>=1&&c<=BY[m[1]].n)return{b:m[1],c}}return null}
 let cur='',lastJ=null;
 function render(){
+  const gv=gateView();document.body.classList.toggle('gate',gv!==null);
+  if(gv!==null){app.innerHTML=gv;app.dataset.h='gate';cur='gate';document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.remove('on'));return}
   const h=decodeURIComponent(location.hash.slice(1))||'inicio';
   if(h!==cur){sel=[];if(!parseCh(h))tab='texto';cur=h;window.scrollTo(0,0)}
   let t=h, html, lab='Capítulos';
@@ -1323,6 +1382,7 @@ function render(){
   else if(h==='progresso')html=vProgress();
   else if(h==='dicionario')html=vDict();
   else if(h==='conta'){html=vAcct();t='conta'}
+  else if(h==='aprovacoes'){html=vAprov();t='conta'}
   else if(h==='sentimento'){html=vFeel();t='sentimento'}
   else if(h==='quiz'){html=vQuiz();t='quiz'}
   else if(h==='busca'){html=vSearch();t='busca';lab='Capítulos'}
@@ -1351,6 +1411,7 @@ app.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^a(Email|Senha|Nome)$/.t
 app.addEventListener('click',e=>{
   if(acctEvents(e))return;
   if(instEvents(e))return;
+  if(aprEvents(e))return;
   if(planEvents(e))return;
   if(quizEvents(e))return;
   if(feelEvents(e))return;

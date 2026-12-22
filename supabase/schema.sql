@@ -59,3 +59,5 @@ end $$;
 drop trigger if exists ao_criar_usuario on auth.users;
 create trigger ao_criar_usuario after insert on auth.users
   for each row execute function public.criar_perfil();
+
+-- 6. Aprovação de contas e administrador: veja supabase/aprovacao.sql (rode depois deste arquivo).
