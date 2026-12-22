@@ -690,7 +690,7 @@ function vHome(){
   </div>
   <h2 class="sec">Explore a Bíblia</h2>
   <div class="chips">${SECS.map(s=>`<a class="book" style="--c:${s[2]}" href="#biblia" data-sec="${s[0]}"><b>${s[1]}</b><span>${BOOKS.filter(b=>b.sec===s[0]).length} livros</span></a>`).join('')}</div>
-  <p class="proto">Protótipo. Todos os 66 livros têm o texto da Bíblia Livre; ${Object.values(HAS).reduce((a,x)=>a+x.length,0)} de ${TOTAL.toLocaleString('pt-BR')} capítulos já têm estudo. ${S.demo?'Os lidos e favoritos iniciais são exemplos.':''}</p>`;
+  ${S.demo?'<p class="proto">Os lidos e favoritos iniciais são exemplos.</p>':''}`;
 }
 
 function bookTile(b){const d=doneCh(b.id),c=SEC[b.sec].c;const soon=!(HAS[b.id]&&HAS[b.id].length);
