@@ -31,6 +31,8 @@ Rodar localmente: `npm run dev` (gera o build e abre em http://localhost:5173).
    - Essa chave é pública e pode ficar no site: quem protege os dados são as regras RLS do `schema.sql`.
    - **Nunca** coloque a chave `service_role` / secret no site ou no repositório.
 
+6. **Envio de e-mails** (confirmação, link de acesso, nova senha): o envio padrão do Supabase só entrega para a equipe do projeto (2 por hora). Para o público, ligue um SMTP próprio em **Authentication › Emails › SMTP Settings**. Sem domínio próprio, dá para usar um Gmail do app com senha de app (`smtp.gmail.com`, porta 587). Modelos de e-mail em português: `supabase/emails/`.
+
 Sem `config.js` preenchido o app funciona igual, mas sem login (progresso só no aparelho).
 
 ### Como funciona
