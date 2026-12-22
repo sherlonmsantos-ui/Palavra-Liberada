@@ -144,6 +144,7 @@ nav.tabs svg{width:24px;height:24px}
 .hero svg.scene{display:block;width:100%;height:auto}
 .hero .over{padding:4px 20px 20px;background:#123d6b}
 .hero h1{font-size:clamp(28px,6vw,44px)}
+.hero h1 .hnm{color:#ffd9a8}
 .hero p{margin:6px 0 12px;font-size:16px;opacity:.95}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:900;min-height:48px;text-decoration:none;background:var(--acc);color:#1b1205}
 .btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
@@ -446,6 +447,9 @@ function scene(){return `<svg class="scene" viewBox="0 0 800 380" preserveAspect
 <path d="M0 340 Q120 330 230 350 T470 345 T800 340 V380 H0z" fill="#123d6b" opacity=".7"/>
 </svg>`}
 
+// Saudação do Início: com login, mostra o primeiro nome (perfil ou dados da conta).
+function firstName(){const n=((PERFIL&&PERFIL.nome)||(USER&&USER.user_metadata&&(USER.user_metadata.nome||USER.user_metadata.full_name))||'').trim().split(/\s+/)[0]||'';return n?n.charAt(0).toUpperCase()+n.slice(1):''}
+function heroHi(){const n=USER?firstName():'';return 'Bem-vindo de volta'+(n?`, <span class="hnm">${esc(n)}</span>!`:'')}
 function vHome(){
   const last=S.last && parseCh(S.last);
   const tc=allDone();
@@ -454,7 +458,7 @@ function vHome(){
   const lastHref= last? `#${last.b}-${last.c}` : '#marcos-1';
   return `<input type="text" inputmode="search" id="hq" class="dict-in hq" placeholder="🔍 Palavra, capítulo ou versículo" autocomplete="off" aria-label="Pesquisar na Bíblia">
   <div class="hero">${scene()}<div class="over">
-    <h1>Bem-vindo de volta</h1>
+    <h1 id="hHi">${heroHi()}</h1>
     <p>Você parou em <b>${esc(lastTxt)}</b>. Continue de onde parou ou escolha outro capítulo.</p>
     <a class="btn" href="${lastHref}">Continuar ${esc(lastTxt)}</a></div></div>
   ${feelHome()}${acctCta()}
@@ -1188,7 +1192,7 @@ async function push(){if(!SB||!USER)return;clearTimeout(syncLater.t);syncLater.t
   const {error}=await SB.from('progresso').upsert({user_id:USER.id,dados:S});syncSt=error?'erro':'ok';if(!error)lastSync=Date.now();acctRefresh()}
 function syncLater(){if(!SB||!USER||syncLater.t)return;const wait=Math.max(2500,20000-(Date.now()-lastSync));syncLater.t=setTimeout(push,wait)}
 document.addEventListener('visibilitychange',()=>{if(!SB||!USER)return;if(document.visibilityState==='hidden'){if(syncLater.t)push()}else if(Date.now()-lastPull>30000)pull()});
-function acctRefresh(){const b=document.getElementById('acctBtn');if(b){b.hidden=!PLC;const n=(PERFIL&&PERFIL.nome)||(USER&&USER.email)||'';b.innerHTML=USER?`<b>${esc(n.charAt(0).toUpperCase())}</b>`:b.dataset.ico;b.setAttribute('aria-label',USER?'Minha conta':'Entrar')}
+function acctRefresh(){{const h=document.getElementById('hHi');if(h)h.innerHTML=heroHi()}const b=document.getElementById('acctBtn');if(b){b.hidden=!PLC;const n=(PERFIL&&PERFIL.nome)||(USER&&USER.email)||'';b.innerHTML=USER?`<b>${esc(n.charAt(0).toUpperCase())}</b>`:b.dataset.ico;b.setAttribute('aria-label',USER?'Minha conta':'Entrar')}
   if(cur==='conta')render()}
 async function loadPerfil(){if(!SB||!USER)return;const {data}=await SB.from('perfis').select('nome').eq('id',USER.id).maybeSingle();PERFIL=data||{nome:(USER.user_metadata||{}).nome||(USER.user_metadata||{}).full_name||''};acctRefresh()}
 async function sbInit(){if(!PLC)return;const b=document.getElementById('acctBtn');if(b){b.dataset.ico=b.innerHTML;b.hidden=false}
