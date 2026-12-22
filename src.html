@@ -1244,7 +1244,6 @@ async function acctAct(kind){const val={};['aNome','aEmail','aSenha'].forEach(id
   try{if(kind==='entrar')r=await SB.auth.signInWithPassword({email:v('aEmail'),password:v('aSenha')});
     else if(kind==='criar'){if(v('aNome').length<2){acctMsg='Digite seu nome.';throw 0}r=await SB.auth.signUp({email:v('aEmail'),password:v('aSenha'),options:{data:{nome:v('aNome')},emailRedirectTo:backTo()}});
       if(!r.error&&!r.data.session){acctMode='entrar';acctMsg='✓ Enviamos um link de confirmação para '+v('aEmail')+'. Abra o e-mail e toque no link para ativar a conta.'}}
-    else if(kind==='link'){r=await SB.auth.signInWithOtp({email:v('aEmail'),options:{emailRedirectTo:backTo()}});if(!r.error)acctMsg='✓ Enviamos um link de acesso para '+v('aEmail')+'. Abra o e-mail neste aparelho.'}
     else if(kind==='esqueci'){r=await SB.auth.resetPasswordForEmail(v('aEmail'),{redirectTo:backTo()});if(!r.error)acctMsg='✓ Se houver conta com esse e-mail, enviamos um link para criar uma nova senha.'}
     else if(kind==='nova-senha'){r=await SB.auth.updateUser({password:v('aSenha')});if(!r.error){acctMode='entrar';acctMsg='✓ Senha alterada.'}}
     else if(kind==='google'){r=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:backTo()}})}
@@ -1275,9 +1274,8 @@ function vAcct0(){const h=USER?`<h1 style="font-size:clamp(30px,6vw,44px)">Minha
      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">Apagar meus dados</h3><p class="small muted">Apaga o progresso salvo na conta e neste aparelho. Para excluir a conta inteira, fale com o suporte.</p><div id="aDelBox"><button class="btn ghost sm" id="aDel">Apagar meu progresso da conta</button></div></div>`}
   const m=acctMode,tab=(k,l)=>`<button data-am="${k}" class="${m===k?'on':''}">${l}</button>`;
   const email=`<label>E-mail<input type="email" id="aEmail" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" value="${esc(acctV.aEmail)}"></label>`,senha=(ac)=>`<label>Senha<input type="password" id="aSenha" autocomplete="${ac}" placeholder="Pelo menos 6 caracteres"></label>`;
-  const forms={entrar:email+senha('current-password')+`<button class="btn" data-aa="entrar">Entrar</button><div class="alinks"><button class="lnk" data-am="esqueci">Esqueci a senha</button><button class="lnk" data-am="link">Entrar com link por e-mail</button></div>`,
+  const forms={entrar:email+senha('current-password')+`<button class="btn" data-aa="entrar">Entrar</button><div class="alinks"><button class="lnk" data-am="esqueci">Esqueci a senha</button></div>`,
     criar:`<label>Seu nome<input type="text" id="aNome" autocomplete="name" placeholder="Como quer ser chamado" value="${esc(acctV.aNome)}"></label>`+email+senha('new-password')+`<button class="btn" data-aa="criar">Criar minha conta</button>`,
-    link:`<p class="small muted">Enviamos um link para o seu e-mail. Tocando nele, você entra sem senha.</p>`+email+`<button class="btn" data-aa="link">Enviar link</button>`,
     esqueci:`<p class="small muted">Digite o e-mail da conta. Enviaremos um link para criar uma nova senha.</p>`+email+`<button class="btn" data-aa="esqueci">Enviar link</button>`,
     'nova-senha':`<p class="small muted">Digite a nova senha.</p>`+senha('new-password')+`<button class="btn" data-aa="nova-senha">Salvar nova senha</button>`};
   return h+`<div class="card acct"><p style="margin-top:0">Entre com sua conta para acessar o Palavra liberada. Ainda não tem conta? Toque em <b>Criar conta</b>. Seu acesso é liberado depois da aprovação.</p>
