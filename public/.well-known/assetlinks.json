@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "br.palavraliberada.app",
+    "sha256_cert_fingerprints": ["CF:B2:6A:14:30:2C:85:5E:09:2D:AF:CA:FD:1A:F1:68:0A:FC:88:20:62:A5:D3:4F:88:75:80:A7:A6:BD:2F:0B"]
+  }
+}]

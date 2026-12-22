@@ -7,5 +7,6 @@
 window.PLC = {
   url: 'https://qvqchrhhpmxkjqxdxqdl.supabase.co',
   key: 'sb_publishable_xHnjTuGeBFkqpiRr6RThKw_v8aumio9',
+  apk: 'download/palavra-liberada.apk', // APK para Android (gerado com Bubblewrap; ver android/LEIA-ME.md)
   google: false // true depois de ativar o provedor Google em Authentication › Sign In / Providers
 };
